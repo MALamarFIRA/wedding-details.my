@@ -305,10 +305,9 @@
   /* centre AI button in tab bar */
   .tab-ai-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:.62rem;font-weight:700;color:var(--gold-2);position:relative;z-index:2}
   .tab-ai{width:62px;height:62px;margin-top:-34px;border-radius:50%;border:4px solid rgba(20,5,10,.85);cursor:pointer;display:grid;place-items:center;color:#2b0a12;position:relative;
-    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 10px 28px rgba(227,189,109,.45),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
+    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
   .tab-ai:active{transform:scale(.9)}
   .tab-ai svg{width:26px;height:26px}
-  .tab-ai::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(227,189,109,.55);animation:ripple 2.6s ease-out infinite;pointer-events:none}
   .tabbar{overflow:visible;align-items:flex-end}
   .tab-ind.off{opacity:0}
 
@@ -432,7 +431,7 @@
     </div>
     <button class="motion-hint" id="motionHint" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2M3 8c-1 2.5-1 5.5 0 8M21 8c1 2.5 1 5.5 0 8"/></svg>
-      <span id="motionTxt">Tap to make the card move with your phone</span>
+      <span id="motionTxt">Tap card to make it move with your phone</span>
     </button>
   </div>
 
@@ -993,11 +992,16 @@
   }
   $('distAsk').onclick=locate;
 
-  // Only ask for location after the guest taps, unless they already allowed it before
-  let allowed=false; try{allowed=localStorage.getItem(KEY)==='1';}catch(e){}
-  if(navigator.permissions && navigator.permissions.query){
-    navigator.permissions.query({name:'geolocation'}).then(s=>{ if(s.state==='granted'||(allowed&&s.state!=='denied')) locate(); else if(s.state==='denied') fail({code:1}); }).catch(()=>{ if(allowed) locate(); });
-  } else if(allowed) locate();
+  // Ask for location as soon as the site opens.
+  // First visit: wait until the welcome pop-up is closed, so guests don't get two pop-ups at once.
+  function autoAsk(){
+    if(navigator.permissions && navigator.permissions.query){
+      navigator.permissions.query({name:'geolocation'}).then(s=>{ s.state==='denied'?fail({code:1}):locate(); }).catch(locate);
+    } else locate();
+  }
+  let welcomed=false; try{welcomed=localStorage.getItem('mf_welcome_v1')==='1';}catch(e){}
+  if(welcomed) setTimeout(autoAsk,700);
+  else addEventListener('mf-welcome-closed',()=>setTimeout(autoAsk,400),{once:true});
 })();
 
 /* ================= Welcome pop-up & Add to Home Screen ================= */
@@ -1019,7 +1023,7 @@
   function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
   function pane(id){wl.querySelectorAll('.wl-pane').forEach(p=>p.classList.toggle('on',p.id===id));}
   function open(id){pane(id||'wlHello');wl.classList.add('open');document.body.style.overflow='hidden';}
-  function close(){wl.classList.remove('open');document.body.style.overflow='';try{localStorage.setItem(KEY,'1');}catch(e){}}
+  function close(){const first=wl.classList.contains('open');wl.classList.remove('open');document.body.style.overflow='';try{localStorage.setItem(KEY,'1');}catch(e){} if(first) dispatchEvent(new Event('mf-welcome-closed'));}
 
   function install(){
     if(deferred){ deferred.prompt(); deferred.userChoice.then(c=>{ if(c.outcome==='accepted') close(); deferred=null; }); return; }
