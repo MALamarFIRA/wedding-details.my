@@ -66,11 +66,13 @@
       linear-gradient(135deg,#9a2741 0%,#5b1024 55%,#2a0712 100%);
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 24px 60px rgba(90,10,30,.55), inset 0 1px 0 rgba(255,255,255,.35);
-    transform-style:preserve-3d;transition:transform .25s ease-out;
+    transform-style:preserve-3d;will-change:transform;
     display:flex;flex-direction:column;justify-content:space-between;
   }
   .wcard .sheen{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
   @keyframes sheen{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+  .wcard .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;
+    background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.55),rgba(255,255,255,.12) 30%,transparent 55%)}
   .wcard .wave{position:absolute;right:-30px;bottom:-40px;width:240px;opacity:.28;pointer-events:none}
   .wc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
   .wc-brand{font-family:'Space Grotesk';font-weight:700;letter-spacing:.04em;font-size:.95rem}
@@ -87,6 +89,11 @@
   .wc-bot b{font-size:.92rem;font-weight:700;letter-spacing:.06em}
   .wc-logo{display:flex}.wc-logo i{width:30px;height:30px;border-radius:50%;display:block}
   .wc-logo i:first-child{background:rgba(227,189,109,.95)}.wc-logo i:last-child{background:rgba(255,255,255,.55);margin-left:-12px;mix-blend-mode:screen}
+
+  .motion-hint{display:none;margin:12px auto 0;width:max-content;align-items:center;gap:7px;font:inherit;font-size:.72rem;font-weight:700;color:var(--gold-2);
+    padding:8px 14px;border-radius:99px;border:1px solid rgba(227,189,109,.35);background:rgba(227,189,109,.1);cursor:pointer}
+  .motion-hint.show{display:flex}
+  .motion-hint svg{width:15px;height:15px}
 
   /* countdown "balance" */
   .balance{padding:18px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -302,6 +309,7 @@
   <div class="card-wrap rise">
     <div class="wcard" id="wcard">
       <div class="sheen"></div>
+      <div class="glare"></div>
       <svg class="wave" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.2"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="90"/></svg>
       <div class="wc-top">
         <div class="wc-brand">#MAL<span>amar</span>FIRA</div>
@@ -317,6 +325,10 @@
                 <div class="wc-logo"><i></i><i></i></div>
       </div>
     </div>
+    <button class="motion-hint" id="motionHint" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2M3 8c-1 2.5-1 5.5 0 8M21 8c1 2.5 1 5.5 0 8"/></svg>
+      <span id="motionTxt">Tap to make the card move with your phone</span>
+    </button>
   </div>
 
   <!-- Countdown -->
@@ -549,13 +561,43 @@
   }
   tick(); setInterval(tick,1000);
 
-  /* card tilt */
-  const card=document.getElementById('wcard');
-  function tilt(x,y){const r=card.getBoundingClientRect();const rx=((y-r.top)/r.height-.5)*-12, ry=((x-r.left)/r.width-.5)*14;card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;}
-  card.addEventListener('pointermove',e=>tilt(e.clientX,e.clientY));
-  card.addEventListener('pointerleave',()=>card.style.transform='');
-  if(window.DeviceOrientationEvent && matchMedia('(pointer:coarse)').matches){
-    window.addEventListener('deviceorientation',e=>{ if(e.gamma==null) return; card.style.transform=`rotateX(${Math.max(-10,Math.min(10,(e.beta-45)/4))*-1}deg) rotateY(${Math.max(-12,Math.min(12,e.gamma/3))}deg)`; });
+  /* card tilt: follows finger on desktop, follows the phone's movement on mobile */
+  const card=document.getElementById('wcard'), hint=document.getElementById('motionHint');
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const clampN=(v,a)=>Math.max(-a,Math.min(a,v));
+  let tX=0,tY=0,cX=0,cY=0,base=null,gyro=false;
+  (function loop(){ // smooth easing toward the target angle
+    cX+=(tX-cX)*.12; cY+=(tY-cY)*.12;
+    card.style.transform=`rotateX(${cX.toFixed(2)}deg) rotateY(${cY.toFixed(2)}deg)`;
+    card.style.setProperty('--gx',(50+cY*3.2).toFixed(1)+'%');
+    card.style.setProperty('--gy',(40-cX*3.2).toFixed(1)+'%');
+    requestAnimationFrame(loop);
+  })();
+  card.addEventListener('pointermove',e=>{ if(gyro||e.pointerType!=='mouse') return;
+    const r=card.getBoundingClientRect(); tX=((e.clientY-r.top)/r.height-.5)*-14; tY=((e.clientX-r.left)/r.width-.5)*16; });
+  card.addEventListener('pointerleave',()=>{ if(!gyro){tX=0;tY=0;} });
+
+  function onTilt(e){
+    if(e.beta==null||e.gamma==null) return;
+    gyro=true;
+    // account for the phone being held sideways
+    const a=(screen.orientation&&screen.orientation.angle!=null)?screen.orientation.angle:(window.orientation||0);
+    let fb=e.beta, lr=e.gamma;
+    if(a===90){fb=-e.gamma;lr=e.beta;} else if(a===-90||a===270){fb=e.gamma;lr=-e.beta;} else if(a===180){fb=-e.beta;lr=-e.gamma;}
+    if(!base) base={fb,lr};
+    // slowly re-centre so the card rests flat however the guest holds the phone
+    base.fb+=(fb-base.fb)*.015; base.lr+=(lr-base.lr)*.015;
+    tX=clampN(-(fb-base.fb)*.7,15); tY=clampN((lr-base.lr)*.7,18);
+  }
+  function startGyro(){ addEventListener('deviceorientation',onTilt); hint.classList.remove('show'); }
+  if(!still && 'DeviceOrientationEvent' in window && matchMedia('(pointer:coarse)').matches){
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){ // iPhone / iPad: must ask after a tap
+      hint.classList.add('show');
+      const ask=()=>DeviceOrientationEvent.requestPermission().then(r=>{
+        if(r==='granted') startGyro(); else document.getElementById('motionTxt').textContent='Motion is turned off for this site';
+      }).catch(()=>{});
+      hint.addEventListener('click',ask); card.addEventListener('click',()=>{ if(!gyro) ask(); });
+    } else startGyro(); // Android: works straight away
   }
 
   /* ---------- page router (#/venue, #/agenda, #/dress, #/seat) ---------- */
