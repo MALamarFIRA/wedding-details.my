@@ -214,6 +214,33 @@
   .lb-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--stroke-hi);background:rgba(255,255,255,.1);backdrop-filter:blur(12px);color:#fff;font-size:1.3rem;cursor:pointer}
   .lb-hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;text-align:center;color:var(--sub);font-size:.72rem;font-weight:600}
 
+  /* ---------- pages ---------- */
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .45s cubic-bezier(.2,.8,.2,1)}
+  .page.active.from-left{animation-name:pageInL}
+  @keyframes pageIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+  @keyframes pageInL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+  .ph{display:flex;align-items:center;gap:14px;margin:4px 0 22px}
+  .ph h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .ph small{color:var(--sub);font-size:.8rem}
+  .back{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center}
+  .back svg{width:20px;height:20px;color:var(--gold-2)}
+  .sec-h a{font-size:.75rem;color:var(--gold);font-weight:700}
+  .seat-note{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px}
+  .seat-note svg{width:22px;height:22px;flex:none;color:var(--gold-2)}
+  .seat-note p{font-size:.8rem;color:var(--sub)}
+  #upnext li{pointer-events:none}
+
+  /* centre AI button in tab bar */
+  .tab-ai-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:.62rem;font-weight:700;color:var(--gold-2);position:relative;z-index:2}
+  .tab-ai{width:62px;height:62px;margin-top:-34px;border-radius:50%;border:4px solid rgba(20,5,10,.85);cursor:pointer;display:grid;place-items:center;color:#2b0a12;position:relative;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 10px 28px rgba(227,189,109,.45),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
+  .tab-ai:active{transform:scale(.9)}
+  .tab-ai svg{width:26px;height:26px}
+  .tab-ai::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(227,189,109,.55);animation:ripple 2.6s ease-out infinite;pointer-events:none}
+  .tabbar{overflow:visible;align-items:flex-end}
+  .tab-ind.off{opacity:0}
+
   /* ---------- AI assistant ---------- */
   .fab{position:fixed;z-index:20;right:max(18px,calc(50% - 212px));bottom:calc(env(safe-area-inset-bottom) + 100px);width:58px;height:58px;border-radius:20px;border:1px solid rgba(255,255,255,.35);cursor:pointer;display:grid;place-items:center;color:#2b0a12;
     background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 12px 30px rgba(227,189,109,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .25s cubic-bezier(.5,1.6,.4,1)}
@@ -264,6 +291,7 @@
 <div class="noise" aria-hidden="true"></div>
 
 <main class="app" id="top">
+<div class="page active" data-page="home">
 
   <div class="topbar rise">
     <div class="hello"><small>Assalamualaikum, dear guest</small><b>You're invited ✨</b></div>
@@ -312,15 +340,28 @@
 
   <!-- Quick actions -->
   <div class="actions rise">
-    <a class="act" href="#venue"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>Venue</a>
-    <a class="act" href="#agenda"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>Agenda</a>
-    <a class="act" href="#dress"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div>Dress</a>
-    <a class="act" href="#qr"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>Seat</a>
+    <a class="act" href="#/venue"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>Venue</a>
+    <a class="act" href="#/agenda"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>Agenda</a>
+    <a class="act" href="#/dress"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div>Dress</a>
+    <a class="act" href="#/seat"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>Seat</a>
   </div>
 
+  <!-- Coming up (filled from the agenda by script) -->
+  <section class="rise">
+    <div class="sec-h"><h2 id="upTitle">Coming up</h2><a href="#/agenda">See all ›</a></div>
+    <a class="glass" href="#/agenda" style="display:block"><ul class="tx" id="upnext"></ul></a>
+  </section>
+
+  <div class="foot rise"><div class="sig">Akmal &amp; Musfirah</div>We look forward to celebrating with you</div>
+</div>
+
+<!-- ============ VENUE PAGE ============ -->
+<div class="page" data-page="venue">
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Venue</h1><small>Grand Ballroom · Miri, Sarawak</small></div></div>
+
   <!-- Venue -->
-  <section id="venue" class="rise">
-    <div class="sec-h"><h2>Venue</h2><span>Miri, Sarawak</span></div>
+  <section class="rise">
+    
     <div class="glass pad">
       <div class="venue-row">
         <div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
@@ -354,10 +395,15 @@
       </div>
     </div>
   </section>
+</div>
+
+<!-- ============ AGENDA PAGE ============ -->
+<div class="page" data-page="agenda">
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Agenda</h1><small>Saturday, 1 May 2027</small></div></div>
 
   <!-- Agenda -->
-  <section id="agenda" class="rise">
-    <div class="sec-h"><h2>Agenda</h2><span>Sat, 1 May 2027</span></div>
+  <section class="rise">
+    
     <div class="glass">
       <ul class="tx" id="tx">
         <li data-s="10:00" data-e="10:45"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div class="tm"><b>Guest Arrival</b><small>Please be seated by 10:45</small></div><div class="amt">10:00 AM<small>to 10:45</small></div></li>
@@ -374,10 +420,15 @@
       <div><b>DOORS CLOSE WHEN THE CEREMONY BEGINS</b><p>The hall stays closed until the wedding ceremony is completed. To witness the ceremony, please arrive and be seated between <strong>10:00 – 10:45 AM</strong>.</p></div>
     </div>
   </section>
+</div>
+
+<!-- ============ DRESS PAGE ============ -->
+<div class="page" data-page="dress">
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Dress Code</h1><small>Traditional attire / formal</small></div></div>
 
   <!-- Dress code -->
-  <section id="dress" class="rise">
-    <div class="sec-h"><h2>Dress Code</h2><span>Please note</span></div>
+  <section class="rise">
+    
     <div class="glass pad">
       <div class="dress-main">
         <div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div>
@@ -393,10 +444,15 @@
       </div>
     </div>
   </section>
+</div>
+
+<!-- ============ SEAT PAGE ============ -->
+<div class="page" data-page="seat">
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Seating &amp; Guestbook</h1><small>Scan the QR or tap a card</small></div></div>
 
   <!-- QR -->
-  <section id="qr" class="rise">
-    <div class="sec-h"><h2>Seating &amp; Guestbook</h2><span>Scan or tap</span></div>
+  <section class="rise">
+    
     <div class="qr-grid">
       <a class="glass qr" href="https://malamarfira.github.io/seat-finder.my/" target="_blank" rel="noopener">
         <div class="qr-box"><svg viewBox="0 0 35 35" class="segno"><path class="qrline" stroke="#2b0a12" d="M1 1.5h7m2 0h3m2 0h1m2 0h4m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m4 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h4m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h3m3 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m2 0h3m2 0h2m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h7m1 0h1m1 0h1m1 0h1m-24 1h3m1 0h2m2 0h2m6 0h2m2 0h1m8 0h2m-32 1h1m1 0h4m1 0h3m1 0h3m1 0h1m3 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h5m1 0h4m1 0h2m-32 1h5m5 0h2m1 0h3m3 0h1m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h2m1 0h1m6 0h3m2 0h3m1 0h1m1 0h2m2 0h2m1 0h1m-31 1h2m1 0h2m1 0h4m4 0h2m2 0h1m4 0h1m2 0h1m1 0h1m1 0h1m-32 1h3m1 0h4m2 0h2m6 0h5m1 0h1m1 0h2m2 0h1m-30 1h1m6 0h1m4 0h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h1m-31 1h1m2 0h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h4m2 0h2m1 0h3m-31 1h1m2 0h1m4 0h3m1 0h1m1 0h1m3 0h1m3 0h5m1 0h2m2 0h1m-29 1h1m1 0h4m2 0h4m4 0h3m1 0h2m1 0h2m1 0h2m-31 1h2m1 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h1m-33 1h2m2 0h1m1 0h6m2 0h4m1 0h1m1 0h1m1 0h1m5 0h4m-33 1h1m4 0h1m1 0h2m4 0h9m1 0h2m1 0h2m1 0h1m2 0h1m-27 1h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h6m-32 1h1m2 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-30 1h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h3m2 0h1m1 0h5m2 0h2m-25 1h1m3 0h1m1 0h1m1 0h1m2 0h1m3 0h2m3 0h2m-30 1h7m3 0h2m3 0h1m1 0h3m3 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m4 0h3m1 0h1m1 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m3 0h9m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h6m3 0h1m3 0h1m1 0h1m3 0h1m2 0h3m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h7m2 0h1m2 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m-33 1h7m2 0h1m1 0h2m2 0h1m2 0h4m1 0h1m4 0h1m1 0h1"/></svg></div>
@@ -411,24 +467,24 @@
       </a>
     </div>
   </section>
-
-  <div class="foot rise"><div class="sig">Akmal &amp; Musfirah</div>We look forward to celebrating with you</div>
+  <div class="glass seat-note rise">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg>
+    <p>Showing this page to someone else? They can scan the QR codes straight from your screen.</p>
+  </div>
+</div>
 </main>
 
 <!-- Tab bar -->
-<nav class="tabbar glass" id="tabbar" aria-label="Sections">
+<nav class="tabbar glass" id="tabbar" aria-label="Pages">
   <div class="tab-ind" id="tabInd"></div>
-  <a class="tab on" href="#top" data-t="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Home</a>
-  <a class="tab" href="#venue" data-t="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venue</a>
-  <a class="tab" href="#agenda" data-t="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Agenda</a>
-  <a class="tab" href="#dress" data-t="dress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>Dress</a>
-  <a class="tab" href="#qr" data-t="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 20h.01"/></svg>Seat</a>
+  <a class="tab on" href="#/" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+  <a class="tab" href="#/venue" data-t="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venue</a>
+  <div class="tab-ai-wrap"><button class="tab-ai" id="fab" aria-label="Ask the wedding assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.7l2.1-.3z" fill="currentColor" stroke-width="1"/></svg></button><span>Ask AI</span></div>
+  <a class="tab" href="#/dress" data-t="dress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>Dress</a>
+  <a class="tab" href="#/seat" data-t="seat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 20h.01"/></svg>Seat</a>
 </nav>
 
 <!-- AI assistant -->
-<button class="fab" id="fab" aria-label="Ask the wedding assistant">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.7l2.1-.3z" fill="currentColor" stroke-width="1"/></svg>
-</button>
 <div class="chat glass" id="chat" role="dialog" aria-label="Wedding assistant" aria-hidden="true">
   <div class="chat-h">
     <div class="bot-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8zM19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8zM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z"/></svg></div>
@@ -502,17 +558,43 @@
     window.addEventListener('deviceorientation',e=>{ if(e.gamma==null) return; card.style.transform=`rotateX(${Math.max(-10,Math.min(10,(e.beta-45)/4))*-1}deg) rotateY(${Math.max(-12,Math.min(12,e.gamma/3))}deg)`; });
   }
 
-  /* tab bar with liquid indicator */
+  /* ---------- page router (#/venue, #/agenda, #/dress, #/seat) ---------- */
   const tabs=[...document.querySelectorAll('.tab')], ind=document.getElementById('tabInd'), bar=document.getElementById('tabbar');
-  function moveInd(t){const r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();ind.style.left=(r.left-b.left)+'px';ind.style.width=r.width+'px';tabs.forEach(x=>x.classList.toggle('on',x===t));}
-  moveInd(tabs[0]); addEventListener('resize',()=>moveInd(document.querySelector('.tab.on')));
-  const secs=['top','venue','agenda','dress','qr'].map(id=>document.getElementById(id));
-  addEventListener('scroll',()=>{
-    let cur='top'; const y=innerHeight*.35;
-    secs.forEach(s=>{ if(s.id!=='top' && s.getBoundingClientRect().top<y) cur=s.id; });
-    if(innerHeight+scrollY>=document.body.scrollHeight-4) cur='qr';
-    const t=tabs.find(x=>x.dataset.t===cur); if(t && !t.classList.contains('on')) moveInd(t);
-  },{passive:true});
+  const pages=[...document.querySelectorAll('.page')], names=pages.map(p=>p.dataset.page);
+  function moveInd(name){
+    const t=tabs.find(x=>x.dataset.t===name);
+    tabs.forEach(x=>x.classList.toggle('on',x===t));
+    if(!t){ind.classList.add('off');return;}
+    ind.classList.remove('off');
+    const r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();ind.style.left=(r.left-b.left)+'px';ind.style.width=r.width+'px';
+  }
+  let current=null;
+  function route(){
+    let name=(location.hash.replace(/^#\/?/,'')||'home').split(/[?\/]/)[0];
+    if(name==='qr') name='seat';
+    if(!names.includes(name)) name='home';
+    if(name===current) return;
+    pages.forEach(p=>{const on=p.dataset.page===name;p.classList.toggle('active',on);p.classList.toggle('from-left',on&&name==='home'&&current!==null);});
+    current=name; moveInd(name); window.scrollTo(0,0);
+    const pg=pages.find(p=>p.dataset.page===name);
+    pg.querySelectorAll('.rise').forEach(el=>{el.style.transitionDelay='0ms';el.classList.add('in');});
+    document.title=(name==='home'?'':pg.querySelector('h1').textContent+' · ')+'Akmal & Musfirah · #MALamarFIRA';
+  }
+  addEventListener('hashchange',route); addEventListener('resize',()=>moveInd(current)); route();
+
+  /* "Coming up" on home: next 3 agenda items (first 3 before the day) */
+  (function(){
+    const items=[...document.querySelectorAll('#tx li')], now=new Date();
+    let start=0;
+    const kl=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kuching'}));
+    if(now>=new Date('2027-05-01T00:00:00+08:00') && now<new Date('2027-05-02T00:00:00+08:00')){
+      const mins=kl.getHours()*60+kl.getMinutes();
+      const i=items.findIndex(li=>{const [eh,em]=li.dataset.e.split(':').map(Number);return mins<eh*60+em;});
+      start=i<0?items.length-3:Math.min(i,items.length-3);
+      document.getElementById('upTitle').textContent='Happening today';
+    }
+    items.slice(start,start+3).forEach(li=>document.getElementById('upnext').appendChild(li.cloneNode(true)));
+  })();
 
   /* lightbox with zoom & pan */
   const frame=document.getElementById('mapFrame'), src=document.getElementById('mapImg');
@@ -554,7 +636,7 @@
 /* ================= AI assistant ================= */
 (function(){
   // ⬇️ Paste your Apps Script Web App URL (ends with /exec) here
-  const BOT_URL = 'https://script.google.com/macros/s/AKfycbx_j9Z1QCXzxHiF2hF7mgyVCYKpMO2bkSLN00LMucJtbwUKdu-0K70yBprkomp03bba/exec';
+  const BOT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 
   const fab=document.getElementById('fab'), chat=document.getElementById('chat'), box=document.getElementById('msgs');
   const form=document.getElementById('composer'), q=document.getElementById('q'), send=document.getElementById('send'), sugg=document.getElementById('sugg');
