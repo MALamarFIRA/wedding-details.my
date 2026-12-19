@@ -1076,7 +1076,7 @@
         return;
       }
       // Android & others: normal download → appears in Gallery / Google Photos under Downloads
-      setTimeout(()=>showToast(isIOS?'If it opened in Files, press and hold the QR and tap "Save to Photos"':'Saved ✓ Find it in Gallery → Downloads'),300);
+      setTimeout(()=>showToast(isIOS?'If it opened in Files, press and hold the QR and tap "Save to Photos"':'Saved ✓'),300);
     });
     if(isIOS) save.lastChild.textContent='Save QR to Photos';
   })();
