@@ -248,6 +248,51 @@
   .sw i{width:24px;height:24px;border-radius:8px;flex:none;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
   .sw i::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#ff5f78;transform:rotate(-45deg)}
 
+  /* outfit ideas */
+  .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--stroke);margin-bottom:12px}
+  .seg button{position:relative;z-index:1;font:inherit;font-size:.84rem;font-weight:800;padding:10px;border:none;background:none;color:var(--sub);cursor:pointer;border-radius:12px;transition:color .25s}
+  .seg button.on{color:#2b0a12}
+  .seg-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:12px;background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));transition:transform .4s cubic-bezier(.5,1.5,.4,1)}
+  .seg.right .seg-ind{transform:translateX(100%)}
+  .dr{position:relative;height:340px;border-radius:24px;overflow:hidden;margin-bottom:12px;
+    background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.25))}
+  .dr-canvas,.dr-canvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+  .dr-flat{position:absolute;inset:18px 0 36px;display:none;place-items:center}
+  .dr.flat .dr-flat{display:grid} .dr-flat svg{height:100%;width:auto}
+  .dr-tabs{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+  .dr-tabs button{font:inherit;font-size:.76rem;font-weight:800;padding:8px 14px;border-radius:99px;border:1px solid var(--stroke);background:rgba(255,255,255,.06);color:var(--sub);cursor:pointer;white-space:nowrap;transition:all .25s}
+  .dr-tabs button.on{background:linear-gradient(135deg,var(--gold-2),var(--gold-dk));color:#2b0a12}
+  .dr-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;color:var(--sub);padding:6px 11px;border-radius:99px;background:rgba(20,5,10,.45);pointer-events:none;transition:opacity .4s}
+  .dr-hint svg{width:13px;height:13px}
+  .dr.touched .dr-hint,.dr.flat .dr-hint{opacity:0}
+  .oc[hidden]{display:none}
+  .dr-panel{padding:12px 14px 14px;margin-bottom:12px}
+  .dr-parts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--stroke);margin-bottom:12px}
+  .dr-parts button{font:inherit;font-size:.76rem;font-weight:800;padding:9px 4px;border-radius:10px;border:none;background:none;color:var(--sub);cursor:pointer;transition:all .2s}
+  .dr-parts button.on{background:rgba(227,189,109,.18);color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(227,189,109,.4)}
+  .dr-note{font-size:.76rem;color:var(--sub);font-style:italic}
+  .oc{padding:16px}.oc + .oc{margin-top:12px}
+  .oc-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .oc-h .venue-ic{width:42px;height:42px;border-radius:14px}
+  .oc-h b{display:block;font-size:.95rem}.oc-h small{color:var(--sub);font-size:.76rem}
+  .oc-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .oc-list li{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);position:relative;padding-left:30px}
+  .oc-list li::before{content:"";position:absolute;left:12px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .oc-list b{font-size:.84rem}.oc-list span{font-size:.76rem;color:var(--sub);line-height:1.4}
+  .oc-colours{padding:14px 16px;margin-bottom:12px}
+  .outfits{--oc2:color-mix(in srgb,var(--oc) 62%,#000)}
+  .av-stage{height:180px;margin:2px 0 12px;border-radius:18px;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.14),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.12));border:1px solid var(--stroke)}
+  .avatar-svg{height:168px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));animation:sway 5s ease-in-out infinite}
+  .avatar-svg *{transition:fill .35s ease,stroke .35s ease}
+  @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .cdots{display:flex;flex-wrap:wrap;gap:8px}
+  .cchip{font:inherit;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+  .cchip.on{border-color:var(--gold-2)!important;background:rgba(227,189,109,.16)!important}
+  .cdots span,.cchip{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:6px 10px 6px 6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+  .cdots button{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:6px 10px 6px 6px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--stroke)}
+  .cdots i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+
   /* qr */
   .qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .qr{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px 14px;transition:transform .2s}
@@ -625,6 +670,39 @@
         <div class="sw"><i style="background:#fff"></i>White</div>
       </div>
     </div>
+  </section>
+
+  <!-- Outfit ideas: 3D dressing room -->
+  <section class="rise outfits" style="--oc:#9fbcd6">
+    <div class="sec-h"><h2>Outfit Ideas</h2><span>Try colours in 3D</span></div>
+    <div class="seg" id="segG" role="tablist">
+      <button class="on" type="button" data-v="men" role="tab">👔 Men</button>
+      <button type="button" data-v="women" role="tab">👗 Women</button>
+      <i class="seg-ind"></i>
+    </div>
+    <div class="lbl" style="text-align:center;margin-bottom:6px">Choose a look</div>
+    <div class="dr-tabs" id="segA">
+      <button class="on" type="button" data-v="trad">Traditional Malay</button>
+      <button type="button" data-v="formal">Formal</button>
+    </div>
+    <div class="glass dr" id="dr3d">
+      <div class="dr-canvas"></div>
+      <div class="dr-flat"></div>
+      <div class="dr-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Drag to rotate</div>
+    </div>
+    <div class="glass dr-panel">
+      <div class="dr-parts" id="drParts">
+        <button type="button" class="on" data-p="top">Top</button>
+        <button type="button" data-p="bottom">Bottom</button>
+        <button type="button" data-p="shoes">Shoes</button>
+        <button type="button" data-p="head">Head</button>
+      </div>
+      <div class="cdots" id="drOpts" style="display:none"></div>
+      <div class="lbl" id="drColLbl">Colour</div>
+      <div class="cdots" id="drCols"></div>
+    </div>
+    <div class="glass oc" data-g="men" data-a="trad"><div class="oc-h"><div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/><path d="M12 6v15"/></svg></div><div><b>Traditional Malay</b><small>Baju Melayu look</small></div></div><ul class="oc-list"><li><b>Baju Melayu</b><span>Cekak musang or teluk belanga</span></li><li><b>Samping</b><span>Songket or woven samping around the waist</span></li><li><b>Songkok</b><span>Completes the traditional look</span></li><li><b>Shoes</b><span>Closed shoes, such as leather shoes or loafers (no sandals)</span></li></ul></div><div class="glass oc" data-g="men" data-a="formal" hidden><div class="oc-h"><div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 4-3 2v12H8V9L5 7z"/><path d="M12 3l-2 5 2 2 2-2z"/></svg></div><div><b>Formal</b><small>Smart &amp; neat</small></div></div><ul class="oc-list"><li><b>Batik shirt</b><span>Long-sleeved batik is perfect for Malaysian weddings</span></li><li><b>Blazer &amp; slacks</b><span>Plain blazer over a neat top with tailored trousers</span></li><li><b>Shoes</b><span>Leather shoes or smart loafers</span></li></ul></div><div class="glass oc" data-g="women" data-a="trad" hidden><div class="oc-h"><div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/><path d="M12 6v15"/></svg></div><div><b>Traditional Malay</b><small>Baju Kurung &amp; Kebaya</small></div></div><ul class="oc-list"><li><b>Baju Kurung</b><span>Classic, Pahang or modern cut</span></li><li><b>Kebaya</b><span>Kebaya labuh or kebaya nyonya with a long skirt</span></li><li><b>Tudung / selendang</b><span>Matching or soft-toned scarf</span></li><li><b>Shoes</b><span>Heels, wedges or dressy flats</span></li></ul></div><div class="glass oc" data-g="women" data-a="formal" hidden><div class="oc-h"><div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 4-3 2v12H8V9L5 7z"/><path d="M12 3l-2 5 2 2 2-2z"/></svg></div><div><b>Formal</b><small>Elegant &amp; modest</small></div></div><ul class="oc-list"><li><b>Maxi dress</b><span>Long, modest dress in a solid or floral print</span></li><li><b>Jubah / abaya</b><span>Flowy and comfortable, with light embellishment</span></li><li><b>Blouse &amp; long skirt</b><span>Or palazzo pants for a modern touch</span></li><li><b>Shoes</b><span>Heels, block heels or dressy flats</span></li></ul></div>
+    <template id="av-mt"><svg class="avatar-svg" viewBox="0 0 120 200" aria-hidden="true"><path d="M46 128 L44 186 L56 186 L60 138 L64 186 L76 186 L74 128Z" fill="var(--oc)"/><rect x="41" y="184" width="16" height="7" rx="3.5" fill="#2a1a16"/><rect x="63" y="184" width="16" height="7" rx="3.5" fill="#2a1a16"/><path d="M40 66 Q60 58 80 66 L86 132 Q60 138 34 132Z" fill="var(--oc)"/><path d="M40 66 L26 112 L34 115 L46 82Z" fill="var(--oc)"/><path d="M80 66 L94 112 L86 115 L74 82Z" fill="var(--oc)"/><circle cx="29" cy="116" r="4.5" fill="#d7a77d"/><circle cx="91" cy="116" r="4.5" fill="#d7a77d"/><path d="M37 100 Q60 95 83 100 L86 140 Q60 146 34 140Z" fill="#2c2433"/><path d="M40 112 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 M40 128 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6" stroke="var(--oc)" stroke-width="1.3" fill="none" opacity=".8"/><path d="M37 100 Q60 95 83 100" stroke="var(--oc2)" stroke-width="2.5" fill="none"/><rect x="53" y="58" width="14" height="7" rx="2" fill="var(--oc2)"/><circle cx="60" cy="72" r="1.4" fill="#fff" opacity=".8"/><circle cx="60" cy="79" r="1.4" fill="#fff" opacity=".8"/><circle cx="60" cy="86" r="1.4" fill="#fff" opacity=".8"/><rect x="55" y="50" width="10" height="10" fill="#c08f66"/><circle cx="60" cy="40" r="15" fill="#d7a77d"/><circle cx="55" cy="40" r="1.6" fill="#3a2418"/><circle cx="65" cy="40" r="1.6" fill="#3a2418"/><path d="M56 46 q4 3 8 0" stroke="#3a2418" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="45" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><ellipse cx="69" cy="45" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><path d="M45 33 Q45 21 60 20 Q75 21 75 33 Z" fill="#1c1418"/><rect x="45" y="30" width="30" height="5" rx="1" fill="#1c1418"/></svg></template><template id="av-mf"><svg class="avatar-svg" viewBox="0 0 120 200" aria-hidden="true"><path d="M46 122 L44 186 L56 186 L60 132 L64 186 L76 186 L74 122Z" fill="#3a3346"/><rect x="41" y="184" width="16" height="7" rx="3.5" fill="#2a1a16"/><rect x="63" y="184" width="16" height="7" rx="3.5" fill="#2a1a16"/><path d="M48 64 L72 64 L74 124 L46 124Z" fill="#efe6da"/><g stroke="var(--oc2)" stroke-width="1.4" fill="none" opacity=".9"><circle cx="54" cy="76" r="3"/><circle cx="66" cy="88" r="3"/><circle cx="54" cy="100" r="3"/><circle cx="66" cy="112" r="3"/><path d="M58 70 q2 4 4 0 M58 94 q2 4 4 0 M58 118 q2 4 4 0"/></g><path d="M40 66 Q48 60 52 62 L60 100 L56 126 L36 124Z" fill="var(--oc)"/><path d="M80 66 Q72 60 68 62 L60 100 L64 126 L84 124Z" fill="var(--oc)"/><path d="M52 62 L58 84 L50 76Z M68 62 L62 84 L70 76Z" fill="var(--oc2)"/><path d="M40 66 L28 114 L36 117 L46 84Z" fill="var(--oc)"/><path d="M80 66 L92 114 L84 117 L74 84Z" fill="var(--oc)"/><circle cx="31" cy="118" r="4.5" fill="#d7a77d"/><circle cx="89" cy="118" r="4.5" fill="#d7a77d"/><circle cx="60" cy="108" r="1.6" fill="var(--oc2)"/><rect x="55" y="50" width="10" height="12" fill="#c08f66"/><circle cx="60" cy="40" r="15" fill="#d7a77d"/><circle cx="55" cy="40" r="1.6" fill="#3a2418"/><circle cx="65" cy="40" r="1.6" fill="#3a2418"/><path d="M56 46 q4 3 8 0" stroke="#3a2418" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="45" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><ellipse cx="69" cy="45" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><path d="M45 38 Q44 22 60 22 Q76 22 75 38 Q72 29 60 29 Q48 29 45 38Z" fill="#2b1a14"/></svg></template><template id="av-ft"><svg class="avatar-svg" viewBox="0 0 120 200" aria-hidden="true"><path d="M42 118 L36 188 L84 188 L78 118Z" fill="var(--oc2)"/><path d="M48 120 L46 188 M60 120 L60 188 M72 120 L74 188" stroke="var(--oc)" stroke-width="1" opacity=".5"/><rect x="44" y="186" width="13" height="6" rx="3" fill="#2a1a16"/><rect x="63" y="186" width="13" height="6" rx="3" fill="#2a1a16"/><path d="M42 68 Q60 60 78 68 L86 146 Q60 152 34 146Z" fill="var(--oc)"/><path d="M42 68 L28 114 L36 117 L48 84Z" fill="var(--oc)"/><path d="M78 68 L92 114 L84 117 L72 84Z" fill="var(--oc)"/><circle cx="31" cy="118" r="4.3" fill="#d7a77d"/><circle cx="89" cy="118" r="4.3" fill="#d7a77d"/><path d="M50 150 Q60 146 70 150" stroke="var(--oc2)" stroke-width="1.5" fill="none" opacity=".6"/><path d="M38 44 Q38 18 60 18 Q82 18 82 44 L86 86 Q60 96 34 86Z" fill="var(--oc2)"/><path d="M44 44 Q44 26 60 26 Q76 26 76 44 Q76 58 60 60 Q44 58 44 44Z" fill="var(--oc2)"/><circle cx="60" cy="42" r="14" fill="#d7a77d"/><circle cx="55" cy="42" r="1.6" fill="#3a2418"/><circle cx="65" cy="42" r="1.6" fill="#3a2418"/><path d="M56 48 q4 3 8 0" stroke="#3a2418" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="47" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><ellipse cx="69" cy="47" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><path d="M45 34 Q48 24 60 24 Q72 24 75 34 Q68 28 60 28 Q52 28 45 34Z" fill="var(--oc2)"/><path d="M40 70 Q60 80 80 70" stroke="var(--oc)" stroke-width="1.3" fill="none" opacity=".6"/></svg></template><template id="av-ff"><svg class="avatar-svg" viewBox="0 0 120 200" aria-hidden="true"><path d="M44 66 Q60 60 76 66 L90 188 L30 188Z" fill="var(--oc)"/><path d="M52 100 L44 188 M60 100 L60 188 M68 100 L76 188" stroke="var(--oc2)" stroke-width="1.2" opacity=".45"/><path d="M45 100 Q60 104 75 100 L75 106 Q60 110 45 106Z" fill="var(--oc2)"/><path d="M44 66 L30 116 L38 119 L50 84Z" fill="var(--oc)"/><path d="M76 66 L90 116 L82 119 L70 84Z" fill="var(--oc)"/><circle cx="33" cy="120" r="4.3" fill="#d7a77d"/><circle cx="87" cy="120" r="4.3" fill="#d7a77d"/><rect x="44" y="186" width="13" height="6" rx="3" fill="#2a1a16"/><rect x="63" y="186" width="13" height="6" rx="3" fill="#2a1a16"/><path d="M38 44 Q38 18 60 18 Q82 18 82 44 L84 78 Q60 88 36 78Z" fill="#e9dccb"/><circle cx="60" cy="42" r="14" fill="#d7a77d"/><circle cx="55" cy="42" r="1.6" fill="#3a2418"/><circle cx="65" cy="42" r="1.6" fill="#3a2418"/><path d="M56 48 q4 3 8 0" stroke="#3a2418" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="47" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><ellipse cx="69" cy="47" rx="2.6" ry="1.6" fill="#e58f8f" opacity=".45"/><path d="M45 34 Q48 24 60 24 Q72 24 75 34 Q68 28 60 28 Q52 28 45 34Z" fill="#e9dccb"/><circle cx="60" cy="64" r="2" fill="var(--oc2)"/></svg></template>
   </section>
 </div>
 
@@ -1099,6 +1177,254 @@
   if(welcomed) setTimeout(autoAsk,700);
   else addEventListener('mf-welcome-closed',()=>{ Promise.resolve(window.__mfMotion).then(()=>setTimeout(autoAsk,400)); },{once:true});
 })();
+
+/* ================= Outfit ideas: gender + quick looks ================= */
+(function(){
+  const wrap=document.querySelector('.outfits'); if(!wrap) return;
+  const st={g:'men',a:'trad'};
+  const showCard=()=>wrap.querySelectorAll('.oc').forEach(c=>c.hidden=!(c.dataset.g===st.g&&c.dataset.a===st.a));
+  function bind(id,key,slide,fn){
+    const box=document.getElementById(id);
+    box.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{
+      box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      if(slide) box.classList.toggle('right',i===1);
+      st[key]=b.dataset.v; showCard(); if(window.mfDress) mfDress[fn](b.dataset.v);
+    }));
+  }
+  bind('segG','g',true,'gender'); bind('segA','a',false,'look');
+})();
+
+/* ================= 3D dressing room: mix & match ================= */
+(function(){
+  const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  const stage=document.getElementById('dr3d'); if(!stage) return;
+  const wrap=document.querySelector('.outfits');
+
+  // ---------- catalogue ----------
+  const OUTFIT_COLOURS=[['Sage','#9db4a0'],['Navy','#2f3e6b'],['Dusty pink','#d9a7b0'],['Lilac','#b9a7d6'],['Dusty blue','#9fbcd6'],['Emerald','#1f6b5a'],['Nude','#c8a98a'],['Olive','#7a8f6a'],['Mauve','#8c5b66'],['Charcoal','#3a3346']];
+  const SHOE_COLOURS=[['Black','#1d1719'],['Brown','#5a3a28'],['Tan','#a87b52'],['Nude','#d2b49a'],['Navy','#26304f']];
+  const PARTS={
+    men:{
+      top:[['melayu','Baju Melayu'],['batik','Batik shirt'],['blazer','Blazer + batik']],
+      bottom:[['samping','Trousers + samping'],['trousers','Trousers']],
+      shoes:[['leather','Leather'],['loafer','Loafers']],
+      head:[['songkok','Songkok'],['hair','Hair only']]
+    },
+    women:{
+      top:[['kurung','Baju Kurung'],['kebaya','Kebaya'],['blouse','Blouse'],['abaya','Abaya (full)']],
+      bottom:[['kain','Kain'],['skirt','Flowy skirt'],['palazzo','Palazzo']],
+      shoes:[['heels','Heels'],['flats','Flats'],['wedges','Wedges']],
+      head:[['hijab','Hijab'],['none','No hijab']]
+    }
+  };
+  const LOOKS={
+    men:{ trad:{top:'melayu',bottom:'samping',shoes:'loafer',head:'songkok',c:{top:'#9fbcd6',bottom:'#9fbcd6',shoes:'#5a3a28'}},
+          formal:{top:'blazer',bottom:'trousers',shoes:'leather',head:'hair',c:{top:'#2f3e6b',bottom:'#3a3346',shoes:'#1d1719'}} },
+    women:{ trad:{top:'kurung',bottom:'kain',shoes:'heels',head:'hijab',c:{top:'#d9a7b0',bottom:'#8c5b66',shoes:'#d2b49a',head:'#8c5b66'}},
+            formal:{top:'blouse',bottom:'skirt',shoes:'flats',head:'none',c:{top:'#9db4a0',bottom:'#7a8f6a',shoes:'#d2b49a'}} }
+  };
+  const S={g:'men',look:'trad',part:'top'}; let O=JSON.parse(JSON.stringify(LOOKS.men.trad));
+  const HEAD_COLOURS=[['Cream','#ece2d4'],...OUTFIT_COLOURS];
+
+  // ---------- UI ----------
+  const partTabs=document.getElementById('drParts'), optBox=document.getElementById('drOpts'), colBox=document.getElementById('drCols'), colLbl=document.getElementById('drColLbl');
+  function chip(label,on,attrs,dot){ return `<button type="button" class="cchip${on?' on':''}" ${attrs}>${dot?`<i style="background:${dot}"></i>`:''}${label}</button>`; }
+  function renderUI(){
+    const P=PARTS[S.g];
+    const hasHijab=S.g==='women'&&O.head==='hijab'; if(S.part==='head'&&!hasHijab) S.part='top';
+    partTabs.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.p===S.part); if(b.dataset.p==='head'){ b.textContent='Hijab'; b.hidden=!hasHijab; } });
+    optBox.innerHTML=P[S.part].map(([k,l])=>chip(l,O[S.part]===k,`data-o="${k}"`)).join('');
+    let cols=null, note='';
+    if(S.part==='shoes') cols=SHOE_COLOURS;
+    else if(S.part==='head') cols=(S.g==='women'&&O.head==='hijab')?HEAD_COLOURS:null;
+    else if(S.part==='bottom'&&S.g==='women'&&O.top==='abaya'){ note='The abaya is full length, so no bottom is needed.'; }
+    else cols=OUTFIT_COLOURS;
+    colLbl.textContent=cols?(S.part==='head'?'Hijab colour':S.part[0].toUpperCase()+S.part.slice(1)+' colour'):'';
+    colBox.innerHTML=cols?cols.map(([n,c])=>chip(n,(O.c[S.part]||'').toLowerCase()===c,`data-c="${c}"`,c)).join(''):(note?`<p class="dr-note">${note}</p>`:'<p class="dr-note">No colour options for this one.</p>');
+    optBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{ O[S.part]=b.dataset.o; renderUI(); redraw(); });
+    colBox.querySelectorAll('button').forEach(b=>b.onclick=()=>{ O.c[S.part]=b.dataset.c; renderUI(); redraw(); });
+    wrap.style.setProperty('--oc',O.c.top||'#9fbcd6');
+  }
+  partTabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{ S.part=b.dataset.p; renderUI(); });
+  window.mfDress={
+    gender(g){ S.g=g; O=JSON.parse(JSON.stringify(LOOKS[g][S.look])); renderUI(); redraw(); },
+    look(l){ S.look=l; O=JSON.parse(JSON.stringify(LOOKS[S.g][l])); renderUI(); redraw(); },
+    _view(a){ spin=0; vel=0; if(rig) rig.rotation.y=a; }, _state:()=>({S,O})
+  };
+
+  // ---------- 3D ----------
+  let T, renderer, scene, camera, rig, model, loaded=false, ok=false, spin=.35, vel=0, drag=null, t0=performance.now();
+  function redraw(){ if(ok) build(); else fallback(); }
+  function load(){
+    if(loaded) return; loaded=true;
+    if(window.THREE){ init(); return; }
+    const s=document.createElement('script'); s.src=THREE_URL; s.async=true; s.onload=init; s.onerror=fallback; document.head.appendChild(s);
+    setTimeout(()=>{ if(!ok) fallback(); },8000);
+  }
+  function fallback(){
+    if(ok) return; stage.classList.add('flat');
+    const key=(S.g==='men'?'m':'f')+(S.look==='trad'?'t':'f'); const tpl=document.getElementById('av-'+key);
+    stage.querySelector('.dr-flat').innerHTML=tpl?tpl.innerHTML:'';
+  }
+  const SKIN='#c99470', SKIN_SH='#b88260', HAIR='#231612', CREAM='#ece2d4';
+  const mat=(color,o={})=>new T.MeshStandardMaterial(Object.assign({color,roughness:.68,metalness:0},o));
+  const cloth=(color,o={})=>mat(color,Object.assign({roughness:.85,side:T.DoubleSide},o));
+  const shade=(hex,f)=>{ const c=new T.Color(hex); c.multiplyScalar(f); return '#'+c.getHexString(); };
+  const tint=(hex,f)=>{ const c=new T.Color(hex); c.lerp(new T.Color('#ffffff'),f); return '#'+c.getHexString(); };
+  function add(geo,m,x,y,z,parent){ const me=new T.Mesh(geo,m); me.position.set(x||0,y||0,z||0); me.castShadow=true; (parent||model).add(me); return me; }
+  const sph=(r,ws=32,hs=24,ps=0,pl=Math.PI*2,ts=0,tl=Math.PI)=>new T.SphereGeometry(r,ws,hs,ps,pl,ts,tl);
+  const cyl=(rt,rb,h,seg=32,open=false,ts=0,tl=Math.PI*2)=>new T.CylinderGeometry(rt,rb,h,seg,1,open,ts,tl);
+  function ell(r,sx,sy,sz,m,x,y,z,parent){ const e=add(sph(r),m,x,y,z,parent); e.scale.set(sx,sy,sz); return e; }
+  // smooth garment from a side profile [[radius,y],...], flattened front-to-back like a real body
+  function lathe(pts,m,depth=.74,phiStart=0,phiLen=Math.PI*2,parent){
+    const g=new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),48,phiStart,phiLen);
+    const me=add(g,m,0,0,0,parent); me.scale.z=depth; return me;
+  }
+  // tapered limb between two points
+  function limb(p1,p2,r1,r2,m,parent){
+    const a=new T.Vector3(...p1), b=new T.Vector3(...p2), d=b.clone().sub(a), len=d.length();
+    const me=add(cyl(r2,r1,len,24),m,0,0,0,parent);
+    me.position.copy(a).add(b).multiplyScalar(.5); me.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()); return me;
+  }
+  function tex(kind,bg,fg){
+    const cv=document.createElement('canvas'); cv.width=256; cv.height=128; const x=cv.getContext('2d');
+    x.fillStyle=bg; x.fillRect(0,0,256,128); x.strokeStyle=fg; x.fillStyle=fg;
+    if(kind==='songket'){ x.lineWidth=4; for(let r=0;r<4;r++){ x.beginPath(); for(let i=0;i<=32;i++) x.lineTo(i*8,18+r*28+(i%2?-6:6)); x.stroke(); } x.fillRect(0,0,256,6); x.fillRect(0,122,256,6); }
+    else if(kind==='batik'){ x.lineWidth=3; for(let i=0;i<10;i++) for(let j=0;j<5;j++){ const cx=i*26+(j%2?13:0)+6, cy=j*26+12; x.beginPath(); x.arc(cx,cy,7,0,7); x.stroke(); x.beginPath(); x.arc(cx,cy,2.5,0,7); x.fill(); } }
+    else if(kind==='lace'){ x.globalAlpha=.55; x.lineWidth=1.5; for(let i=0;i<22;i++) for(let j=0;j<11;j++){ x.beginPath(); x.arc(i*12+6,j*12+6,3.5,0,7); x.stroke(); } }
+    const t=new T.CanvasTexture(cv); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(3,1); return t;
+  }
+  function clear(){ if(!model) return; model.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); rig.remove(model); }
+
+  // ---------- blocky (Roblox-style) avatar ----------
+  const U=.3;                                   // one "stud": limbs are 1×2×1, torso 2×2×1
+  function box(w,h,d,m,x,y,z,parent){ return add(new T.BoxGeometry(w,h,d),m,x,y,z,parent); }
+  function frustum(wt,wb,d,y0,y1,m){              // square-section flared shape (skirts, abaya)
+    const g=new T.CylinderGeometry(Math.SQRT1_2,Math.SQRT1_2*wb/wt,y1-y0,4,1); g.rotateY(Math.PI/4);
+    m.flatShading=true; m.roughness=.9; m.needsUpdate=true; const me=add(g,m,0,(y0+y1)/2,0); me.scale.set(wt,1,d); return me;
+  }
+  function faceTex(female){
+    const cv=document.createElement('canvas'); cv.width=cv.height=256; const x=cv.getContext('2d');
+    x.fillStyle='#1c1210'; x.strokeStyle='#1c1210'; x.lineCap='round';
+    [86,170].forEach(cx=>{ x.beginPath(); x.ellipse(cx,112,14,20,0,0,7); x.fill();                   // eyes
+      x.fillStyle='#fff'; x.beginPath(); x.arc(cx+5,104,5,0,7); x.fill(); x.fillStyle='#1c1210';
+      x.lineWidth=7; x.beginPath(); x.moveTo(cx-20,cx<128?78:72); x.lineTo(cx+20,cx<128?72:78); x.stroke(); });   // brows
+    if(female){ x.fillStyle='rgba(232,120,120,.45)'; [62,194].forEach(cx=>{ x.beginPath(); x.ellipse(cx,150,20,11,0,0,7); x.fill(); });
+      x.lineWidth=5; [[86,-1],[170,1]].forEach(([cx,s])=>{ x.beginPath(); x.moveTo(cx+14*s,98); x.lineTo(cx+22*s,90); x.stroke(); }); }   // lashes
+    x.lineWidth=8; x.strokeStyle=female?'#9c3b4c':'#1c1210'; x.beginPath(); x.arc(128,146,30,.22*Math.PI,.78*Math.PI); x.stroke();   // smile
+    const t=new T.CanvasTexture(cv); return t;
+  }
+  function head(female){
+    const skin=mat(SKIN,{roughness:.55});
+    const H=new T.Group(); H.position.set(0,4*U+.03,0); model.add(H); H.userData.head=1;
+    box(.16,.06,.16,skin,0,.0,0,H);                                                    // neck
+    const hd=add(new T.CylinderGeometry(.2,.2,.33,40),skin,0,.2,0,H);                 // rounded block head
+    [-1,1].forEach(s=>ell(.2,1,.22,1,skin,0,.2+.165*s,0,H));                         // soft rounded top & bottom edges
+    const face=add(new T.PlaneGeometry(.3,.3),new T.MeshBasicMaterial({map:faceTex(female),transparent:true}),0,.2,.2005,H);
+    face.castShadow=false; face.geometry.dispose(); face.geometry=new T.CylinderGeometry(.2015,.2015,.3,32,1,true,-Math.PI*.36,Math.PI*.72); face.position.z=0;
+    return H;
+  }
+  function hairShort(H){ const m=mat(HAIR,{roughness:.6}); box(.43,.12,.43,m,0,.36,0,H); box(.43,.2,.1,m,0,.26,-.17,H); [-1,1].forEach(s=>box(.05,.12,.3,m,.2*s,.28,-.04,H)); }
+  function hairLong(H){ const m=mat(HAIR,{roughness:.6}); box(.44,.12,.44,m,0,.37,0,H); box(.44,.1,.08,m,0,.31,.19,H);   // top + fringe
+    box(.46,.62,.14,m,0,.08,-.17,H); [-1,1].forEach(s=>box(.07,.56,.34,m,.215*s,.1,-.03,H)); }
+  function hijab(H,col){
+    const m=cloth(col,{roughness:.9,side:T.FrontSide});
+    box(.46,.1,.46,m,0,.4,0,H);                                  // crown
+    [-1,1].forEach(s=>box(.07,.4,.46,m,.225*s,.2,0,H));          // sides around the face
+    box(.46,.42,.08,m,0,.2,-.2,H);                               // back
+    box(.46,.08,.46,m,0,.005,.0,H);                              // under the chin
+    frustum(.5,.82,.36,3.25*U,4*U+.03,m);                        // drape over shoulders & chest
+  }
+  function arms(col){
+    const sl=cloth(col,{side:T.FrontSide}), sk=mat(SKIN,{roughness:.55});
+    [-1,1].forEach(s=>{
+      const A=new T.Group(); A.position.set(1.5*U*s,4*U,0); A.userData.arm=s; model.add(A);
+      box(U*.96,1.75*U,U*.96,sl,0,-.875*U,0,A);
+      box(U*.9,.25*U,U*.9,sk,0,-1.875*U,0,A);                    // hand
+    });
+  }
+  function legs(col){ const m=cloth(col,{side:T.FrontSide}); [-1,1].forEach(s=>box(U*.98,1.85*U,U*.98,m,.5*U*s,1.075*U,0)); }
+  function torso(m,extra){ box(2*U,2*U,U,m,0,3*U,0); if(extra) box(2*U+.012,extra,U+.012,m,0,2*U-extra/2,0); }
+  function shoes(kind,col){
+    const m=mat(col,{roughness:.4}), sole=mat(shade(col,.55),{roughness:.6}), sk=mat(SKIN,{roughness:.55});
+    [-1,1].forEach(s=>{ const x=.5*U*s;
+      if(kind==='capal'||kind==='flats'){ box(U,.05,U*1.15,kind==='capal'?sole:m,x,.025,.02); box(U*1.01,.07,U*.5,m,x,.085,.06); if(kind==='capal') box(U*.99,.08,U*.6,sk,x,.09,.0); }
+      else if(kind==='heels'||kind==='wedges'){ box(U,.15,U*1.05,m,x,.1,.02); if(kind==='heels') box(U*.4,.05,U*.4,m,x,.025,-.08); else box(U,.05,U*1.05,sole,x,.025,.02); }
+      else { box(U*1.02,.15,U*1.15,m,x,.075,.02); box(U*1.04,.03,U*1.17,sole,x,.015,.02); }
+    });
+  }
+  function build(){
+    clear(); model=new T.Group(); rig.add(model);
+    const c=O.c, men=S.g==='men', full=!men&&O.top==='abaya', solid=col=>cloth(col,{side:T.FrontSide});
+    if(men){
+      legs(c.bottom);
+      if(O.bottom==='samping') box(2*U+.03,.85*U,U+.03,solid('#fff'),0,1.68*U,0).material.map=tex('songket',shade(c.bottom,.42),tint(c.bottom,.3));
+      if(O.top==='melayu'){ torso(solid(c.top),.4*U); box(.2,.06,.2,solid(shade(c.top,.75)),0,4*U+.02,0);
+        [3.6,3.25,2.9].forEach(y=>box(.03,.03,.01,mat('#f3ede2'),0,y*U,U/2+.006)); }
+      else if(O.top==='batik'){ torso(cloth('#fff',{side:T.FrontSide,map:tex('batik',c.top,tint(c.top,.55))}),0); }
+      else { torso(solid(c.top),.25*U);
+        box(.5*U,1.95*U,.02,cloth('#fff',{side:T.FrontSide,map:tex('batik','#eee4d6',shade(c.top,.85))}),0,3*U,U/2+.004);  }   // shirt under the blazer
+    } else {
+      if(!full){ if(O.bottom==='palazzo'){ [-1,1].forEach(s=>frustum(U*.98,U*1.35,1,0.06,2*U,solid(c.bottom)).position.x=.5*U*s); }
+        else if(O.bottom==='skirt') frustum(2*U,3*U,.62,.06,2.2*U,solid(c.bottom));
+        else { legs(c.bottom); frustum(2*U,2*U+.03,.52,.12,2.1*U,solid(c.bottom)); } }
+      if(O.top==='abaya'){ torso(solid(c.top),0); frustum(2*U+.01,3.1*U,.55,.05,2*U+.01,solid(c.top)); box(2*U+.02,.05,U+.02,mat(shade(c.top,.6)),0,2.4*U,0); }
+      else if(O.top==='kebaya'){ torso(cloth('#fff',{side:T.FrontSide,map:tex('lace',c.top,tint(c.top,.45))}),.5*U); [3.5,3.1,2.7].forEach(y=>box(.035,.035,.01,mat('#e3bd6d',{metalness:.7,roughness:.25}),0,y*U,U/2+.006)); }
+      else if(O.top==='kurung') { torso(solid(c.top),0); frustum(2*U+.01,2.5*U,.56,1.0*U,2*U+.01,solid(c.top)); }
+      else torso(solid(c.top),.3*U);
+    }
+    shoes(O.shoes,c.shoes);
+    arms(c.top);
+    const H=head(!men);
+    if(men){ if(O.head==='songkok'){ const hm=mat(HAIR,{roughness:.6}); box(.43,.14,.1,hm,0,.25,-.17,H); [-1,1].forEach(s=>box(.05,.1,.3,hm,.2*s,.3,-.04,H));
+        add(new T.CylinderGeometry(.228,.228,.2,40),mat('#141016',{roughness:.45}),0,.43,0,H); }
+      else hairShort(H); }
+    else if(O.head==='hijab') hijab(H,c.head||CREAM);
+    else hairLong(H);
+    model.scale.setScalar(.82);
+  }
+  function init(){
+    if(!window.THREE){ fallback(); return; } T=window.THREE;
+    try{ renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'}); }catch(e){ fallback(); return; }
+    ok=true; stage.classList.remove('flat');
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+    stage.querySelector('.dr-canvas').appendChild(renderer.domElement);
+    scene=new T.Scene(); camera=new T.PerspectiveCamera(26,1,.1,50); camera.position.set(0,1.02,4.4); camera.lookAt(0,.88,0);
+    scene.add(new T.HemisphereLight(0xfff6ee,0x4a2230,.62));
+    const key=new T.DirectionalLight(0xfff0e0,.85); key.position.set(1.6,3.2,2.6); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+    Object.assign(key.shadow.camera,{left:-1.2,right:1.2,top:2.2,bottom:-.3,near:.5,far:8}); key.shadow.radius=4; key.shadow.bias=-.0005; scene.add(key);
+    const fill=new T.DirectionalLight(0xffe2ec,.32); fill.position.set(-2.4,1.6,2); scene.add(fill);
+    const rim=new T.DirectionalLight(0xe3bd6d,.6); rim.position.set(-1.5,2.6,-2.8); scene.add(rim);
+    // glossy studio platform
+    const base=new T.Mesh(cyl(.82,.86,.07,72),new T.MeshStandardMaterial({color:0x2d0a16,roughness:.22,metalness:.35})); base.position.y=-.035; base.receiveShadow=true; scene.add(base);
+    const catcher=new T.Mesh(new T.CircleGeometry(.82,64),new T.ShadowMaterial({opacity:.32})); catcher.rotation.x=-Math.PI/2; catcher.position.y=.002; catcher.receiveShadow=true; scene.add(catcher);
+    const ring=new T.Mesh(new T.TorusGeometry(.84,.01,8,120),new T.MeshStandardMaterial({color:0xe3bd6d,roughness:.25,metalness:.85})); ring.rotation.x=Math.PI/2; ring.position.y=.001; scene.add(ring);
+    rig=new T.Group(); scene.add(rig); build(); resize(); addEventListener('resize',resize);
+    const el=renderer.domElement; el.style.touchAction='pan-y';
+    el.addEventListener('pointerdown',e=>{ drag={last:e.clientX}; vel=0; el.setPointerCapture(e.pointerId); stage.classList.add('touched'); });
+    el.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.last; drag.last=e.clientX; rig.rotation.y+=dx*.012; vel=dx*.012; });
+    const up=()=>{ drag=null; }; el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+    loop();
+  }
+  function resize(){ if(!renderer) return; const w=stage.clientWidth||320, h=stage.clientHeight||300; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  function loop(){
+    requestAnimationFrame(loop);
+    if(stage.offsetParent===null||document.hidden) return;
+    const t=(performance.now()-t0)/1000;
+    if(!drag){ vel*=.94; rig.rotation.y+=vel+(Math.abs(vel)<.002?spin*.016:0); }
+    if(model){
+      model.rotation.z=Math.sin(t*.7)*.012; model.position.x=Math.sin(t*.7)*.008; model.position.y=Math.sin(t*1.5)*.003;
+      model.children.forEach(o=>{ if(o.userData.arm) o.rotation.z=(.05+Math.sin(t*1.1+o.userData.arm)*.025)*o.userData.arm;
+                                  if(o.userData.head){ o.rotation.y=Math.sin(t*.45)*.18; o.rotation.x=Math.sin(t*.6)*.03; } });
+    }
+    renderer.render(scene,camera);
+  }
+  renderUI();
+  const check=()=>{ if(stage.offsetParent!==null){ load(); resize(); } };
+  addEventListener('hashchange',()=>setTimeout(check,60)); setTimeout(check,300);
+})();
+
 
 /* ================= Save the date ================= */
 (function(){
