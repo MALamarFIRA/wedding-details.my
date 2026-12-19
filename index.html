@@ -193,6 +193,24 @@
   .tip b{font-size:.88rem;display:block}
   .tip p{font-size:.82rem;color:var(--sub)}
 
+  /* getting there (venue page) */
+  .ride{padding:16px}
+  .ride + .ride{margin-top:12px}
+  .ride-h{display:flex;align-items:center;gap:12px}
+  .ride-h .venue-ic{width:44px;height:44px;border-radius:14px}
+  .ride-h b{display:block;font-size:.95rem}
+  .ride-h small{display:block;color:var(--sub);font-size:.78rem;line-height:1.4}
+  .ride-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .ride-btns.one{grid-template-columns:1fr}
+  .pill.wa{background:#25d366;color:#05301a;box-shadow:0 8px 20px rgba(37,211,102,.25)}
+  .rent-list{margin-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+  .rent-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .rent-row b{font-size:.9rem;font-weight:700;min-width:0}
+  .wa-btn{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;padding:9px 13px;border-radius:13px;background:#25d366;color:#05301a;box-shadow:0 6px 16px rgba(37,211,102,.22);transition:transform .15s}
+  .wa-btn:active{transform:scale(.95)} .wa-btn svg{width:15px;height:15px}
+  .ride-note{display:flex;gap:9px;margin-top:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);font-size:.75rem;color:var(--sub);line-height:1.45}
+  .ride-note svg{width:16px;height:16px;flex:none;color:var(--gold-2);margin-top:1px}
+
   /* agenda = transactions */
   .tx{list-style:none;padding:6px 8px}
   .tx li{display:flex;align-items:center;gap:13px;padding:12px 10px;border-radius:16px;position:relative}
@@ -543,6 +561,33 @@
       </div>
     </div>
   </section>
+
+  <!-- Getting there -->
+  <section class="rise" id="getting-there">
+    <div class="sec-h"><h2>Getting There</h2><span>Ride &amp; rental</span></div>
+
+    <div class="glass ride">
+      <div class="ride-h">
+        <div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V12l2-5h8l2 5v5"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+        <div><b>Grab</b><small>We'll copy the venue name for you. Paste it as your drop-off in Grab.</small></div>
+      </div>
+      <div class="ride-btns one">
+        <a class="pill gold" href="#" data-place="Eastwood Valley Golf &amp; Country Club - Club House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V12l2-5h8l2 5v5"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>Book a Grab</a>
+      </div>
+    </div>
+
+    <div class="glass ride" id="rental">
+      <div class="ride-h">
+        <div class="venue-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div>
+        <div><b>Car Rental</b><small>Contact them directly on WhatsApp</small></div>
+      </div>
+      <div class="rent-list">
+        <div class="rent-row"><b>Luth Car Rental</b><a class="wa-btn" href="https://wa.me/c/60127875661" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+        <div class="rent-row"><b>Aquesta Travel Tours</b><a class="wa-btn" href="https://wa.me/c/60162916226" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+      </div>
+      <div class="ride-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg><span>These are just a few options we can recommend. You're welcome to rent from any other company, as there are many car rentals available in Miri.</span></div>
+    </div>
+  </section>
 </div>
 
 <!-- ============ DRESS PAGE ============ -->
@@ -881,7 +926,7 @@
   cBtn.addEventListener('click',()=>{
     copyText(cBtn.dataset.copy).then(()=>{
       cBtn.classList.add('done'); cBtn.querySelector('span').textContent='Copied';
-      showToast('Copied ✓ Paste it in your TnG eWallet or banking app');
+      showToast('Copied ✓');
       setTimeout(()=>{cBtn.classList.remove('done');cBtn.querySelector('span').textContent='Copy';},2500);
     }).catch(()=>showToast('Could not copy. Press and hold the number to copy it.'));
   });
@@ -913,12 +958,12 @@
 
   /* Grab: copy the drop-off name, then open the Grab app on its booking screen */
   (function(){
-    const btn=document.getElementById('grabBtn'), place=btn.dataset.place;
+    const btns=document.querySelectorAll('[data-place]');
     const ua=navigator.userAgent, isAndroid=/Android/i.test(ua), isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     const PLAY='https://play.google.com/store/apps/details?id=com.grabtaxi.passenger', APPSTORE='https://apps.apple.com/my/app/grab/id647268330';
-    btn.addEventListener('click',e=>{
-      e.preventDefault();
-      copyText(place).then(()=>showToast('Copied ✓ Paste "'+place+'" as your drop-off in Grab'))
+    btns.forEach(btn=>btn.addEventListener('click',e=>{
+      e.preventDefault(); const place=btn.dataset.place;
+      copyText(place).then(()=>showToast('Copied ✓'))
         .catch(()=>showToast('Drop-off: '+place));
       if(isAndroid){ // opens Grab; goes to Play Store if Grab isn't installed
         location.href='intent://open?screenType=BOOKING#Intent;scheme=grab;package=com.grabtaxi.passenger;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
@@ -928,7 +973,7 @@
       } else {
         setTimeout(()=>window.open('https://www.grab.com/my/transport/','_blank','noopener'),900);
       }
-    });
+    }));
   })();
 
   /* lightbox with zoom & pan */
