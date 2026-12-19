@@ -106,6 +106,34 @@
   .motion-hint.show{display:flex}
   .motion-hint svg{width:15px;height:15px}
 
+  /* distance to venue */
+  .dist{display:flex;align-items:center;gap:13px;padding:14px 14px 14px 16px;margin-bottom:14px}
+  .dist[hidden]{display:none}
+  .dist-ic{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,var(--maroon-hi),var(--maroon));box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .dist-ic svg{width:21px;height:21px;color:var(--gold-2)}
+  .dist-ic::after{content:"";position:absolute;inset:-4px;border-radius:18px;border:2px solid rgba(227,189,109,.45);animation:ripple 2.4s ease-out infinite}
+  .dist-t{flex:1;min-width:0}
+  .dist-t small{display:block;font-size:.7rem;color:var(--sub);font-weight:500}
+  .dist-t b{display:block;font-family:'Space Grotesk';font-size:1.2rem;font-weight:700;line-height:1.2}
+  .dist-t b span{font-size:.78rem;color:var(--gold-2);font-weight:600;font-family:'Plus Jakarta Sans'}
+  .dist-t .link{font:inherit;font-size:.74rem;font-weight:700;color:var(--gold-2);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .nav-btn{flex:none;display:flex;align-items:center;gap:6px;font:inherit;font-size:.78rem;font-weight:800;padding:10px 13px;border-radius:14px;border:none;cursor:pointer;color:#2b0a12;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 6px 16px rgba(227,189,109,.3),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+  .nav-btn:active{transform:scale(.95)} .nav-btn svg{width:15px;height:15px}
+  .sheet{position:fixed;inset:0;z-index:65;display:none;align-items:flex-end;justify-content:center;padding:14px;background:rgba(10,2,5,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .sheet.open{display:flex;animation:fadeIn .25s ease-out}
+  .sheet-card{width:min(420px,100%);padding:20px 18px calc(env(safe-area-inset-bottom) + 16px);border-radius:28px;animation:wlUp .4s cubic-bezier(.2,.9,.3,1.15);background:linear-gradient(160deg,rgba(70,16,30,.92),rgba(22,6,11,.95))}
+  .sheet-card .grab-h{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:-6px auto 14px}
+  .sheet-card h3{font-size:1.05rem;font-weight:800;text-align:center}
+  .sheet-card p{font-size:.8rem;color:var(--sub);text-align:center;margin:3px 0 16px}
+  .sheet-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .sheet-opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:20px;font-weight:800;font-size:.88rem;border:1px solid var(--stroke);background:rgba(255,255,255,.07);transition:transform .15s}
+  .sheet-opt:active{transform:scale(.96)}
+  .sheet-opt i{width:48px;height:48px;border-radius:16px;display:grid;place-items:center}
+  .sheet-opt i svg{width:24px;height:24px}
+  .sheet-opt.waze i{background:#33ccff;color:#0b2733} .sheet-opt.gmap i{background:#fff;color:#1a73e8}
+  .sheet-x{width:100%;font:inherit;font-weight:700;font-size:.86rem;padding:12px;border-radius:16px;cursor:pointer;color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--stroke-hi)}
+
   /* countdown "balance" */
   .balance{padding:18px 20px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .balance small{color:var(--sub);font-size:.75rem;font-weight:500;display:flex;align-items:center;gap:6px}
@@ -408,6 +436,13 @@
     </button>
   </div>
 
+  <!-- Distance to venue (hidden when guest is already at the venue) -->
+  <div class="glass dist rise" id="dist">
+    <div class="dist-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <div class="dist-t" id="distTxt"><small>Distance to venue</small><button class="link" id="distAsk" type="button">Check how far you are</button></div>
+    <button class="nav-btn" id="navOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>Navigate</button>
+  </div>
+
   <!-- Countdown -->
   <div class="glass balance rise">
     <div>
@@ -592,6 +627,20 @@
 </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- ============ NAVIGATE SHEET ============ -->
+<div class="sheet" id="navSheet" role="dialog" aria-modal="true" aria-label="Navigate to the venue">
+  <div class="glass sheet-card">
+    <div class="grab-h"></div>
+    <h3>Navigate to the venue</h3>
+    <p>Grand Ballroom · Eastwood Valley Golf &amp; Country Club</p>
+    <div class="sheet-opts">
+      <a class="sheet-opt waze" href="https://waze.com/ul?q=Eastwood%20Valley%20Golf%20%26%20Country%20Club%20Miri&navigate=yes" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c-1-6 3-11 9-11s9 4 8 9c-.5 3-3 5-6 5H9c-2 0-4-1-5-3z"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16" cy="19.5" r="1.4"/><path d="M10 13.5c1.5 1.2 3.5 1.2 5 0"/></svg></i>Waze</a>
+      <a class="sheet-opt gmap" href="https://www.google.com/maps/dir/?api=1&destination=Eastwood+Valley+Golf+%26+Country+Club+Miri+Sarawak&travelmode=driving" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></i>Google Maps</a>
+    </div>
+    <button class="sheet-x" id="navClose" type="button">Cancel</button>
+  </div>
+</div>
+
 <!-- ============ WELCOME / INSTALL ============ -->
 <div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
   <div class="glass wl-card">
@@ -897,6 +946,58 @@
   const end2=e=>{pts.delete(e.pointerId);snap();if(s===1){x=0;y=0;apply();}};
   img.addEventListener('pointerup',end2); img.addEventListener('pointercancel',end2);
   function snap(){const p=[...pts.values()];if(!p.length){st=null;return;}st={x,y,s,cx:p[0].x,cy:p[0].y,d:p.length>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):1};}
+})();
+
+/* ================= Distance to venue + Navigate ================= */
+(function(){
+  const VENUE={lat:4.369722,lng:114.017218};   // Eastwood Valley Golf & Country Club, Miri
+  const NEAR_KM=1;                              // hide the section when the guest is within 1 km
+  const $=id=>document.getElementById(id), box=$('dist'), txt=$('distTxt'), sheet=$('navSheet'), KEY='mf_geo_ok';
+  let watchId=null;
+
+  // Navigate sheet
+  const openSheet=()=>{sheet.classList.add('open');document.body.style.overflow='hidden';};
+  const closeSheet=()=>{sheet.classList.remove('open');document.body.style.overflow='';};
+  $('navOpen').onclick=openSheet; $('navClose').onclick=closeSheet;
+  sheet.addEventListener('click',e=>{ if(e.target===sheet) closeSheet(); });
+  sheet.querySelectorAll('.sheet-opt').forEach(a=>a.addEventListener('click',()=>setTimeout(closeSheet,300)));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+
+  function km(a,b){ // straight-line distance (Haversine)
+    const R=6371, r=x=>x*Math.PI/180, dLat=r(b.lat-a.lat), dLng=r(b.lng-a.lng);
+    const h=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLng/2)**2;
+    return 2*R*Math.asin(Math.sqrt(h));
+  }
+  function show(pos){
+    const d=km({lat:pos.coords.latitude,lng:pos.coords.longitude},VENUE);
+    try{localStorage.setItem(KEY,'1');}catch(e){}
+    if(d<NEAR_KM){ box.hidden=true; return; }   // already at the venue
+    box.hidden=false;
+    const dist=d<10?d.toFixed(1):Math.round(d).toLocaleString();
+    let eta='';
+    if(d<150){ const m=Math.max(5,Math.round(d*1.3/40*60/5)*5); eta=m<60?`~${m} min drive`:`~${Math.floor(m/60)} hr ${m%60?m%60+' min ':''}drive`; }
+    txt.innerHTML=`<small>You're about</small><b>${dist} km <span>away</span></b>`+(eta?`<small>${eta}</small>`:'');
+  }
+  function fail(err){
+    if(err && err.code===1){ try{localStorage.removeItem(KEY);}catch(e){}
+      txt.innerHTML='<small>Distance to venue</small><b style="font-size:.86rem;font-family:inherit">Location is off</b><small>Tap Navigate for directions</small>'; }
+    else txt.innerHTML='<small>Distance to venue</small><button class="link" type="button" id="distAsk">Try again</button>', $('distAsk').onclick=locate;
+  }
+  function locate(){
+    if(!('geolocation' in navigator)) return fail();
+    txt.innerHTML='<small>Distance to venue</small><b style="font-size:.86rem;font-family:inherit">Finding you…</b>';
+    navigator.geolocation.getCurrentPosition(p=>{
+      show(p);
+      if(watchId===null) watchId=navigator.geolocation.watchPosition(show,()=>{}, {enableHighAccuracy:false,maximumAge:60000,timeout:20000}); // keep it updated while driving
+    },fail,{enableHighAccuracy:false,maximumAge:120000,timeout:15000});
+  }
+  $('distAsk').onclick=locate;
+
+  // Only ask for location after the guest taps, unless they already allowed it before
+  let allowed=false; try{allowed=localStorage.getItem(KEY)==='1';}catch(e){}
+  if(navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(s=>{ if(s.state==='granted'||(allowed&&s.state!=='denied')) locate(); else if(s.state==='denied') fail({code:1}); }).catch(()=>{ if(allowed) locate(); });
+  } else if(allowed) locate();
 })();
 
 /* ================= Welcome pop-up & Add to Home Screen ================= */
