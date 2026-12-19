@@ -873,13 +873,25 @@
   if(!still && 'DeviceOrientationEvent' in window){
     // 1) listen straight away: most Android phones start moving with no tap at all
     addEventListener('deviceorientation',onTilt);
-    // 2) iPhone/iPad (and phones that need permission): offer a one-tap button after a moment
+    // 2) iPhone/iPad: Apple only allows asking right after a tap, so ask on the guest's first tap
     if(typeof DeviceOrientationEvent.requestPermission==='function' && matchMedia('(pointer:coarse)').matches){
-      setTimeout(()=>{ if(!gyro) hint.classList.add('show'); },900);
-      const ask=()=>DeviceOrientationEvent.requestPermission().then(r=>{
-        if(r!=='granted') document.getElementById('motionTxt').textContent='Motion is turned off for this site';
-      }).catch(()=>{});
+      let asked=false;
+      const ask=()=>{
+        if(gyro||asked) return Promise.resolve(); asked=true;
+        return DeviceOrientationEvent.requestPermission().then(r=>{
+          if(r!=='granted') document.getElementById('motionTxt').textContent='Motion is turned off for this site';
+        }).catch(()=>{ asked=false; });   // not counted as a tap: try again on the next one
+      };
+      setTimeout(()=>{ if(!gyro) hint.classList.add('show'); },900);   // backup button
       hint.addEventListener('click',ask); card.addEventListener('click',()=>{ if(!gyro) ask(); });
+      // first visit: the welcome pop-up's Continue / Add to Home Screen tap asks for motion
+      addEventListener('mf-welcome-closed',()=>{ window.__mfMotion=ask(); });
+      // later visits: the first tap anywhere on the page asks for motion
+      let seenWelcome=false; try{seenWelcome=localStorage.getItem('mf_welcome_v1')==='1';}catch(e){}
+      if(seenWelcome){
+        const first=()=>{ ask(); document.removeEventListener('touchend',first,true); document.removeEventListener('click',first,true); };
+        document.addEventListener('touchend',first,true); document.addEventListener('click',first,true);
+      }
     }
   }
 
@@ -1067,7 +1079,7 @@
   }
   let welcomed=false; try{welcomed=localStorage.getItem('mf_welcome_v1')==='1';}catch(e){}
   if(welcomed) setTimeout(autoAsk,700);
-  else addEventListener('mf-welcome-closed',()=>setTimeout(autoAsk,400),{once:true});
+  else addEventListener('mf-welcome-closed',()=>{ Promise.resolve(window.__mfMotion).then(()=>setTimeout(autoAsk,400)); },{once:true});
 })();
 
 /* ================= Save the date ================= */
