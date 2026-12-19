@@ -112,9 +112,9 @@
   .ring{width:58px;height:58px;flex:none}
 
   /* quick actions */
-  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
-  .act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;font-weight:600;color:var(--sub)}
-  .act .ic{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;transition:transform .2s}
+  .actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:26px}
+  .act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;font-weight:600;color:var(--sub);text-align:center;min-width:0}
+  .act .ic{width:100%;max-width:58px;aspect-ratio:1;border-radius:20px;display:grid;place-items:center;transition:transform .2s}
   .act:active .ic{transform:scale(.92)}
   .act svg{width:24px;height:24px;color:var(--gold-2)}
 
@@ -241,6 +241,32 @@
   .seat-note svg{width:22px;height:22px;flex:none;color:var(--gold-2)}
   .seat-note p{font-size:.8rem;color:var(--sub)}
 
+  /* gift page */
+  .gift-card{padding:22px 20px 20px;text-align:center}
+  .gift-qr{width:min(230px,70vw);margin:4px auto 0;padding:12px;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 6px rgba(227,189,109,.18)}
+  .gift-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .gift-scan{margin-top:12px;font-size:.78rem;color:var(--sub)}
+  .gift-rows{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);text-align:left}
+  .gift-row{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .gift-row .gi{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--maroon-hi),var(--maroon));box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .gift-row .gi svg{width:20px;height:20px;color:var(--gold-2)}
+  .gift-row small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .gift-row b{font-size:1rem}
+  .gift-row .acc{font-family:'Space Grotesk';font-size:1.05rem;letter-spacing:.04em;white-space:nowrap}
+  .gift-row > div:nth-child(2){flex:1;min-width:0}
+  .copy-btn{flex:none;display:flex;align-items:center;gap:6px;font:inherit;font-size:.78rem;font-weight:800;padding:10px 14px;border-radius:14px;border:none;cursor:pointer;color:#2b0a12;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-dk));box-shadow:0 6px 16px rgba(227,189,109,.3),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+  .copy-btn:active{transform:scale(.95)}
+  .copy-btn svg{width:15px;height:15px}
+  .copy-btn.done{background:#53e08f;box-shadow:0 6px 16px rgba(83,224,143,.3)}
+  .gift-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+  .gift-note{margin-top:14px;padding:16px;border-radius:20px;text-align:center;font-size:.86rem;color:var(--sub);line-height:1.55}
+  .gift-note b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:1.7rem;color:var(--gold-2);margin-bottom:2px}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 108px);transform:translate(-50%,20px);opacity:0;z-index:60;pointer-events:none;
+    padding:11px 16px;border-radius:16px;font-size:.82rem;font-weight:600;max-width:calc(100% - 40px);text-align:center;transition:all .3s cubic-bezier(.2,.9,.3,1.2);
+    background:rgba(20,40,28,.9);border:1px solid rgba(83,224,143,.45);color:#d7ffe6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* centre AI button in tab bar */
   .tab-ai-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;font-size:.62rem;font-weight:700;color:var(--gold-2);position:relative;z-index:2}
   .tab-ai{width:62px;height:62px;margin-top:-34px;border-radius:50%;border:4px solid rgba(20,5,10,.85);cursor:pointer;display:grid;place-items:center;color:#2b0a12;position:relative;
@@ -361,7 +387,8 @@
     <a class="act" href="#/venue"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>Venue</a>
     <a class="act" href="#/agenda" data-scroll="agenda"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>Agenda</a>
     <a class="act" href="#/dress"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div>Dress</a>
-    <a class="act" href="#/seat"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>Seat</a>
+    <a class="act" href="https://malamarfira.github.io/seat-finder.my/" target="_blank" rel="noopener"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 10h16v5H4zM6 15v6M18 15v6"/></svg></div>Seat</a>
+    <a class="act" href="https://malamarfira.github.io/eguestbook.my/" target="_blank" rel="noopener"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M12 7.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg></div>Guestbook</a>
   </div>
 
   <!-- Agenda -->
@@ -453,6 +480,42 @@
   </section>
 </div>
 
+<!-- ============ GIFT PAGE ============ -->
+<div class="page" data-page="gift">
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Wedding Gift</h1><small>Salam kaut · scan or transfer</small></div></div>
+
+  <section class="rise">
+    <div class="glass gift-card">
+      <div class="gift-qr"><img id="giftQr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAAI0AQMAAAAwRSFAAAAABlBMVEUrChL///94Eu2dAAADB0lEQVR42u2dUa6jMAxFo9lA9r/L7ICZvhbnXofhOVW/qoMqhBA9H0hXdq4d046PHKPBgQMHDhw4cODA+R7OaHE87shNvXid+/F8Zv7l8cyf9pkDDpxv4jRT65g6Cin9Oz+ee55VYqZQ3jMcOP/X1ziDlwas0NSPyl5a+7m5/IX3DAdOQV+jqY5eF92CGvqCA+cj+oqF2lNrcY2+4MB5Z/11qma1O6b6Qlasv+DAKegr+4eFH/4hHDglfbljH8uul1WYLPrL0gD6ggPnPj+MqNQPXY5FwSvlkPEk+oID55f4NaZ9YXe0ynza9dNdnH/nPcOBc5cfRoUrQtUsKJ/m4Sw0n+4i6y84cEr6kmqXlphNVpIToi84cIr6svaniFaeBFr9SxsU0RccOIX6sjobMwPsuQBt1gf6ggOn4m+c3ruoRoz6Jg9Eokh+CAdOpb4cq6p+rL2+ly2I6AsOnLq+rIVDFllR/NKOX9ZfcOBs+BviDU4FHcdlg4dajugLDpySvxFZn8evVOqyEvOMZbxnOHDu/A1zNrTVcJGemo3ELzhwKvHLNqf0nBBa6bn7Rkv0BQdOxd9I8WuRXrpJ/QsOnGp+uIhI3Y/rHirWX3Dg1PanTNe9m7mhhWbt70VfcODs7l/WCVHpPItfY9lrib7gwLmPX8sQ0amvq3TRBuCgLzhwKusvCU9aZQ7FJXHRHwUHTnF/Sp6/MVrSmrr39B/CgbPlz2uroeWB3b2O5qMD0BccOAX/ULt8L7elXGxawT+EA6e2/pomoWrKnY3ZvGED3HjPcOD8Mj9KXYs0f8NyyHUQIvqCA+e+/qVbwNL3ibrtqbTp2egLDpyd+b3ay2GlsTT2kP5DOHDenj9/5I5fmySgI3HQFxw4O9+vTKuwi3HZPjoAfcGBU/z+VxolmsaytfT1IvJDOHB2vg9rxrvXl9OXv6gvw4Gzra91E0oaUy8dieSHcODsrb96HseR+w+1xx5/Aw6cHf/Q5hyOZWavF8vID+HA2ah/vXcMOHDgwIEDBw4cON/B+QsDOFrKAts53wAAAABJRU5ErkJggg==" alt="DuitNow QR code for TnG eWallet"></div>
+      <p class="gift-scan">Scan with TnG eWallet or any DuitNow banking app</p>
+
+      <div class="gift-rows">
+        <div class="gift-row">
+          <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/></svg></div>
+          <div><small>Bank</small><b>TnG eWallet</b></div>
+        </div>
+        <div class="gift-row">
+          <div class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></div>
+          <div><small>Account number</small><b class="acc" id="accNo">9988 0005 82547</b></div>
+          <button class="copy-btn" id="copyAcc" type="button" data-copy="9988000582547" aria-label="Copy account number">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gift-actions">
+        <a class="pill ghost" id="saveQr" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjQAAAI0AQMAAAAwRSFAAAAABlBMVEUrChL///94Eu2dAAADB0lEQVR42u2dUa6jMAxFo9lA9r/L7ICZvhbnXofhOVW/qoMqhBA9H0hXdq4d046PHKPBgQMHDhw4cODA+R7OaHE87shNvXid+/F8Zv7l8cyf9pkDDpxv4jRT65g6Cin9Oz+ee55VYqZQ3jMcOP/X1ziDlwas0NSPyl5a+7m5/IX3DAdOQV+jqY5eF92CGvqCA+cj+oqF2lNrcY2+4MB5Z/11qma1O6b6Qlasv+DAKegr+4eFH/4hHDglfbljH8uul1WYLPrL0gD6ggPnPj+MqNQPXY5FwSvlkPEk+oID55f4NaZ9YXe0ynza9dNdnH/nPcOBc5cfRoUrQtUsKJ/m4Sw0n+4i6y84cEr6kmqXlphNVpIToi84cIr6svaniFaeBFr9SxsU0RccOIX6sjobMwPsuQBt1gf6ggOn4m+c3ruoRoz6Jg9Eokh+CAdOpb4cq6p+rL2+ly2I6AsOnLq+rIVDFllR/NKOX9ZfcOBs+BviDU4FHcdlg4dajugLDpySvxFZn8evVOqyEvOMZbxnOHDu/A1zNrTVcJGemo3ELzhwKvHLNqf0nBBa6bn7Rkv0BQdOxd9I8WuRXrpJ/QsOnGp+uIhI3Y/rHirWX3Dg1PanTNe9m7mhhWbt70VfcODs7l/WCVHpPItfY9lrib7gwLmPX8sQ0amvq3TRBuCgLzhwKusvCU9aZQ7FJXHRHwUHTnF/Sp6/MVrSmrr39B/CgbPlz2uroeWB3b2O5qMD0BccOAX/ULt8L7elXGxawT+EA6e2/pomoWrKnY3ZvGED3HjPcOD8Mj9KXYs0f8NyyHUQIvqCA+e+/qVbwNL3ibrtqbTp2egLDpyd+b3ay2GlsTT2kP5DOHDenj9/5I5fmySgI3HQFxw4O9+vTKuwi3HZPjoAfcGBU/z+VxolmsaytfT1IvJDOHB2vg9rxrvXl9OXv6gvw4Gzra91E0oaUy8dieSHcODsrb96HseR+w+1xx5/Aw6cHf/Q5hyOZWavF8vID+HA2ah/vXcMOHDgwIEDBw4cON/B+QsDOFrKAts53wAAAABJRU5ErkJggg==" download="MALamarFIRA-gift-QR.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Save QR to Photos</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="glass gift-note rise">
+    <b>Thank you</b>
+    Your presence and prayers are the most precious gift to us. 🤍
+  </div>
+</div>
+
 <!-- ============ SEAT PAGE ============ -->
 <div class="page" data-page="seat">
   <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Seating &amp; Guestbook</h1><small>Scan the QR or tap a card</small></div></div>
@@ -480,6 +543,7 @@
   </div>
 </div>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Tab bar -->
 <nav class="tabbar glass" id="tabbar" aria-label="Pages">
@@ -488,7 +552,7 @@
   <a class="tab" href="#/venue" data-t="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venue</a>
   <div class="tab-ai-wrap"><button class="tab-ai" id="fab" aria-label="Ask the wedding assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.7l2.1-.3z" fill="currentColor" stroke-width="1"/></svg></button><span>Ask AI</span></div>
   <a class="tab" href="#/dress" data-t="dress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>Dress</a>
-  <a class="tab" href="#/seat" data-t="seat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 20h.01"/></svg>Seat</a>
+  <a class="tab" href="#/gift" data-t="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Gift</a>
 </nav>
 
 <!-- AI assistant -->
@@ -630,6 +694,23 @@
     setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth',block:'start'}),current==='home'?0:80);
   }));
   addEventListener('hashchange',route); addEventListener('resize',()=>moveInd(current)); route();
+
+  /* gift: copy account number */
+  const toast=document.getElementById('toast'); let toastT;
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),3200);}
+  function copyText(txt){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    return new Promise((ok,no)=>{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);try{document.execCommand('copy')?ok():no();}catch(e){no(e);}ta.remove();});
+  }
+  const cBtn=document.getElementById('copyAcc');
+  cBtn.addEventListener('click',()=>{
+    copyText(cBtn.dataset.copy).then(()=>{
+      cBtn.classList.add('done'); cBtn.querySelector('span').textContent='Copied';
+      showToast('Copied ✓ Paste it in your TnG eWallet or banking app');
+      setTimeout(()=>{cBtn.classList.remove('done');cBtn.querySelector('span').textContent='Copy';},2500);
+    }).catch(()=>showToast('Could not copy. Press and hold the number to copy it.'));
+  });
 
   /* lightbox with zoom & pan */
   const frame=document.getElementById('mapFrame'), src=document.getElementById('mapImg');
