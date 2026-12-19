@@ -1,0 +1,17 @@
+{
+  "name": "#MALamarFIRA SuperApp",
+  "short_name": "MALamarFIRA",
+  "description": "Akmal & Musfirah's wedding guide: venue, agenda, dress code, seating, gift and AI assistant.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12050a",
+  "theme_color": "#12050a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
