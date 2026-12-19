@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MALamarFIRA//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:malamarfira-walimatul-urus-20270501@malamarfira.github.io
+DTSTAMP:20261220T000000Z
+DTSTART:20270501T020000Z
+DTEND:20270501T053000Z
+SUMMARY:Akmal & Musfirah's Wedding #MALamarFIRA
+LOCATION:Grand Ballroom\, Eastwood Valley Golf & Country Club\, Miri\, Sarawak
+DESCRIPTION:Walimatul Urus of Akmal & Musfirah.\nPlease arrive and be seated by 10:45 AM. Doors close when the ceremony begins.\nDress code: Traditional Malay attire / formal. Please avoid gold\, red and white.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Akmal & Musfirah's wedding
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Akmal & Musfirah's wedding starts in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
