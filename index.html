@@ -244,7 +244,7 @@
   /* gift page */
   .gift-card{padding:22px 20px 20px;text-align:center}
   .gift-qr{width:min(230px,70vw);margin:4px auto 0;padding:12px;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 6px rgba(227,189,109,.18)}
-  .gift-qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .gift-qr img{display:block;width:100%;height:auto;image-rendering:pixelated;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
   .gift-scan{margin-top:12px;font-size:.78rem;color:var(--sub)}
   .gift-rows{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);text-align:left}
   .gift-row{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -330,7 +330,7 @@
 <div class="page active" data-page="home">
 
   <div class="topbar rise">
-    <div class="hello"><small>Assalamualaikum, dear guest</small><b>You're invited ✨</b></div>
+    <div class="hello"><b>You're invited ✨</b></div>
     <div class="avatar" aria-hidden="true">AM</div>
   </div>
 
@@ -711,6 +711,31 @@
       setTimeout(()=>{cBtn.classList.remove('done');cBtn.querySelector('span').textContent='Copy';},2500);
     }).catch(()=>showToast('Could not copy. Press and hold the number to copy it.'));
   });
+
+  /* gift: save QR to Photos / Gallery */
+  (function(){
+    const save=document.getElementById('saveQr'), dataUrl=save.getAttribute('href');
+    const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    // prepare the image as a file ahead of time so the share sheet opens instantly on tap
+    let qrFile=null;
+    try{
+      const bin=atob(dataUrl.split(',')[1]), u8=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      qrFile=new File([u8],'MALamarFIRA-gift-QR.png',{type:'image/png'});
+    }catch(e){}
+    save.addEventListener('click',e=>{
+      // iPhone/iPad: share sheet → "Save Image" puts it straight into Photos
+      if(isIOS && qrFile && navigator.canShare && navigator.canShare({files:[qrFile]})){
+        e.preventDefault();
+        navigator.share({files:[qrFile]}).then(()=>showToast('Saved ✓ Open your banking app and scan from Photos'))
+          .catch(err=>{ if(err && err.name!=='AbortError') showToast('Press and hold the QR, then tap "Save to Photos"'); });
+        return;
+      }
+      // Android & others: normal download → appears in Gallery / Google Photos under Downloads
+      setTimeout(()=>showToast(isIOS?'If it opened in Files, press and hold the QR and tap "Save to Photos"':'Saved ✓ Find it in Gallery → Downloads'),300);
+    });
+    if(isIOS) save.lastChild.textContent='Save QR to Photos';
+  })();
 
   /* lightbox with zoom & pan */
   const frame=document.getElementById('mapFrame'), src=document.getElementById('mapImg');
