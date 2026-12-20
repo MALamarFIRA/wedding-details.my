@@ -566,7 +566,7 @@ body.seat-dialog{overflow:hidden}
       </div>
       <div class="wc-top">
         <div class="wc-brand">#MAL<span>amar</span>FIRA</div>
-        <div class="wc-tag">Walimatul Urus</div>
+        <div class="wc-tag" id="cardTag">Walimatul Urus</div>
       </div>
       <div class="wc-mid">
         <div class="chip"></div>
@@ -1767,6 +1767,7 @@ THE SOFTWARE.
       document.getElementById('nikahTx').innerHTML=F.rows; if(F.alert) document.getElementById('nikahAlert').innerHTML=F.alert; sec.classList.add('on');
       const $=id=>document.getElementById(id);
       if($('cardTime')) $('cardTime').textContent=F.card;
+      if($('cardTag')) $('cardTag').textContent='Akad Nikah';
       if($('agendaTitle')) $('agendaTitle').textContent='Reception Agenda';
       if($('calWhen')) $('calWhen').textContent=F.sheet;
       const g=document.querySelector('#calSheet .gcal'); if(g) g.href=g.href.replace(/dates=[^&]+/,'dates='+F.gcal);
