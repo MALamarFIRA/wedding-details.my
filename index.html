@@ -311,11 +311,20 @@
 
   /* bottom tab bar */
   .tabbar{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(430px,calc(100% - 28px));
-    display:flex;justify-content:space-around;padding:8px;border-radius:26px}
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px;border-radius:26px;
+    background:linear-gradient(160deg,rgba(94,39,53,.96),rgba(44,12,25,.97));
+    border-color:rgba(245,210,143,.48);box-shadow:0 9px 30px #10040ab3,inset 0 1px 0 #fff2}
+  .tabbar .tab,.tabbar .tab-ai-wrap{font-size:.70rem}
+  .tabbar .tab{position:relative;color:#f2dad5}
+  .tabbar .tab.on,.tabbar .tab:hover{color:#ffe6ab}
+  .tabbar .tab[aria-current="page"]{font-weight:800}
   .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:18px;font-size:.62rem;font-weight:700;color:var(--faint);transition:color .2s}
   .tab svg{width:21px;height:21px}
   .tab.on{color:var(--gold-2)}
-  .tab-ind{position:absolute;top:8px;bottom:8px;border-radius:18px;background:rgba(227,189,109,.14);border:1px solid rgba(227,189,109,.25);transition:left .45s cubic-bezier(.5,1.6,.4,1),width .45s cubic-bezier(.5,1.6,.4,1);pointer-events:none}
+  .tab-ind{position:absolute;left:8px;top:8px;bottom:8px;width:calc((100% - 16px)/5);border-radius:18px;
+    background:linear-gradient(145deg,#f8ce822f,#d9944524);border:1px solid #f4c67880;
+    transition:transform .32s cubic-bezier(.22,.72,.28,1),opacity .16s;pointer-events:none}
+  @media(prefers-reduced-motion:reduce){.tab-ind{transition:none}}
 
   /* entrance */
   .rise{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -491,7 +500,6 @@
 #dr3d canvas:active{cursor:grabbing}
 .turnbar{display:flex;justify-content:center;gap:7px;position:relative;z-index:2}
 .turnbar button,#drOpts button{font:inherit;font-size:.77rem;font-weight:700;color:var(--gold-2);background:#ffffff0e;border:1px solid var(--stroke);padding:8px 13px;border-radius:22px;cursor:pointer}
-.turnbar button[data-turn]:not([data-turn="0"]){font:21px/1 sans-serif;padding:6px 12px}
 #dr3d output{display:block;text-align:center;color:var(--sub);font-size:.72rem;margin:7px 8px;line-height:1.3}
 #drOpts{margin-bottom:14px}
 #drOpts[hidden],.flat .turnbar{display:none}
@@ -721,7 +729,7 @@ body.seat-dialog{overflow:hidden}
 
   <!-- Outfit ideas: 3D dressing room -->
   <section class="rise outfits" style="--oc:#9fbcd6">
-    <div class="sec-h"><h2>Outfit Ideas</h2><span>Drag to rotate · 360°</span></div>
+    <div class="sec-h"><h2>Outfit Ideas</h2><span>Touch to pause · Drag to turn</span></div>
     <div class="seg" id="segG" role="tablist">
       <button class="on" type="button" data-v="men" role="tab">👔 Men</button>
       <button type="button" data-v="women" role="tab">👗 Women</button>
@@ -733,9 +741,9 @@ body.seat-dialog{overflow:hidden}
       <button type="button" data-v="formal">Formal</button>
     </div>
     <div class="glass dr" id="dr3d">
-      <canvas tabindex="0" aria-label="Rotate outfit with left and right arrows. Home returns to front."></canvas>
+      <canvas tabindex="0" aria-label="360° outfit preview. Touch to pause, drag or use arrow keys to turn. Home shows the front. Rotation resumes after 30 seconds of inactivity."></canvas>
       <div class="dr-flat"></div>
-      <div class="turnbar"><button type="button" data-turn="-1" aria-label="Turn left">↶</button><button type="button" data-turn="0">Front</button><button type="button" data-turn="1" aria-label="Turn right">↷</button></div>
+      <div class="turnbar"><button type="button" data-turn="0" aria-label="Show front view">Front</button></div>
       <output aria-live="polite"></output>
     </div>
     <div class="glass dr-panel">
@@ -898,7 +906,7 @@ body.seat-dialog{overflow:hidden}
   <a class="tab" href="#/venue" data-t="venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Venue</a>
   <div class="tab-ai-wrap"><button class="tab-ai" id="fab" aria-label="Ask the wedding assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.7l2.1-.3z" fill="currentColor" stroke-width="1"/></svg></button><span>Ask AI</span></div>
   <a class="tab" href="#/dress" data-t="dress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>Dress</a>
-  <a class="tab" href="#/gift" data-t="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Gift</a>
+  <a class="tab" href="#/seat" data-t="seat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 10h16v5H4zM6 15v6M18 15v6"/></svg>Seat</a>
 </nav>
 
 <!-- AI assistant -->
@@ -1057,10 +1065,14 @@ THE SOFTWARE.
   const pages=[...document.querySelectorAll('.page')], names=pages.map(p=>p.dataset.page);
   function moveInd(name){
     const t=tabs.find(x=>x.dataset.t===name);
-    tabs.forEach(x=>x.classList.toggle('on',x===t));
+    tabs.forEach(x=>{
+      x.classList.toggle('on',x===t);
+      if(x===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+    });
     if(!t){ind.classList.add('off');return;}
     ind.classList.remove('off');
-    const r=t.getBoundingClientRect(),b=bar.getBoundingClientRect();ind.style.left=(r.left-b.left)+'px';ind.style.width=r.width+'px';
+    const column=Array.from(bar.children).filter(el=>el!==ind).indexOf(t);
+    ind.style.transform='translateX('+column*100+'%)';
   }
   let current=null;
   function route(){
@@ -1585,21 +1597,75 @@ THE SOFTWARE.
       stage.querySelector('.dr-flat').innerHTML=document.getElementById('av-'+S.g[0].replace('w','f')+S.look[0]).innerHTML;
     }
   }
-  function turn(step){angle=step?angle+step*Math.PI/4:0;draw()}
-  stage.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn));
-  canvas.onpointerdown=e=>{if(e.isPrimary){drag=e.clientX;canvas.setPointerCapture(e.pointerId)}};
-  canvas.onpointermove=e=>{
-    if(drag===null||!e.isPrimary)return;
-    angle+=(e.clientX-drag)*Math.PI*2/canvas.clientWidth;drag=e.clientX;draw();
+  // Only animate while the preview is visible. Manual gestures take priority.
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const idleMs=30000, revolutionMs=20000;
+  let inView=false,frame=0,timer=0,prev=0,resumeAt=0;
+  function spin(now){
+    if(prev)angle=(angle+(now-prev)*2*Math.PI/revolutionMs)%(2*Math.PI);
+    prev=now;
+    draw();
+    frame=requestAnimationFrame(spin);
+  }
+  function scheduleSpin(){
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    prev=0;
+    if(!inView||!model||document.hidden||motion.matches||drag!==null)return;
+    const remaining=resumeAt-performance.now();
+    if(remaining>0)timer=setTimeout(scheduleSpin,Math.ceil(remaining));
+    else frame=requestAnimationFrame(spin);
+  }
+  function pause(){
+    resumeAt=performance.now()+idleMs;
+    scheduleSpin();
+  }
+  function turn(step){
+    pause();
+    angle=step?angle+step*Math.PI/4:0;
+    draw();
+  }
+  stage.querySelector('[data-turn]').onclick=()=>turn(0);
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    drag={id:e.pointerId,x:e.clientX};
+    pause();
+    canvas.setPointerCapture(e.pointerId);
   };
-  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null;
+  canvas.onpointermove=e=>{
+    if(drag?.id!==e.pointerId)return;
+    angle+=(e.clientX-drag.x)*Math.PI*2/canvas.clientWidth;
+    drag.x=e.clientX;
+    draw();
+  };
+  function release(e){
+    if(!drag||(e.pointerId!=null&&drag.id!==e.pointerId))return;
+    drag=null;
+    pause();
+  }
+  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=release;
+  window.addEventListener('blur',release);
+  wrap.addEventListener('click',e=>{
+    if(resumeAt>performance.now()&&e.target.closest('button'))pause();
+  });
+  new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    scheduleSpin();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange',scheduleSpin);
+  function motionChanged(){
+    if(!stage.classList.contains('flat'))wrap.querySelector('.sec-h span').textContent=motion.matches?'Drag to rotate · 360°':'Touch to pause · Drag to turn';
+    scheduleSpin();
+  }
+  motion.addEventListener('change',motionChanged);
+  motionChanged();
   canvas.onkeydown=e=>{
     if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){
       e.preventDefault();turn(e.key==='Home'?0:e.key==='ArrowRight'?1:-1);
     }
   };
   renderUI();redraw();
-  new ResizeObserver(resize).observe(stage);
+  new ResizeObserver(()=>{resize();scheduleSpin()}).observe(stage);
 })();
 
 /* ================= Save the date ================= */
