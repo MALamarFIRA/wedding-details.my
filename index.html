@@ -211,6 +211,11 @@
   .ride-note{display:flex;gap:9px;margin-top:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.18);font-size:.75rem;color:var(--sub);line-height:1.45}
   .ride-note svg{width:16px;height:16px;flex:none;color:var(--gold-2);margin-top:1px}
 
+  /* family-only solemnization */
+  .fam{display:none} .fam.on{display:block}
+  .fam .sec-h span.lock{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:rgba(227,189,109,.14);border:1px solid rgba(227,189,109,.35);color:var(--gold-2);font-size:.66rem;font-weight:700;letter-spacing:.08em}
+  .fam .sec-h span.lock svg{width:11px;height:11px}
+  .fam-note{margin-top:10px;font-size:.75rem;color:var(--sub);text-align:center}
   /* agenda = transactions */
   .tx{list-style:none;padding:6px 8px}
   .tx li{display:flex;align-items:center;gap:13px;padding:12px 10px;border-radius:16px;position:relative}
@@ -612,13 +617,20 @@ body.seat-dialog{overflow:hidden}
     <a class="act" href="https://www.pampam.city/things-do-miri-CqTqyoIqbGx8gORr6tgd" target="_blank" rel="noopener"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>Travel Guide</a>
   </div>
 
+  <!-- Solemnization: family only (unlocked by private link) -->
+  <section class="rise fam" id="nikah" data-blob="dDNlDbBixIB+jHwiDlmqXjCtkFI5N9l2TEOginU8Iwoik9Y8mq547WJ0xu5FFz41FfDx+PDjtqoJgvuhUoLNvDqbe0cXsmZ3tDHUJmcJlkW/Pr3PYJu4eHKRU3dE+ork9VT81yyDYjuwJOuv6Wrt/RUgV26fDHwLpupcbG+wl0PoI0phatS4k+zP4tlPADZE8RRrsUTlwIevVPjhE1YZ0lpHpAQYYwVIWRSf82raOI9K5MbSaf3wYZC/IvVlM7zRID5Rf3fq0Qn+djCutDFfHwjHPYsbsX9I48fChPCfW2N9EyUiGWSfOFLHscd/Uagob9pz1piuAv/kXmVtJ7uJgZwYxf/XgZjGW/CNJlfuu+MRuP8PJx80kWuIZ3ItJ6anmlx1n8zfKXs5zu+T14BolnQ32UHZK8IqKkz70i+jxvRY/NF9swylekhMex6X2CV9XoVq9zDs1qJ6L3lIlme8lhjfyk+qVj0hmPxxgXKIqRcSb3EtNXEM4RuRjPxa/ccJMA+plkSQAcIKP79/ZTz3TjikuiqJ1qm4tki2+yTnCeD6dutfRtt5H4Jk07Qy0qeokiEZZfwiApm4sC8RQyJKrjfqTFvhONq6aUP5yG6acKjMCihsmW4P0XMYrJ/LeohiRh2IvU9+XhVEKZ4wUwAknn4FuGbtFYo8ELGCGzwAT3pWmuQre4IqOv5P2E2shtJ7TTtuelfclHGCRH57H3QE7mtbR1rR35gSCtzJN0t/vpdJhPTPnd9lnuXe/osKZmYyYWVMnzIWQult8+tMZaH9UuK71Ua3o84JRFnLtdSAKVjSZRThhZaZlGiNzALAzzs+DQzZhaNU+dw94oHI/zyB8dLqHtDWXbXz3S9rRetXxQe+kJ+toWMv4WYKvfIr6IlCHgRMZlWHpoBQ17hSc+CkutBpq3HneaBDiiWEXdUmPJzS1zsVEQ3QvfK1Us350kVnhF3EfsnkSzvqLFompK0vbWo1qFOFjf9NtN3ZOWh+y+u9huiSECDgfgljJG1ii7qoDGZCuxCJ62yqqQ4TcSrOKvuVu9MZQQoZUAyrzC2Zef0WRmsQPX9xiYwrZu1PqZzGWfxmK76+s46OdQ6waFCAl+krMpd1BWhdECv0e3vv1/Fw4Q9rZ32ufBhpBFELWzWT9uvAOji/2/5Co/ywoh/b3DF3TbUzvEfqIu9hb4dMUjw8IdVC1bwoKfW9aK3/gLhqXVEs3nVcdNSZZd7Nx2GsIP//sFYwbb+QAo/hDI6P5zabq9TkWeOctdTEs8ZiAZ35M8/qbRl4pSaDbDyTSGxv4Z7ew+uoXaseQudjHATDhYVhlSGnMJDKkSMKNJCElmgrBOuGS0/a+inGHG9LjSguVZlQPXBmO+rC84Mx+i/cMEFLwqSJLJjmLJ+DIDGRryXeaU/wpKWGEJm//PMcqFZ7GQcJ+KIHpCiZnqsmW6SJ6e8y0rtgd6P7w9fCQKYVXnc/KGaKOdSyjWh2UC2C+g73pZ4TVh9D7N37/CKTKwuD35rVbwuz2StKx3tKsBewncU5xX+FVIugJzy5grhTYGXy34vJGXnyGm3M8PnLN0UPw2zbCsXqAAD4KUmUKhukOP1l7RLACi/KJpIXvhiiY6YOv2eGF/0DWEFdrVdadu3iFSJOySdBi5VbyVSDwBJXpN8jfa3L15oCN145pSWYEYpeJ9KsrLDUOPtUpIp3Pu+lvyhlDzkLfFoG/OliZHun+HcarudtxdSm60W4UA3EhGf2IwUSDDWjRwmJ7djQFeqO">
+    <div class="sec-h"><h2>Akad Nikah</h2><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FAMILY ONLY</span></div>
+    <div class="glass"><ul class="tx" id="nikahTx"></ul></div>
+    <p class="fam-note">Sat, 1 May 2027 · Kindly keep this schedule within the family 🤍</p>
+  </section>
+
   <!-- Agenda -->
   <section class="rise" id="agenda">
     <div class="sec-h"><h2>Agenda</h2><span>Sat, 1 May 2027</span></div>
     <div class="glass">
       <ul class="tx" id="tx">
         <li data-s="10:00" data-e="10:45"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><div class="tm"><b>Doors Open</b><small>Guest Arrival &amp; Seating</small></div><div class="amt">10:00 AM<small>to 10:45</small></div></li>
-        <li class="hl" data-s="11:00" data-e="11:15"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div class="tm"><b>Wedding Ceremony</b><small>Arrival of the Bride &amp; Groom</small></div><div class="amt">11:00 AM</div></li>
+        <li class="hl" data-s="11:00" data-e="11:15"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div><div class="tm"><b>Reception Ceremony</b><small>Arrival of the Bride &amp; Groom</small></div><div class="amt">11:00 AM</div></li>
         <li data-s="11:15" data-e="11:30"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></div><div class="tm"><b>Words from Our Parents</b><small>Parents of the Bride &amp; Groom</small></div><div class="amt">11:15 AM</div></li>
         <li data-s="11:30" data-e="11:45"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.5 4 0M12 13V9M12 6v.01"/></svg></div><div class="tm"><b>Wedding Traditions</b><small>Cake Cutting &amp; Nasi Temuan</small></div><div class="amt">11:30 AM<small>to 11:40</small></div></li>
         <li data-s="11:45" data-e="12:30"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 2v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2V2M6 2v20M21 15V2a5 5 0 0 0-5 5v6h5zm0 0v7"/></svg></div><div class="tm"><b>Wedding Banquet</b><small>Lunch for All Guests &amp; Newlyweds</small></div><div class="amt">11:45 AM</div></li>
@@ -1721,6 +1733,25 @@ THE SOFTWARE.
 
   let seen=false; try{seen=localStorage.getItem(KEY)==='1';}catch(e){}
   if(!seen) setTimeout(()=>open(),600);
+})();
+
+/* ================= Family-only Akad Nikah (private link: ?family=KEY) ================= */
+(function(){
+  const sec=document.getElementById('nikah'); if(!sec||!window.crypto||!crypto.subtle) return;
+  const SK='mf_family_key'; let key=null;
+  try{ const u=new URL(location.href); key=u.searchParams.get('family');
+    if(key){ localStorage.setItem(SK,key); u.searchParams.delete('family'); history.replaceState(null,'',u.pathname+u.search+u.hash); }
+    else key=localStorage.getItem(SK); }catch(e){}
+  if(!key) return;
+  (async()=>{
+    try{
+      const raw=Uint8Array.from(atob(sec.dataset.blob),c=>c.charCodeAt(0));
+      const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mf-family:'+key));
+      const k=await crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt']);
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12));
+      document.getElementById('nikahTx').innerHTML=new TextDecoder().decode(pt); sec.classList.add('on');
+    }catch(e){ try{localStorage.removeItem(SK);}catch(_){} }   // wrong/old key: stay hidden
+  })();
 })();
 
 /* ================= AI assistant ================= */
