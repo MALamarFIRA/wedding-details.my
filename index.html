@@ -628,7 +628,7 @@ body.seat-dialog{overflow:hidden}
     </div>
     <div class="alert">
       <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-      <div><b>DOORS CLOSE WHEN THE CEREMONY BEGINS</b><p>The hall stays closed until the wedding ceremony is completed. To witness the ceremony, please arrive and be seated between <strong>10:00 – 10:45 AM</strong>.</p></div>
+      <div><b>DOORS CLOSE WHEN THE CEREMONY BEGINS</b><p>The hall stays closed until the wedding ceremony is completed. To witness the ceremony, please arrive and be seated between <strong>10:00 AM – 10:45 AM</strong>.</p></div>
     </div>
   </section>
 
@@ -731,8 +731,8 @@ body.seat-dialog{overflow:hidden}
   <section class="rise outfits" style="--oc:#9fbcd6">
     <div class="sec-h"><h2>Outfit Ideas</h2><span>Touch to pause · Drag to turn</span></div>
     <div class="seg" id="segG" role="tablist">
-      <button class="on" type="button" data-v="men" role="tab">👔 Men</button>
-      <button type="button" data-v="women" role="tab">👗 Women</button>
+      <button class="on" type="button" data-v="men" role="tab">Men</button>
+      <button type="button" data-v="women" role="tab">Women</button>
       <i class="seg-ind"></i>
     </div>
     <div class="lbl" style="text-align:center;margin-bottom:6px">Choose a look</div>
@@ -2105,7 +2105,7 @@ footer{margin-top:0}
 
 :host{display:block;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .wrap{margin:0 auto}
-#seat-status{font-size:13px;text-align:center;line-height:1.6;color:var(--muted);margin:12px 18px 0}
+#seat-status{font-size:13px;text-align:center;line-height:1.6;color:var(--muted);margin:8px 18px 12px}
 #seat-status:empty{display:none}
 #retry-seat{border:1px solid var(--stroke);padding:8px 14px;border-radius:18px;background:var(--glass);color:var(--gold-2);cursor:pointer}
 #ticket{scroll-margin-top:20px} #link-missing{grid-column:1/-1;justify-content:center} .modal{touch-action:auto}
@@ -2376,7 +2376,7 @@ venue: "Venue",
 tableLbl: "Table",
 paxLbl: "Pax",
 viewLarger: "View larger",
-loading: "Still loading, please try again in a moment."
+loading: "Connecting...", connected: "Connected ✅", emptySeats: "Seating assignments are not available yet."
 },
 BM: {
 mainHeading: "Cari Tempat Duduk Anda",
@@ -2411,7 +2411,7 @@ venue: "Lokasi",
 tableLbl: "Meja",
 paxLbl: "Pax",
 viewLarger: "Lihat besar",
-loading: "Sedang dimuatkan, sila cuba sebentar lagi."
+loading: "Sedang menyambung...", connected: "Disambungkan ✅", emptySeats: "Maklumat tempat duduk belum tersedia."
 },
 SWK: {
 mainHeading: "Carik Meja Kitak",
@@ -2446,7 +2446,7 @@ venue: "Tempat",
 tableLbl: "Meja",
 paxLbl: "Pax",
 viewLarger: "Nangga besar",
-loading: "Agik loading, cuba lagi kejap."
+loading: "Agik menyambung...", connected: "Dah bersambung ✅", emptySeats: "Tempat duduk belum tersedia gik."
 }
 };
 
@@ -2500,11 +2500,16 @@ function hasLayout() { return !!(layout && Array.isArray(layout.tables) && layou
 const statusBox=root.getElementById('seat-status');
 const findButton=root.getElementById('find-btn');
 let pending=false;
+function showSeatStatus(){
+  const lang=textLibrary[currentLang];
+  if(dataLoaded)statusBox.textContent=lang.connected+(uniqueNames.length?'':' '+lang.emptySeats);
+  else if(pending)statusBox.textContent=lang.loading;
+}
 async function loadSeating(){
   if(pending)return;
   pending=true;
   findButton.disabled=true;
-  statusBox.textContent=textLibrary[currentLang].loading;
+  showSeatStatus();
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),20000);
   try{
@@ -2518,7 +2523,7 @@ async function loadSeating(){
     uniqueNames=[...new Set(allData.rows.map(r=>r[0]))].sort();
     dataLoaded=true;
     findButton.disabled=false;
-    statusBox.textContent=uniqueNames.length?'':'Seating assignments are not available yet.';
+    showSeatStatus();
     if(searchInput.value)searchInput.dispatchEvent(new Event('input'));
     if(planModal.style.display==='flex')openPlanModal();
   }catch(err){
@@ -2595,6 +2600,7 @@ if (state.table !== null) renderResultText();
 }
 
 function applyLanguageUI() {
+showSeatStatus();
 const langPack = textLibrary[currentLang];
 root.getElementById('main-heading').textContent = langPack.mainHeading;
 searchInput.placeholder = langPack.placeholder;
@@ -2681,7 +2687,7 @@ planSvgContainer.innerHTML = buildFloorPlanSVG(state.table, SHOW_ROUTE_IN_PLAN_M
 planSvgContainer.style.display = 'block';
 floorPlanImg.style.display = 'none';
 } else if (!dataLoaded) {
-planSvgContainer.innerHTML = '<p style="text-align:center;color:#6c757d;padding:40px 0">Loading…</p>';
+planSvgContainer.innerHTML = '<p style="text-align:center;color:#6c757d;padding:40px 0">' + esc(textLibrary[currentLang].loading) + '</p>';
 planSvgContainer.style.display = 'block';
 floorPlanImg.style.display = 'none';
 } else {
