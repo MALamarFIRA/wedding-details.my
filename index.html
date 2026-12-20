@@ -1733,7 +1733,7 @@ THE SOFTWARE.
   const history=[]; let busy=false, greeted=false;
 
   function openChat(){chat.classList.add('open');chat.setAttribute('aria-hidden','false');fab.classList.add('hide');
-    if(!greeted){greeted=true;add('bot',"Hi! 👋 I'm the wedding assistant for Akmal & Musfirah. Ask me about the time, venue, parking, dress code or seating.\n\nBoleh tanya dalam Bahasa Melayu juga 😊");}
+    if(!greeted){greeted=true;add('bot',"Hi! 👋 I'm the wedding assistant for Akmal & Musfirah. Ask me about the time, venue, parking, dress code or seating.");}
     if(matchMedia('(pointer:fine)').matches) setTimeout(()=>q.focus(),300);}
   function closeChat(){chat.classList.remove('open');chat.setAttribute('aria-hidden','true');fab.classList.remove('hide');}
   fab.onclick=openChat; document.getElementById('chatX').onclick=closeChat;
@@ -1831,33 +1831,9 @@ THE SOFTWARE.
 .wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; }
 
 /* ---------- top bar ---------- */
-.topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.topbar { width: 100%; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
 .brand { font-size: 11px; letter-spacing: 2.5px; font-weight: 700; color: var(--gold-deep); text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
 .brand svg { width: 14px; height: 14px; fill: var(--gold); }
-
-/* language toggle (sizes match script.js slot positions: keep 140 x 34) */
-.glass-toggle {
-  position: relative; display: flex; align-items: center;
-  width: 140px; height: 34px; padding: 2px; border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2));
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border: 1px solid var(--stroke);
-  box-shadow: inset 0 1px 4px rgba(255,255,255,.5), 0 4px 14px rgba(0,0,0,.06);
-  user-select: none; -webkit-user-select: none; touch-action: none; flex-shrink: 0;
-}
-.glass-pill {
-  position: absolute; left: 3px; width: 44px; height: 26px; border-radius: 14px; z-index: 1;
-  background: linear-gradient(180deg, #1d1f24, #000);
-  box-shadow: 0 2px 8px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.18);
-  cursor: grab;
-}
-.glass-pill:active { cursor: grabbing; }
-.glass-pill.snap-transition { transition: transform .28s cubic-bezier(.25, 1, .5, 1); }
-.toggle-labels-container { position: absolute; inset: 0; display: flex; align-items: center; z-index: 2; }
-.toggle-label { flex: 1; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .6px; color: #555; pointer-events: none; transition: color .2s; }
-.glass-toggle[data-active-lang="EN"] .label-en,
-.glass-toggle[data-active-lang="BM"] .label-bm,
-.glass-toggle[data-active-lang="SWK"] .label-swk { color: #fff; }
 
 /* ---------- search ---------- */
 .search-card { width: 100%; border-radius: 20px; padding: 10px; margin-bottom: 14px; position: relative; z-index: 50; }   /* keeps the name list above the boarding pass */
@@ -2054,10 +2030,8 @@ footer span { color: var(--gold); font-weight: 700; }
 button,input{font-family:inherit}
 .wrap{max-width:460px;margin-block:auto}
 .brand{text-transform:none;font-size:14px;letter-spacing:0}
-.glass-toggle,.contact-row,.zoom-btn,.modal-close-btn{background:var(--glass);color:var(--ink);border-color:var(--stroke)}
-.toggle-label{color:var(--muted)}
-.glass-pill,.search-btn,.modal-save-btn{background:linear-gradient(115deg,#f6dca0,#e3bd6d 68%,#d6aa59);color:#30101a;font-weight:800}
-.glass-toggle[data-active-lang="EN"] .label-en,.glass-toggle[data-active-lang="BM"] .label-bm,.glass-toggle[data-active-lang="SWK"] .label-swk{color:#30101a}
+.contact-row,.zoom-btn,.modal-close-btn{background:var(--glass);color:var(--ink);border-color:var(--stroke)}
+.search-btn,.modal-save-btn{background:linear-gradient(115deg,#f6dca0,#e3bd6d 68%,#d6aa59);color:#30101a;font-weight:800}
 .search-card{padding:0 0 24px;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(145deg,#ffffff1c,#ffffff0d)}
 .hero{border-radius:23px 23px 0 0;position:relative;isolation:isolate;overflow:hidden;padding:22px 6% 12px;background:radial-gradient(100% 120% at 100% 100%,#e3bd6d55,transparent 55%),linear-gradient(135deg,#9a2741,#5b1024 55%,#2a0712);box-shadow:inset 0 1px #fff5}
 .waves{position:absolute;inset:0;width:100%;height:100%;stroke:#f6dca03d;stroke-width:.7;fill:none;z-index:-1}
@@ -2101,7 +2075,6 @@ h1{text-align:center;font:700 clamp(19px,5.6vw,26px)/1.25 'Space Grotesk',system
 footer{margin-top:0}
 @media(max-width:370px){.brand{font-size:12px}.brand svg{display:none}.plan-link{font-size:12px;padding:9px;gap:6px}}
 @media(max-height:720px){.route{margin:14px 0}.hero{padding-top:16px}.topbar{margin-bottom:14px}}
-@media(prefers-reduced-motion:reduce){.glass-pill.snap-transition,.toggle-label{transition:none}}
 
 :host{display:block;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .wrap{margin:0 auto}
@@ -2118,14 +2091,6 @@ footer{margin-top:0}
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
       #MALamarFIRA
-    </div>
-    <div id="lang-toggle" class="glass-toggle" data-active-lang="EN">
-      <div id="glass-pill" class="glass-pill snap-transition" draggable="false"></div>
-      <div class="toggle-labels-container">
-        <span class="toggle-label label-en">EN</span>
-        <span class="toggle-label label-bm">BM</span>
-        <span class="toggle-label label-swk">SWK</span>
-      </div>
     </div>
   </div>
 
@@ -2335,15 +2300,13 @@ let dataLoaded = false;
 let allData = { headers: [], rows: [] };
 let layout = null;
 let uniqueNames = [];
-let currentLang = 'EN';
 
 // What the guest found (language independent; text is rebuilt from this)
 let state = { guestName: null, table: null, pax: 1, guests: [] };
 let guestListOpen = false;
 let planZoom = 1;
 
-const textLibrary = {
-EN: {
+const seatText = {
 mainHeading: "Find Your Seat",
 placeholder: "Type your name...",
 findBtn: "Find Table",
@@ -2377,77 +2340,6 @@ tableLbl: "Table",
 paxLbl: "Pax",
 viewLarger: "View larger",
 loading: "Connecting...", connected: "Connected ✅", emptySeats: "Seating assignments are not available yet."
-},
-BM: {
-mainHeading: "Cari Tempat Duduk Anda",
-placeholder: "Taip nama anda...",
-findBtn: "Cari Meja",
-linkHelp: "Cara Penggunaan",
-closeHelpBtn: "Faham!",
-linkPlan: "Pelan Tempat Duduk",
-linkMissing: "Tiada?",
-linkEvent: "Butiran Majlis",
-guestPlan: "Pelan Tetamu",
-fallbackStatus: "Sila cari nama anda terlebih dahulu untuk melihat meja anda.",
-tablePrefix: "Anda ditempatkan di Meja ",
-closeBtn: "Tutup",
-downloadPassBtn: "Muat Turun Pas",
-helpTitle: "Cara Penggunaan",
-helpSteps: ["Taip nama anda seperti dalam RSVP", "Pilih nama daripada cadangan", "Klik butang \"Cari Meja\"", "Klik \"Pelan Tempat Duduk\" untuk melihat susun atur"],
-helpNote: "*Nama tidak membezakan huruf besar dan kecil",
-contactTitle: "Hubungi",
-alertNoRecord: "Rekod tidak ditemui. Sila pilih nama anda terus daripada senarai cadangan di bawah kotak carian atau hubungi kami.",
-alertSetUrl: "Sila sediakan pautan URL imej pelan lantai yang sah terlebih dahulu.",
-viewMore: "Lihat lagi",
-viewLess: "Tutup",
-guestsTitle: "Tetamu di meja ini",
-paxUnit: "orang",
-mapLegend: "Ikut orang merah dari pintu masuk ke meja anda",
-boardingPass: "PAS MENAIKI",
-passenger: "Penumpang",
-date: "Tarikh",
-time: "Masa",
-venue: "Lokasi",
-tableLbl: "Meja",
-paxLbl: "Pax",
-viewLarger: "Lihat besar",
-loading: "Sedang menyambung...", connected: "Disambungkan ✅", emptySeats: "Maklumat tempat duduk belum tersedia."
-},
-SWK: {
-mainHeading: "Carik Meja Kitak",
-placeholder: "Taip nama kitak...",
-findBtn: "Carik Meja",
-linkHelp: "Camne Guna",
-closeHelpBtn: "Faham dah!",
-linkPlan: "Pelan Tempat Dudok",
-linkMissing: "Sikda?",
-linkEvent: "Info Majlis",
-guestPlan: "Pelan Pengunjung",
-fallbackStatus: "Sila carik nama kitak dolok untuk nangga meja.",
-tablePrefix: "Kitak dudok rah Meja ",
-closeBtn: "Tutup",
-downloadPassBtn: "Muat Turun Pas",
-helpTitle: "Camne guna?",
-helpSteps: ["Taip nama kitak ikut RSVP", "Pilih nama nok ada dalam list", "Ketek butang \"Carik Meja\"", "Klik \"Pelan Tempat Dudok\" untuk nangga susun atur"],
-helpNote: "*Carian nama sik kesah huruf besar kah kecik",
-contactTitle: "Kontak",
-alertNoRecord: "Nama sik jumpa. Sila pilih nama kitak terus dari senarai cadangan di bawah atau kontak kamek",
-alertSetUrl: "Sila sediakan pautan URL imej pelan lantai yang sah dolok.",
-viewMore: "Nangga lagi",
-viewLess: "Tutup",
-guestsTitle: "Orang dudok rah meja tok",
-paxUnit: "orang",
-mapLegend: "Ikut orang merah dari pintu masok ke meja kitak",
-boardingPass: "PAS NAIK",
-passenger: "Penumpang",
-date: "Tarikh",
-time: "Masa",
-venue: "Tempat",
-tableLbl: "Meja",
-paxLbl: "Pax",
-viewLarger: "Nangga besar",
-loading: "Agik menyambung...", connected: "Dah bersambung ✅", emptySeats: "Tempat duduk belum tersedia gik."
-}
 };
 
 const searchInput = root.getElementById('search-input');
@@ -2472,25 +2364,14 @@ const popupTableElement = root.getElementById('popup-user-table');
 const floorPlanImg = root.getElementById('floor-plan-img');
 const planSvgContainer = root.getElementById('plan-svg-container');
 
-const toggleContainer = root.getElementById('lang-toggle');
-const pill = root.getElementById('glass-pill');
-
-let isDragging = false;
-let startX = 0;
-let currentTranslateX = 3;
-let minX = 3;
-let maxX = 93;
-
-const languageSlots = { 'EN': 3, 'BM': 48, 'SWK': 93 };
-
 // --- HELPERS ---
 function esc(s) {
 return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
-function getDisplayName() { return state.guestName || textLibrary[currentLang].guestPlan; }
+function getDisplayName() { return state.guestName || seatText.guestPlan; }
 function getTableMessage() {
-const lp = textLibrary[currentLang];
+const lp = seatText;
 return state.table === null ? lp.fallbackStatus : lp.tablePrefix + state.table;
 }
 function hasLayout() { return !!(layout && Array.isArray(layout.tables) && layout.tables.length > 0); }
@@ -2501,7 +2382,7 @@ const statusBox=root.getElementById('seat-status');
 const findButton=root.getElementById('find-btn');
 let pending=false;
 function showSeatStatus(){
-  const lang=textLibrary[currentLang];
+  const lang=seatText;
   if(dataLoaded)statusBox.textContent=lang.connected+(uniqueNames.length?'':' '+lang.emptySeats);
   else if(pending)statusBox.textContent=lang.loading;
 }
@@ -2533,75 +2414,9 @@ async function loadSeating(){
   }finally{clearTimeout(timer);pending=false}
 }
 
-// --- LANGUAGE TOGGLE ---
-function setupDraggablePill() {
-if (!pill || !toggleContainer) return;
-pill.addEventListener('pointerdown', dragStart);
-window.addEventListener('pointermove', dragMove);
-window.addEventListener('pointerup', dragEnd);
-window.addEventListener('pointercancel', dragEnd);
-
-toggleContainer.addEventListener('click', function(e) {
-if (e.target === pill) return;
-const rect = toggleContainer.getBoundingClientRect();
-const clickX = e.clientX - rect.left;
-let targetLang = 'EN';
-if (clickX > 46 && clickX <= 92) targetLang = 'BM';
-if (clickX > 92) targetLang = 'SWK';
-snapToLanguage(targetLang);
-});
-}
-
-function dragStart(e) {
-isDragging = true;
-e.preventDefault();
-startX = e.pageX - currentTranslateX;
-pill.classList.remove('snap-transition');
-pill.setPointerCapture(e.pointerId);
-}
-
-function dragMove(e) {
-if (!isDragging) return;
-let computedX = e.pageX - startX;
-if (computedX < minX) computedX = minX;
-if (computedX > maxX) computedX = maxX;
-currentTranslateX = computedX;
-pill.style.transform = `translateX(${currentTranslateX - minX}px)`;
-}
-
-function dragEnd(e) {
-if (!isDragging) return;
-isDragging = false;
-pill.classList.add('snap-transition');
-let closestLang = 'EN';
-let shortestDistance = Infinity;
-for (const [lang, slotPos] of Object.entries(languageSlots)) {
-let distance = Math.abs(currentTranslateX - slotPos);
-if (distance < shortestDistance) {
-shortestDistance = distance;
-closestLang = lang;
-}
-}
-snapToLanguage(closestLang);
-}
-
-function snapToLanguage(targetLang) {
-currentTranslateX = languageSlots[targetLang];
-pill.style.transform = `translateX(${currentTranslateX - minX}px)`;
-setLanguage(targetLang);
-}
-
-function setLanguage(selectedLang) {
-if (currentLang === selectedLang) return;
-currentLang = selectedLang;
-toggleContainer.setAttribute('data-active-lang', selectedLang);
-applyLanguageUI();
-if (state.table !== null) renderResultText();
-}
-
-function applyLanguageUI() {
+function setSeatLabels() {
 showSeatStatus();
-const langPack = textLibrary[currentLang];
+const langPack = seatText;
 root.getElementById('main-heading').textContent = langPack.mainHeading;
 searchInput.placeholder = langPack.placeholder;
 root.getElementById('find-btn').textContent = langPack.findBtn;
@@ -2687,7 +2502,7 @@ planSvgContainer.innerHTML = buildFloorPlanSVG(state.table, SHOW_ROUTE_IN_PLAN_M
 planSvgContainer.style.display = 'block';
 floorPlanImg.style.display = 'none';
 } else if (!dataLoaded) {
-planSvgContainer.innerHTML = '<p style="text-align:center;color:#6c757d;padding:40px 0">' + esc(textLibrary[currentLang].loading) + '</p>';
+planSvgContainer.innerHTML = '<p style="text-align:center;color:#6c757d;padding:40px 0">' + esc(seatText.loading) + '</p>';
 planSvgContainer.style.display = 'block';
 floorPlanImg.style.display = 'none';
 } else {
@@ -2721,9 +2536,9 @@ if (event.target === targetModal) targetModal.style.display = 'none';
 
 // --- FIND TABLE ---
 function displayUserData() {
-if (!dataLoaded) { alert(textLibrary[currentLang].loading); return; }
+if (!dataLoaded) { alert(seatText.loading); return; }
 const selectedName = searchInput.value.trim().toLowerCase();
-const langPack = textLibrary[currentLang];
+const langPack = seatText;
 ticket.classList.remove('show');
 guestListOpen = false;
 state = { guestName: null, table: null, pax: 1, guests: [] };
@@ -2767,17 +2582,17 @@ function renderResultText() {
 tName.textContent = state.guestName || '';
 tableIconBox.innerHTML = tableIconSVG(state.table);
 tPax.textContent = state.pax;
-tPaxUnit.textContent = textLibrary[currentLang].paxUnit;
+tPaxUnit.textContent = seatText.paxUnit;
 root.getElementById('t-code').textContent = ('TABLE ' + String(state.table || '') + ' ' + String(state.guestName || '')).toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 36);
 const hasGuests = state.guests.length > 0;
 viewMoreBtn.style.display = hasGuests ? 'block' : 'none';
 guestListBox.classList.toggle('open', hasGuests && guestListOpen);
-viewMoreBtn.textContent = guestListOpen ? textLibrary[currentLang].viewLess : textLibrary[currentLang].viewMore;
+viewMoreBtn.textContent = guestListOpen ? seatText.viewLess : seatText.viewMore;
 renderGuestList();
 }
 
 function renderGuestList() {
-const lp = textLibrary[currentLang];
+const lp = seatText;
 const total = state.guests.reduce((sum, g) => sum + g.pax, 0);
 let html = `<div class="guest-list-head">${esc(lp.guestsTitle)} &middot; ${total} ${esc(lp.paxUnit)}</div><ul>`;
 state.guests.forEach(g => {
@@ -2801,7 +2616,7 @@ miniPlanWrap.style.display = 'none';
 return;
 }
 mapContainer.innerHTML = buildFloorPlanSVG(state.table, true);
-mapLegend.textContent = textLibrary[currentLang].mapLegend;
+mapLegend.textContent = seatText.mapLegend;
 miniPlanWrap.style.display = 'block';
 }
 
@@ -3154,7 +2969,7 @@ ctx.closePath();
 }
 
 async function buildPassCanvas() {
-const lp = textLibrary[currentLang];
+const lp = seatText;
 const S = 2.5;                         // export scale (480 wide -> 1200 px)
 const W = 480, X = 20, TW = 440, P = 22; // page width, ticket x, ticket width, inner padding
 const inner = TW - P * 2;
@@ -3327,7 +3142,7 @@ document.body.appendChild(o);
 }
 
 async function downloadSeatingPassImage() {
-const lp = textLibrary[currentLang];
+const lp = seatText;
 if (!dataLoaded) { alert(lp.loading); return; }
 if (state.table === null) { alert(lp.fallbackStatus); return; }   // pass needs a guest
 try {
@@ -3359,8 +3174,7 @@ root.querySelector('[data-seat-action="16"]').addEventListener("click",event=>{r
     for(const el of [planModal,helpModal,contactModal])dialogs.observe(el,{attributes:true,attributeFilter:['style']});
     window.addEventListener('keydown',dismiss);
     window.addEventListener('hashchange',()=>dismiss({keyCode:27}));
-    applyLanguageUI();
-    setupDraggablePill();
+    setSeatLabels();
     loadSeating();
   }
   new MutationObserver(mount).observe(page,{attributes:true,attributeFilter:['class']});
