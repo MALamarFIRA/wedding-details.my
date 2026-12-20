@@ -2383,7 +2383,12 @@ const findButton=root.getElementById('find-btn');
 let pending=false;
 function showSeatStatus(){
   const lang=seatText;
-  if(dataLoaded)statusBox.textContent=lang.connected+(uniqueNames.length?'':' '+lang.emptySeats);
+  if(dataLoaded){
+    statusBox.textContent=lang.connected;
+    setTimeout(()=>{
+      if(statusBox.textContent===lang.connected)statusBox.textContent=uniqueNames.length?'':lang.emptySeats;
+    },2000);
+  }
   else if(pending)statusBox.textContent=lang.loading;
 }
 async function loadSeating(){
