@@ -1749,12 +1749,12 @@ THE SOFTWARE.
   if(!seen) setTimeout(()=>open(),600);
 })();
 
-/* ================= Family-only Akad Nikah (private link: ?family=KEY) ================= */
+/* ================= Family-only Akad Nikah (private link: ?private=KEY) ================= */
 (function(){
   const sec=document.getElementById('nikah'); if(!sec||!window.crypto||!crypto.subtle) return;
   const SK='mf_family_key'; let key=null;
-  try{ const u=new URL(location.href); key=u.searchParams.get('family');
-    if(key){ localStorage.setItem(SK,key); u.searchParams.delete('family'); history.replaceState(null,'',u.pathname+u.search+u.hash); }
+  try{ const u=new URL(location.href); key=u.searchParams.get('private')||u.searchParams.get('family');
+    if(key){ localStorage.setItem(SK,key); u.searchParams.delete('private'); u.searchParams.delete('family'); history.replaceState(null,'',u.pathname+u.search+u.hash); }
     else key=localStorage.getItem(SK); }catch(e){}
   if(!key) return;
   (async()=>{
