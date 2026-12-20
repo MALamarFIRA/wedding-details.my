@@ -628,7 +628,7 @@ body.seat-dialog{overflow:hidden}
     <div class="sec-h"><h2>Solemnization Agenda</h2><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>BY INVITATION ONLY</span></div>
     <div class="glass"><ul class="tx" id="nikahTx"></ul></div>
     <div class="alert" id="nikahAlert"></div>
-    <p class="fam-note">Sat, 1 May 2027 · Kindly keep this schedule private 🤍</p>
+    <p class="fam-note">Sat, 1 May 2027 · Kindly keep this schedule within the family 🤍</p>
   </section>
 
   <!-- Agenda -->
@@ -1850,6 +1850,8 @@ THE SOFTWARE.
     else if(a==='calendar') go('#/',()=>{ const c=document.getElementById('calOpen'); if(c) c.click(); });
   });
 
+  // Private link: send the code so the bot may answer solemnization questions (checked on the server)
+  function privateKey(){ if(!document.body.classList.contains('is-family')) return {}; try{ const k=localStorage.getItem('mf_family_key'); return k?{private:k}:{}; }catch(e){ return {}; } }
   async function ask(text){
     text=text.trim(); if(!text||busy) return;
     busy=true; send.disabled=true; q.value=''; sugg.style.display='none';
@@ -1858,7 +1860,7 @@ THE SOFTWARE.
     try{
       if(BOT_URL.startsWith('PASTE')) throw new Error('not-configured');
       // text/plain avoids a CORS preflight, which Apps Script can't answer
-      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({messages:history.slice(-10)})});
+      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({messages:history.slice(-10)},privateKey()))});
       const data=await r.json(); t.remove();
       if(data.ok){ const r=parseReply(data.reply), d=add('bot',r.text||'Here you go 👇');
         if(r.tags.length){ d.classList.add('has-cards'); const c=document.createElement('div'); c.className='mc'; c.innerHTML=r.tags.map(k=>CARDS[k]()).join(''); d.appendChild(c); box.scrollTop=box.scrollHeight; }
@@ -1870,7 +1872,8 @@ THE SOFTWARE.
     }finally{busy=false;send.disabled=false;}
   }
   form.addEventListener('submit',e=>{e.preventDefault();ask(q.value);});
-  sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+  window.addEventListener('mf-family',()=>{ const b=document.createElement('button'); b.textContent='Bila akad nikah?'; sugg.prepend(b); });
+  sugg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) ask(b.textContent); });
 })();
 </script>
 
