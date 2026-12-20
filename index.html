@@ -512,6 +512,8 @@
 .strip .cchip.on::after{content:"✓";color:var(--gold-2)}
 #dr3d output{font-size:.69rem;margin:5px 6px;line-height:1.2}
 @media(max-width:365px){#dr3d canvas{height:calc(100% - 94px)}#dr3d:after{bottom:108px}.dr-panel{padding-inline:8px}}
+body.seat-dialog .app{z-index:1000}
+body.seat-dialog{overflow:hidden}
 </style>
 </head>
 <body>
@@ -595,7 +597,7 @@
     <a class="act" href="#/venue"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>Venue</a>
     <a class="act" href="#/agenda" data-scroll="agenda"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>Agenda</a>
     <a class="act" href="#/dress"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg></div>Dress</a>
-    <a class="act" href="https://malamarfira.github.io/seat-finder.my/" target="_blank" rel="noopener"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 10h16v5H4zM6 15v6M18 15v6"/></svg></div>Seat</a>
+    <a class="act" href="#/seat"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><path d="M4 10h16v5H4zM6 15v6M18 15v6"/></svg></div>Seat</a>
     <a class="act" href="https://malamarfira.github.io/eguestbook.my/" target="_blank" rel="noopener"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M12 7.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg></div>Guestbook</a>
     <a class="act" href="#/gift"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg></div>Gift</a>
     <a class="act" href="#" id="grabBtn" data-place="Eastwood Valley Golf &amp; Country Club - Club House"><div class="ic glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V12l2-5h8l2 5v5"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>Grab</a>
@@ -721,8 +723,8 @@
   <section class="rise outfits" style="--oc:#9fbcd6">
     <div class="sec-h"><h2>Outfit Ideas</h2><span>Drag to rotate · 360°</span></div>
     <div class="seg" id="segG" role="tablist">
-      <button class="on" type="button" data-v="men" role="tab">Men</button>
-      <button type="button" data-v="women" role="tab">Women</button>
+      <button class="on" type="button" data-v="men" role="tab">👔 Men</button>
+      <button type="button" data-v="women" role="tab">👗 Women</button>
       <i class="seg-ind"></i>
     </div>
     <div class="lbl" style="text-align:center;margin-bottom:6px">Choose a look</div>
@@ -784,29 +786,18 @@
 
 <!-- ============ SEAT PAGE ============ -->
 <div class="page" data-page="seat">
-  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Seating &amp; Guestbook</h1><small>Scan the QR or tap a card</small></div></div>
+  <div class="ph"><a class="back glass" href="#/" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><div><h1>Seat Finder</h1><small>Search using your RSVP name</small></div></div>
 
-  <!-- QR -->
-  <section class="rise">
-    
-    <div class="qr-grid">
-      <a class="glass qr" href="https://malamarfira.github.io/seat-finder.my/" target="_blank" rel="noopener">
-        <div class="qr-box"><svg viewBox="0 0 35 35" class="segno"><path class="qrline" stroke="#2b0a12" d="M1 1.5h7m2 0h3m2 0h1m2 0h4m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m4 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m3 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h4m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h3m3 0h2m3 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h3m2 0h3m2 0h2m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h1m2 0h7m1 0h1m1 0h1m1 0h1m-24 1h3m1 0h2m2 0h2m6 0h2m2 0h1m8 0h2m-32 1h1m1 0h4m1 0h3m1 0h3m1 0h1m3 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h5m1 0h4m1 0h2m-32 1h5m5 0h2m1 0h3m3 0h1m1 0h1m3 0h2m1 0h1m-29 1h1m1 0h2m1 0h1m6 0h3m2 0h3m1 0h1m1 0h2m2 0h2m1 0h1m-31 1h2m1 0h2m1 0h4m4 0h2m2 0h1m4 0h1m2 0h1m1 0h1m1 0h1m-32 1h3m1 0h4m2 0h2m6 0h5m1 0h1m1 0h2m2 0h1m-30 1h1m6 0h1m4 0h1m1 0h3m2 0h2m3 0h2m1 0h1m1 0h1m-31 1h1m2 0h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h4m2 0h2m1 0h3m-31 1h1m2 0h1m4 0h3m1 0h1m1 0h1m3 0h1m3 0h5m1 0h2m2 0h1m-29 1h1m1 0h4m2 0h4m4 0h3m1 0h2m1 0h2m1 0h2m-31 1h2m1 0h1m2 0h1m4 0h1m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m3 0h1m-33 1h2m2 0h1m1 0h6m2 0h4m1 0h1m1 0h1m1 0h1m5 0h4m-33 1h1m4 0h1m1 0h2m4 0h9m1 0h2m1 0h2m1 0h1m2 0h1m-27 1h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h4m1 0h1m1 0h6m-32 1h1m2 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-30 1h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h3m2 0h1m1 0h5m2 0h2m-25 1h1m3 0h1m1 0h1m1 0h1m2 0h1m3 0h2m3 0h2m-30 1h7m3 0h2m3 0h1m1 0h3m3 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h3m4 0h3m1 0h1m1 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m3 0h9m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h6m3 0h1m3 0h1m1 0h1m3 0h1m2 0h3m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h7m2 0h1m2 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m3 0h1m-33 1h7m2 0h1m1 0h2m2 0h1m2 0h4m1 0h1m4 0h1m1 0h1"/></svg></div>
-        <b>Seating Arrangement</b><small>Find your table</small>
-        <span class="go">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-      <a class="glass qr" href="https://malamarfira.github.io/eguestbook.my/" target="_blank" rel="noopener" id="book">
+  <div id="seat-finder"></div>
+  <details class="glass" style="margin:20px auto 0;max-width:460px;border-radius:18px;padding:16px">
+    <summary style="cursor:pointer;font-weight:700">E-Guestbook QR</summary>
+    <div style="margin:14px auto 0;max-width:230px;display:grid"><a class="glass qr" href="https://malamarfira.github.io/eguestbook.my/" target="_blank" rel="noopener" id="book">
         <span class="badge">ON THE DAY</span>
         <div class="qr-box"><svg viewBox="0 0 35 35" class="segno"><path class="qrline" stroke="#2b0a12" d="M1 1.5h7m1 0h2m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m3 0h3m1 0h1m1 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m4 0h1m1 0h4m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m7 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m2 0h2m3 0h1m1 0h2m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h2m2 0h1m1 0h1m2 0h4m-22 1h7m1 0h2m2 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1m-31 1h1m2 0h1m5 0h2m3 0h2m1 0h2m1 0h2m2 0h2m1 0h2m1 0h1m-31 1h6m1 0h2m2 0h1m3 0h1m4 0h1m2 0h1m2 0h1m1 0h2m-32 1h3m4 0h1m1 0h1m1 0h3m2 0h7m1 0h2m2 0h4m-29 1h2m1 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-32 1h1m3 0h1m2 0h5m5 0h3m1 0h1m1 0h1m2 0h1m3 0h3m-33 1h1m1 0h1m3 0h1m1 0h1m2 0h3m1 0h2m3 0h1m4 0h2m1 0h1m2 0h1m-32 1h1m1 0h4m2 0h1m2 0h2m3 0h3m2 0h1m1 0h4m1 0h1m1 0h1m-29 1h1m3 0h1m1 0h2m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-31 1h1m1 0h1m2 0h1m2 0h1m4 0h1m2 0h2m3 0h1m2 0h2m1 0h4m-32 1h4m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m-32 1h2m1 0h2m2 0h2m3 0h2m4 0h1m2 0h2m2 0h6m-30 1h4m1 0h1m3 0h1m1 0h2m3 0h1m2 0h1m1 0h2m1 0h1m1 0h3m2 0h1m-33 1h3m2 0h1m2 0h1m2 0h1m2 0h1m4 0h3m1 0h1m1 0h3m1 0h1m2 0h1m-33 1h1m2 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m-32 1h1m1 0h2m1 0h1m2 0h3m2 0h3m1 0h2m1 0h2m3 0h1m2 0h3m-31 1h1m2 0h1m2 0h2m2 0h5m1 0h4m2 0h1m1 0h5m2 0h2m-25 1h1m3 0h1m6 0h2m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m1 0h4m5 0h1m5 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h1m5 0h3m1 0h4m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m5 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h3m2 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m1 0h3m5 0h2m1 0h4m2 0h1m2 0h3m-31 1h7m2 0h1m3 0h5m1 0h2m1 0h4m1 0h1m3 0h1"/></svg></div>
         <b>E-Guestbook</b><small>Only available during the wedding, but you may explore</small>
         <span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-    </div>
-  </section>
-  <div class="glass seat-note rise">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg>
-    <p>Showing this page to someone else? They can scan the QR codes straight from your screen.</p>
-  </div>
+</a></div>
+  </details>
 </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1703,7 +1694,7 @@ THE SOFTWARE.
     nav:()=>`<div class="mc-row">${EXT('https://waze.com/ul?q=Eastwood%20Valley%20Golf%20%26%20Country%20Club%20Miri&navigate=yes','Waze','gold',ic.pin)}${EXT('https://www.google.com/maps/dir/?api=1&destination=Eastwood+Valley+Golf+%26+Country+Club+Miri+Sarawak&travelmode=driving','Google Maps','',ic.pin)}</div>`,
     parking:()=>`<div class="mc-row">${ACT('parking','View parking map')}</div>`,
     gift:()=>{ const q=document.getElementById('giftQr'); return `<div class="mc-gift">${q?`<img src="${q.src}" alt="Gift QR">`:''}<div><small>TnG eWallet / DuitNow</small><b>9988 0005 82547</b><div class="mc-row">${ACT('copyacc','Copy','gold',ic.copy)}${ACT('gift','Open')}</div></div></div>`; },
-    seat:()=>`<div class="mc-row">${EXT('https://malamarfira.github.io/seat-finder.my/','Find my seat','gold')}</div>`,
+    seat:()=>`<div class="mc-row">${ACT('seat','Find my seat','gold')}</div>`,
     guestbook:()=>`<div class="mc-row">${EXT('https://malamarfira.github.io/eguestbook.my/','Open eGuestbook','gold')}</div>`,
     grab:()=>`<div class="mc-row">${ACT('grab','Book a Grab','gold')}</div>`,
     rental:()=>`<div class="mc-row">${EXT('https://wa.me/c/60127875661','Luth Car Rental','wa',ic.wa)}${EXT('https://wa.me/c/60162916226','Aquesta Travel Tours','wa',ic.wa)}</div>`,
@@ -1727,6 +1718,7 @@ THE SOFTWARE.
     const b=e.target.closest('[data-act]'); if(!b) return; const a=b.dataset.act;
     if(a==='copyacc') copy('9988000582547').then(()=>{ b.lastChild.textContent='Copied ✓'; say('Account number copied ✓'); }).catch(()=>say('Copy failed. The number is 9988000582547'));
     else if(a==='gift') go('#/gift');
+    else if(a==='seat') go('#/seat');
     else if(a==='dress') go('#/dress');
     else if(a==='agenda') go('#/agenda');
     else if(a==='parking') go('#/venue',()=>{ const f=document.getElementById('mapFrame'); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>f.click(),450); } });
@@ -1755,6 +1747,1552 @@ THE SOFTWARE.
   }
   form.addEventListener('submit',e=>{e.preventDefault();ask(q.value);});
   sugg.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+})();
+</script>
+
+<!-- Embedded Seat Finder. Styles and controls are scoped to this page. -->
+<template id="seat-template"><style>
+:host {
+  --ink:#fbf1e6; --muted:#dbc4c3; --faint:#cdb5b5;
+  --gold:#e3bd6d; --gold-2:#f6dca0; --gold-deep:#f6dca0;
+  --glass:rgba(255,255,255,.075); --stroke:rgba(255,255,255,.16);
+  --shadow:0 16px 40px #08000455;
+  --blur: blur(22px) saturate(170%);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+.wrap { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- top bar ---------- */
+.topbar { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.brand { font-size: 11px; letter-spacing: 2.5px; font-weight: 700; color: var(--gold-deep); text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.brand svg { width: 14px; height: 14px; fill: var(--gold); }
+
+/* language toggle (sizes match script.js slot positions: keep 140 x 34) */
+.glass-toggle {
+  position: relative; display: flex; align-items: center;
+  width: 140px; height: 34px; padding: 2px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--stroke);
+  box-shadow: inset 0 1px 4px rgba(255,255,255,.5), 0 4px 14px rgba(0,0,0,.06);
+  user-select: none; -webkit-user-select: none; touch-action: none; flex-shrink: 0;
+}
+.glass-pill {
+  position: absolute; left: 3px; width: 44px; height: 26px; border-radius: 14px; z-index: 1;
+  background: linear-gradient(180deg, #1d1f24, #000);
+  box-shadow: 0 2px 8px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.18);
+  cursor: grab;
+}
+.glass-pill:active { cursor: grabbing; }
+.glass-pill.snap-transition { transition: transform .28s cubic-bezier(.25, 1, .5, 1); }
+.toggle-labels-container { position: absolute; inset: 0; display: flex; align-items: center; z-index: 2; }
+.toggle-label { flex: 1; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .6px; color: #555; pointer-events: none; transition: color .2s; }
+.glass-toggle[data-active-lang="EN"] .label-en,
+.glass-toggle[data-active-lang="BM"] .label-bm,
+.glass-toggle[data-active-lang="SWK"] .label-swk { color: #fff; }
+
+/* ---------- search ---------- */
+.search-card { width: 100%; border-radius: 20px; padding: 10px; margin-bottom: 14px; position: relative; z-index: 50; }   /* keeps the name list above the boarding pass */
+.search-container { position: relative; display: flex; gap: 8px; }
+#search-input {
+  flex: 1; min-width: 0;
+  padding: 14px 16px; font-size: 16px; color: var(--ink);
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(255,255,255,.9); border-radius: 14px;
+  outline: none; -webkit-appearance: none;
+  transition: box-shadow .2s, background .2s;
+}
+#search-input::placeholder { color: var(--faint); }
+#search-input:focus { background: #fff; box-shadow: 0 0 0 3px rgba(181,148,16,.18); }
+.search-btn {
+  padding: 14px 20px; border: none; border-radius: 14px; cursor: pointer;
+  font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, #23262d, #000);
+  box-shadow: 0 6px 16px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.15);
+  transition: transform .15s, box-shadow .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.search-btn:active { transform: scale(.97); }
+
+.suggestions {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 1000;
+  max-height: 240px; overflow-y: auto; display: none; text-align: left;
+  border-radius: 16px; padding: 6px;
+  background: rgba(255,255,255,.97);
+  border: 1px solid rgba(21,23,28,.08); box-shadow: 0 18px 44px rgba(31,38,56,.22);
+}
+.suggestions div { padding: 12px 14px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+.suggestions div:hover, .suggestions div:active { background: rgba(120,160,230,.14); }
+
+/* ---------- boarding pass ---------- */
+.ticket { width: 100%; display: none; flex-direction: column; margin-bottom: 18px; filter: drop-shadow(0 18px 30px rgba(31,38,56,.12)); }
+.ticket.show { display: flex; animation: rise .5s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.t-sec {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-left: 1px solid var(--stroke); border-right: 1px solid var(--stroke);
+}
+.t-top { border-top: 1px solid var(--stroke); border-radius: 24px 24px 0 0; padding: 18px 20px 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); }
+.t-bottom { border-bottom: 1px solid var(--stroke); border-radius: 0 0 24px 24px; padding: 14px 16px 18px; }
+
+/* perforated tear line with half-circle notches */
+.t-tear {
+  height: 26px; position: relative; border: none;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 13px, #000 13.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 13px, #000 13.5px) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle at 0 50%, transparent 13px, #000 13.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 13px, #000 13.5px) right / 51% 100% no-repeat;
+}
+.t-tear::after { content: ""; position: absolute; left: 22px; right: 22px; top: 50%; border-top: 2px dashed rgba(21,23,28,.16); }
+
+.t-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.t-brand { font-size: 10.5px; font-weight: 800; letter-spacing: 2.4px; color: var(--gold-deep); display: flex; align-items: center; gap: 6px; }
+.t-brand svg { width: 13px; height: 13px; fill: var(--gold); }
+.t-tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; color: var(--muted); }
+
+.t-route { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.t-city .code { font-size: 30px; font-weight: 800; letter-spacing: -.5px; line-height: 1; }
+.t-city .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.t-city.right { text-align: right; }
+.t-path { flex: 1; display: flex; align-items: center; gap: 6px; color: var(--gold); }
+.t-path .line { flex: 1; border-top: 1.5px dashed rgba(232,121,155,.55); }
+.t-path .heart { width: 22px; height: 22px; fill: #e8799b; filter: drop-shadow(0 2px 4px rgba(232,121,155,.35)); animation: beat 1.6s ease-in-out infinite; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+
+.lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint); margin-bottom: 3px; }
+.val { font-size: 14px; font-weight: 600; }
+.t-passenger .val { font-size: 19px; font-weight: 700; letter-spacing: -.2px; word-break: break-word; }
+.t-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+.t-fields .val { font-family: var(--mono); font-size: 12.5px; letter-spacing: .3px; }
+
+/* seat row: table icon + pax */
+.seat-row { display: flex; align-items: stretch; justify-content: center; gap: 0; margin-top: 16px; padding: 14px 8px; border-radius: 18px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); }
+.seat-cell { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.seat-divider { width: 1px; background: rgba(21,23,28,.1); margin: 4px 0; }
+.table-icon { width: 104px; height: 104px; display: block; }
+.pax-num { font-size: 52px; font-weight: 800; letter-spacing: -2px; line-height: 1; color: var(--ink); }
+.pax-unit { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+/* mini seat plan */
+.mini-plan { position: relative; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.mini-plan svg { width: 100%; height: auto; display: block; }
+.expand-btn {
+  position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 6px;
+  padding: 7px 11px; border-radius: 999px; border: 1px solid var(--stroke); cursor: pointer;
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+.expand-btn svg { width: 13px; height: 13px; }
+.map-legend { font-size: 11.5px; color: var(--muted); text-align: center; margin: 10px 4px 0; }
+
+.view-more-btn { display: block; width: fit-content; margin: 12px auto 0; background: none; border: none; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px; }
+.guest-list { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); }
+.guest-list.open { display: block; }
+.guest-list-head { font-size: 12px; color: var(--muted); margin-bottom: 6px; text-align: center; letter-spacing: .3px; }
+.guest-list ul { list-style: none; margin: 0; padding: 0; }
+.guest-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; padding: 8px 0; border-bottom: 1px dashed rgba(21,23,28,.08); }
+.guest-list li:last-child { border-bottom: none; }
+.guest-list li.me { font-weight: 700; color: var(--gold-deep); }
+.guest-list li .pax { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.barcode { height: 38px; margin: 16px 6px 0; border-radius: 4px; opacity: .8;
+  background: repeating-linear-gradient(90deg, #15171c 0 2px, transparent 2px 4px, #15171c 4px 5px, transparent 5px 8px, #15171c 8px 11px, transparent 11px 12px, #15171c 12px 13px, transparent 13px 17px); }
+.barcode-text { text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-top: 6px; }
+
+/* ---------- modals ---------- */
+.modal {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(20, 22, 28, .32);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.modal-content {
+  width: 100%; max-width: 440px; max-height: 92vh; max-height: 92dvh;
+  display: flex; flex-direction: column; border-radius: 26px; padding: 22px;
+  background: rgba(255,255,255,.78);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--stroke); box-shadow: 0 24px 60px rgba(20,22,28,.25);
+  animation: pop .28s cubic-bezier(.2, .9, .3, 1.15);
+}
+@keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.modal-content.wide { max-width: 980px; }
+
+.modal-header-text { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.modal-header-text h4 { margin: 0 0 3px; font-size: 18px; font-weight: 700; }
+.modal-header-text p { margin: 0; font-size: 14px; color: var(--muted); }
+.zoom-group { display: flex; gap: 6px; flex-shrink: 0; }
+.zoom-btn { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--stroke); background: rgba(255,255,255,.75); font-size: 18px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.zoom-btn:active { transform: scale(.95); }
+
+.modal-image-container {
+  flex: 1; min-height: 0; overflow: auto; margin-bottom: 16px; border-radius: 16px;
+  background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95);
+  -webkit-overflow-scrolling: touch;
+}
+#plan-svg-container { width: 100%; transition: width .2s; margin: 0 auto; }
+#plan-svg-container svg { width: 100%; height: auto; display: block; }
+.modal-image-container img { display: block; max-width: 100%; margin: 0 auto; border-radius: 12px; }
+
+.modal-btn-group { display: flex; gap: 10px; }
+.modal-btn { flex: 1; padding: 13px; border: none; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .15s; }
+.modal-btn:active { transform: scale(.98); }
+.modal-save-btn { color: #fff; background: linear-gradient(180deg, #23262d, #000); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.modal-close-btn { color: #3a3f47; background: rgba(255,255,255,.8); border: 1px solid rgba(21,23,28,.08); }
+
+.help-content h4, .contact-content h4 { margin: 0 0 16px; font-size: 20px; font-weight: 700; text-align: center; }
+.help-flow { text-align: left; padding-left: 22px; margin: 0 0 16px; }
+.help-flow li { margin-bottom: 10px; font-size: 15px; color: #3f4650; line-height: 1.45; }
+.case-note { font-size: 13px; color: #c2410c; font-weight: 500; text-align: center; margin-bottom: 18px; }
+
+.contact-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.contact-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95); }
+.contact-name { font-size: 16px; font-weight: 600; }
+.whatsapp-icon-link { display: flex; transition: transform .2s; }
+.whatsapp-icon-link:hover { transform: scale(1.1); }
+.whatsapp-icon-link svg { width: 30px; height: 30px; fill: #25D366; }
+
+footer { text-align: center; padding: 18px 20px 8px; font-size: 11px; letter-spacing: 1.5px; margin-top: auto; color: var(--muted); }
+footer span { color: var(--gold); font-weight: 700; }
+
+/* ---------- screen sizes ---------- */
+@media (max-width: 480px) {
+  .links-container { gap: 7px; }
+  .plan-link { font-size: 12.5px; }
+  .link-divider { font-size: 7px; }
+  .search-container { flex-direction: column; }
+  .search-btn { width: 100%; }
+  .t-top { padding: 16px 16px 14px; }
+  .t-city .code { font-size: 26px; }
+  .table-icon { width: 92px; height: 92px; }
+  .pax-num { font-size: 46px; }
+  .modal { padding: 10px; align-items: flex-end; }
+  .modal-content { border-radius: 24px; padding: 18px; }
+  .modal-content.wide { max-height: 94dvh; }
+}
+@media (min-width: 900px) {
+  body { padding-top: 44px; }
+  .wrap { max-width: 500px; }
+  .modal-content.wide { padding: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob, .ticket.show, .modal-content, .t-path .heart { animation: none; }
+}
+/* Wedding Details palette and flight card */
+button,input{font-family:inherit}
+.wrap{max-width:460px;margin-block:auto}
+.brand{text-transform:none;font-size:14px;letter-spacing:0}
+.glass-toggle,.contact-row,.zoom-btn,.modal-close-btn{background:var(--glass);color:var(--ink);border-color:var(--stroke)}
+.toggle-label{color:var(--muted)}
+.glass-pill,.search-btn,.modal-save-btn{background:linear-gradient(115deg,#f6dca0,#e3bd6d 68%,#d6aa59);color:#30101a;font-weight:800}
+.glass-toggle[data-active-lang="EN"] .label-en,.glass-toggle[data-active-lang="BM"] .label-bm,.glass-toggle[data-active-lang="SWK"] .label-swk{color:#30101a}
+.search-card{padding:0 0 24px;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(145deg,#ffffff1c,#ffffff0d)}
+.hero{border-radius:23px 23px 0 0;position:relative;isolation:isolate;overflow:hidden;padding:22px 6% 12px;background:radial-gradient(100% 120% at 100% 100%,#e3bd6d55,transparent 55%),linear-gradient(135deg,#9a2741,#5b1024 55%,#2a0712);box-shadow:inset 0 1px #fff5}
+.waves{position:absolute;inset:0;width:100%;height:100%;stroke:#f6dca03d;stroke-width:.7;fill:none;z-index:-1}
+.flight-meta,.route{display:flex;align-items:center;justify-content:space-between}
+.flight-meta{font:600 12px var(--mono);letter-spacing:1.6px;color:var(--gold-2)}
+.route{font:700 clamp(30px,9vw,44px)/1 'Space Grotesk',system-ui,sans-serif;margin:23px 0 18px;gap:10px}
+.route div:last-child{text-align:right}
+.route small{display:block;font:500 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;margin-top:5px}
+.route svg{flex:1;min-width:0;fill:currentColor;color:var(--gold-2);margin-top:-18px}
+.couple{font:italic clamp(24px,7vw,32px)/1.4 'Great Vibes',Georgia,serif;text-align:center;color:var(--gold-2)}
+.tear{margin:0 5%;border-top:1px dashed #f6dca07a}
+.tear:before,.tear:after{content:'';position:absolute;background:#220c14;border:1px solid #ffffff26;width:18px;height:18px;border-radius:50%;left:-11px;transform:translateY(-55%)}
+.tear:after{left:auto;right:-11px}
+h1{text-align:center;font:700 clamp(19px,5.6vw,26px)/1.25 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.6px;margin:22px 10px 17px}
+.search-container{margin-inline:5%;flex-direction:column;gap:12px}
+#search-input,#search-input:focus{background:#10050a66;border-color:#ffffff38}
+#search-input{width:100%;flex:none}
+#search-input:focus{border-color:var(--gold)}
+.search-btn{min-height:50px}
+.search-btn:after{content:' →';margin-left:6px}
+.suggestions{top:54px;background:#37141f;border-color:#ffffff30;box-shadow:0 12px 30px #0006}
+.suggestions div:hover,.suggestions div:active{background:#e3bd6d29}
+.links-container{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.link-divider{display:none}
+.plan-link{display:flex;justify-content:flex-start;align-items:center;gap:9px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:14px;padding:11px 12px;min-height:48px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer}
+.plan-link:hover{background:#ffffff18}
+.plan-link:before{content:'';background:var(--gold-2);width:19px;height:19px;flex:none;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat}
+#link-help{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%201%201-20%200%2010%2010%200%201%201%2020%200M9%209a3%203%200%201%201%204%203q-1%20.5-1%202M12%2017v.2%22/%3E%3C/svg%3E")}
+#link-plan{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M2%205l7-3%206%203%207-3v17l-7%203-6-3-7%203zM9%202v17M15%205v17%22/%3E%3C/svg%3E")}
+#link-missing{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M16%208a4%204%200%201%201-8%200%204%204%200%201%201%208%200M4%2021a8%206%200%200%201%2012-5M18%2016v2M18%2021v.2%22/%3E%3C/svg%3E")}
+#link-event{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M3%205h18v16H3zM3%2010h18M8%203v4M16%203v4M8%2015h3%22/%3E%3C/svg%3E")}
+
+.ticket{scroll-margin-top:18px;--glass-strong:#fff7eb;--ink:#36121d;--muted:#755662;--faint:#845e59;--gold-deep:#7a1f33;--gold:#a5792c;color:var(--ink)}
+.t-path .heart{fill:#a8324d}
+.t-passenger,.guest-list li,.modal-header-text>div:first-child{overflow-wrap:anywhere;min-width:0}
+.modal{background:#100409ab}
+.modal-content{background:linear-gradient(145deg,#481826,#200b13);overflow:auto}
+.help-flow li{color:var(--ink)}
+.case-note,.modal-content h4{color:var(--gold-2)}
+.modal-image-container{background:#fff;color:#36121d}
+footer{margin-top:0}
+@media(max-width:370px){.brand{font-size:12px}.brand svg{display:none}.plan-link{font-size:12px;padding:9px;gap:6px}}
+@media(max-height:720px){.route{margin:14px 0}.hero{padding-top:16px}.topbar{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.glass-pill.snap-transition,.toggle-label{transition:none}}
+
+:host{display:block;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.wrap{margin:0 auto}
+#seat-status{font-size:13px;text-align:center;line-height:1.6;color:var(--muted);margin:12px 18px 0}
+#seat-status:empty{display:none}
+#retry-seat{border:1px solid var(--stroke);padding:8px 14px;border-radius:18px;background:var(--glass);color:var(--gold-2);cursor:pointer}
+#ticket{scroll-margin-top:20px} #link-missing{grid-column:1/-1;justify-content:center} .modal{touch-action:auto}
+.modal{overscroll-behavior:contain}
+.modal-content{overscroll-behavior:contain}
+.search-card:focus-within{z-index:5}
+</style><div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      #MALamarFIRA
+    </div>
+    <div id="lang-toggle" class="glass-toggle" data-active-lang="EN">
+      <div id="glass-pill" class="glass-pill snap-transition" draggable="false"></div>
+      <div class="toggle-labels-container">
+        <span class="toggle-label label-en">EN</span>
+        <span class="toggle-label label-bm">BM</span>
+        <span class="toggle-label label-swk">SWK</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-card glass">
+    <div class="hero">
+      <svg class="waves" viewBox="0 0 480 230" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 126 C110 294 310 243 490 108"/>
+        <path d="M-10 132 C110 297 310 239 490 115"/>
+        <path d="M-10 138 C110 300 310 235 490 122"/>
+        <path d="M-10 144 C110 303 310 231 490 129"/>
+        <path d="M-10 150 C110 306 310 227 490 136"/>
+        <path d="M-10 156 C110 309 310 223 490 143"/>
+        <path d="M-10 162 C110 312 310 219 490 150"/>
+        <path d="M-10 168 C110 315 310 215 490 157"/>
+        <path d="M-10 174 C110 318 310 211 490 164"/>
+        <path d="M-10 180 C110 321 310 207 490 171"/>
+        <path d="M-10 186 C110 324 310 203 490 178"/>
+        <path d="M-10 192 C110 327 310 199 490 185"/>
+        <path d="M-10 198 C110 330 310 195 490 192"/>
+        <path d="M-10 204 C110 333 310 191 490 199"/>
+        <path d="M-10 210 C110 336 310 187 490 206"/>
+        <path d="M-10 216 C110 339 310 183 490 213"/>
+        <path d="M-10 222 C110 342 310 179 490 220"/>
+        <path d="M-10 228 C110 345 310 175 490 227"/>
+        <path d="M-10 234 C110 348 310 171 490 234"/>
+        <path d="M-10 240 C110 351 310 167 490 241"/>
+        <path d="M-10 246 C110 354 310 163 490 248"/>
+      </svg>
+      <div class="flight-meta"><span>AM 0105</span><span>01 MAY 2027</span></div>
+      <div class="route">
+        <div>KUL<small>Kuala Lumpur</small></div>
+        <svg viewBox="0 0 200 62" aria-hidden="true">
+          <path d="M6 49 Q100 -15 194 49" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/>
+          <circle cx="6" cy="49" r="4"/><circle cx="194" cy="49" r="4"/>
+          <path transform="translate(100 17) rotate(82) scale(1.48) translate(-12 -12)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+        <div>MYY<small>Miri</small></div>
+      </div>
+      <div class="couple">Akmal &amp; Musfirah</div>
+    </div>
+    <div class="tear" aria-hidden="true"></div>
+    <h1 id="main-heading">Find Your Seat</h1>
+    <div id="seat-status" role="status"></div>
+    <div class="search-container">
+      <input aria-labelledby="main-heading" type="text" id="search-input" placeholder="Type your name..." autocomplete="off" enterkeyhint="search">
+      <div id="suggestions-box" class="suggestions"></div>
+      <button id="find-btn" class="search-btn" data-seat-action="1">Find Table</button>
+    </div>
+  </div>
+
+  <div class="links-container">
+    <button id="link-help" class="plan-link" data-seat-action="2">How To Use</button>
+    <span class="link-divider">●</span>
+    <button id="link-plan" class="plan-link" data-seat-action="3">Seat Plan</button>
+    <span class="link-divider">●</span>
+    <button id="link-missing" class="plan-link" data-seat-action="4">Missing?</button>
+
+  </div>
+
+  <!-- BOARDING PASS -->
+  <section id="ticket" class="ticket" aria-live="polite">
+    <div class="t-sec t-top">
+      <div class="t-head">
+        <span class="t-brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          <span id="t-boarding">BOARDING PASS</span>
+        </span>
+        <span class="t-tag">AM 0105</span>
+      </div>
+
+      <div class="t-route">
+        <div class="t-city"><div class="code">MAL</div><div class="sub">Akmal</div></div>
+        <div class="t-path"><span class="line"></span>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span class="line"></span></div>
+        <div class="t-city right"><div class="code">FIRA</div><div class="sub">Musfirah</div></div>
+      </div>
+
+      <div class="t-passenger">
+        <div class="lbl" id="lbl-passenger">Passenger</div>
+        <div class="val" id="t-name"></div>
+      </div>
+
+      <div class="t-fields">
+        <div><div class="lbl" id="lbl-date">Date</div><div class="val" id="t-date"></div></div>
+        <div><div class="lbl" id="lbl-time">Time</div><div class="val" id="t-time"></div></div>
+        <div><div class="lbl" id="lbl-venue">Venue</div><div class="val" id="t-venue"></div></div>
+      </div>
+
+      <div class="seat-row">
+        <div class="seat-cell">
+          <div class="lbl" id="lbl-table">Table</div>
+          <div id="table-icon"></div>
+        </div>
+        <div class="seat-divider"></div>
+        <div class="seat-cell">
+          <div class="lbl" id="lbl-pax">Pax</div>
+          <div class="pax-num" id="t-pax">1</div>
+          <div class="pax-unit" id="t-pax-unit">pax</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t-sec t-tear"></div>
+
+    <div class="t-sec t-bottom">
+      <div id="mini-plan-wrap">
+        <div id="mini-plan" class="mini-plan" data-seat-action="5" role="button" aria-label="View larger seat plan">
+          <div id="map-container"></div>
+          <button class="expand-btn" type="button" data-seat-action="6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            <span id="expand-label">View larger</span>
+          </button>
+        </div>
+        <div id="map-legend" class="map-legend"></div>
+      </div>
+
+      <button id="view-more-btn" class="view-more-btn" data-seat-action="7"></button>
+      <div id="guest-list" class="guest-list"></div>
+
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="barcode-text" id="t-code">MALAMARFIRA</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- BIG SEAT PLAN -->
+<div id="plan-modal" class="modal" data-seat-action="8">
+  <div class="modal-content wide">
+    <div class="modal-header-text">
+      <div>
+        <h4 id="popup-user-name">Guest Plan</h4>
+        <p id="popup-user-table">Please search a name first</p>
+      </div>
+      <div class="zoom-group">
+        <button class="zoom-btn" type="button" data-seat-action="9" aria-label="Zoom out">−</button>
+        <button class="zoom-btn" type="button" data-seat-action="10" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div class="modal-image-container">
+      <div id="plan-svg-container"></div>
+      <img id="floor-plan-img" style="display:none" src="https://lh3.googleusercontent.com/d/1tTfJmHKl3z7V2oNGvYITpEQqWXvVfGnj" crossorigin="anonymous" alt="Seating Layout Map Blueprint">
+    </div>
+    <div class="modal-btn-group">
+      <button id="close-plan-btn" class="modal-btn modal-close-btn" data-seat-action="11">Close</button>
+      <button id="download-pass-btn" class="modal-btn modal-save-btn" data-seat-action="12">Download Pass</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO USE -->
+<div id="help-modal" class="modal" data-seat-action="13">
+  <div class="modal-content help-content">
+    <h4 id="help-title">How to Use</h4>
+    <ol class="help-flow" id="help-steps"></ol>
+    <div class="case-note" id="help-note"></div>
+    <button id="close-help-btn" class="modal-btn modal-close-btn" data-seat-action="14">Got it!</button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact-modal" class="modal" data-seat-action="15">
+  <div class="modal-content contact-content">
+    <h4 id="contact-title">Contact</h4>
+    <div class="contact-list">
+      <div class="contact-row">
+        <span class="contact-name">Akmal</span>
+        <a class="whatsapp-icon-link" href="https://wa.me/601110703042?text=Hi,%20I%20couldn't%20find%20my%20name%20on%20the%20wedding%20list%20%23MALamarFIRA" target="_blank" rel="noopener noreferrer" title="Chat with Akmal via WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.292 1.493 4.907 1.493 5.305 0 9.622-4.305 9.625-9.613.002-2.569-1.002-4.984-2.825-6.809-1.821-1.823-4.24-2.827-6.81-2.829-5.319 0-9.633 4.308-9.636 9.622-.001 1.683.456 3.32 1.32 4.803l-.988 3.606 3.707-.972zm11.45-6.19c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+        </a>
+      </div>
+      <div class="contact-row">
+        <span class="contact-name">Musfirah</span>
+        <a class="whatsapp-icon-link" href="https://wa.me/601125073990?text=Hi,%20I%20couldn't%20find%20my%20name%20on%20the%20wedding%20list%20%23MALamarFIRA" target="_blank" rel="noopener noreferrer" title="Chat with Musfirah via WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.292 1.493 4.907 1.493 5.305 0 9.622-4.305 9.625-9.613.002-2.569-1.002-4.984-2.825-6.809-1.821-1.823-4.24-2.827-6.81-2.829-5.319 0-9.633 4.308-9.636 9.622-.001 1.683.456 3.32 1.32 4.803l-.988 3.606 3.707-.972zm11.45-6.19c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+        </a>
+      </div>
+    </div>
+    <button id="close-contact-btn" class="modal-btn modal-close-btn" data-seat-action="16">Close</button>
+  </div>
+</div>
+
+</template>
+<script>
+(()=>{
+  const host=document.getElementById('seat-finder');
+  const page=host.closest('.page');
+  function mount(){
+    if(!page.classList.contains('active')||host.shadowRoot)return;
+    const root=host.attachShadow({mode:'open'});
+    root.append(document.getElementById('seat-template').content.cloneNode(true));
+
+// --- CONFIGURATION ---
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyVwQL48uk27ApqlWu71qcm-12xilkSkiULCKOAAo0ZKWfAbSok9UGa9PhDByGm0I93/exec";
+
+// Route from entrance: always shown under the result box; set true to also show it in the Seat Plan popup / downloaded pass
+const SHOW_ROUTE_IN_PLAN_MODAL = true;
+const SHOW_ROUTE_IN_PASS = false;
+
+// Shown on the boarding pass
+const EVENT_INFO = { date: "01 MAY 2027", time: "10:00 AM", venue: "Grand Ballroom" };
+
+
+
+let dataLoaded = false;
+let allData = { headers: [], rows: [] };
+let layout = null;
+let uniqueNames = [];
+let currentLang = 'EN';
+
+// What the guest found (language independent; text is rebuilt from this)
+let state = { guestName: null, table: null, pax: 1, guests: [] };
+let guestListOpen = false;
+let planZoom = 1;
+
+const textLibrary = {
+EN: {
+mainHeading: "Find Your Seat",
+placeholder: "Type your name...",
+findBtn: "Find Table",
+linkHelp: "How To Use",
+closeHelpBtn: "Got it!",
+linkPlan: "Seat Plan",
+linkMissing: "Missing?",
+linkEvent: "Event Details",
+guestPlan: "Guest Plan",
+fallbackStatus: "Please select your name first to find your table.",
+tablePrefix: "You are seated at Table ",
+closeBtn: "Close",
+downloadPassBtn: "Download Pass",
+helpTitle: "How to Use",
+helpSteps: ["Type your name as per RSVP", "Select from suggestions", "Click \"Find Table\"", "Click \"Seat Plan\" for layout"],
+helpNote: "*Names are not case-sensitive",
+contactTitle: "Contact",
+alertNoRecord: "No record found. Please select your name directly from the suggestions dropdown list or contact us.",
+alertSetUrl: "Please set up a valid floor plan image URL first.",
+viewMore: "View more",
+viewLess: "View less",
+guestsTitle: "Seated at this table",
+paxUnit: "pax",
+mapLegend: "Follow the red person from the entrance to your table",
+boardingPass: "BOARDING PASS",
+passenger: "Passenger",
+date: "Date",
+time: "Time",
+venue: "Venue",
+tableLbl: "Table",
+paxLbl: "Pax",
+viewLarger: "View larger",
+loading: "Still loading, please try again in a moment."
+},
+BM: {
+mainHeading: "Cari Tempat Duduk Anda",
+placeholder: "Taip nama anda...",
+findBtn: "Cari Meja",
+linkHelp: "Cara Penggunaan",
+closeHelpBtn: "Faham!",
+linkPlan: "Pelan Tempat Duduk",
+linkMissing: "Tiada?",
+linkEvent: "Butiran Majlis",
+guestPlan: "Pelan Tetamu",
+fallbackStatus: "Sila cari nama anda terlebih dahulu untuk melihat meja anda.",
+tablePrefix: "Anda ditempatkan di Meja ",
+closeBtn: "Tutup",
+downloadPassBtn: "Muat Turun Pas",
+helpTitle: "Cara Penggunaan",
+helpSteps: ["Taip nama anda seperti dalam RSVP", "Pilih nama daripada cadangan", "Klik butang \"Cari Meja\"", "Klik \"Pelan Tempat Duduk\" untuk melihat susun atur"],
+helpNote: "*Nama tidak membezakan huruf besar dan kecil",
+contactTitle: "Hubungi",
+alertNoRecord: "Rekod tidak ditemui. Sila pilih nama anda terus daripada senarai cadangan di bawah kotak carian atau hubungi kami.",
+alertSetUrl: "Sila sediakan pautan URL imej pelan lantai yang sah terlebih dahulu.",
+viewMore: "Lihat lagi",
+viewLess: "Tutup",
+guestsTitle: "Tetamu di meja ini",
+paxUnit: "orang",
+mapLegend: "Ikut orang merah dari pintu masuk ke meja anda",
+boardingPass: "PAS MENAIKI",
+passenger: "Penumpang",
+date: "Tarikh",
+time: "Masa",
+venue: "Lokasi",
+tableLbl: "Meja",
+paxLbl: "Pax",
+viewLarger: "Lihat besar",
+loading: "Sedang dimuatkan, sila cuba sebentar lagi."
+},
+SWK: {
+mainHeading: "Carik Meja Kitak",
+placeholder: "Taip nama kitak...",
+findBtn: "Carik Meja",
+linkHelp: "Camne Guna",
+closeHelpBtn: "Faham dah!",
+linkPlan: "Pelan Tempat Dudok",
+linkMissing: "Sikda?",
+linkEvent: "Info Majlis",
+guestPlan: "Pelan Pengunjung",
+fallbackStatus: "Sila carik nama kitak dolok untuk nangga meja.",
+tablePrefix: "Kitak dudok rah Meja ",
+closeBtn: "Tutup",
+downloadPassBtn: "Muat Turun Pas",
+helpTitle: "Camne guna?",
+helpSteps: ["Taip nama kitak ikut RSVP", "Pilih nama nok ada dalam list", "Ketek butang \"Carik Meja\"", "Klik \"Pelan Tempat Dudok\" untuk nangga susun atur"],
+helpNote: "*Carian nama sik kesah huruf besar kah kecik",
+contactTitle: "Kontak",
+alertNoRecord: "Nama sik jumpa. Sila pilih nama kitak terus dari senarai cadangan di bawah atau kontak kamek",
+alertSetUrl: "Sila sediakan pautan URL imej pelan lantai yang sah dolok.",
+viewMore: "Nangga lagi",
+viewLess: "Tutup",
+guestsTitle: "Orang dudok rah meja tok",
+paxUnit: "orang",
+mapLegend: "Ikut orang merah dari pintu masok ke meja kitak",
+boardingPass: "PAS NAIK",
+passenger: "Penumpang",
+date: "Tarikh",
+time: "Masa",
+venue: "Tempat",
+tableLbl: "Meja",
+paxLbl: "Pax",
+viewLarger: "Nangga besar",
+loading: "Agik loading, cuba lagi kejap."
+}
+};
+
+const searchInput = root.getElementById('search-input');
+const suggestionsBox = root.getElementById('suggestions-box');
+const ticket = root.getElementById('ticket');
+const tName = root.getElementById('t-name');
+const tPax = root.getElementById('t-pax');
+const tPaxUnit = root.getElementById('t-pax-unit');
+const tableIconBox = root.getElementById('table-icon');
+const miniPlanWrap = root.getElementById('mini-plan-wrap');
+const viewMoreBtn = root.getElementById('view-more-btn');
+const guestListBox = root.getElementById('guest-list');
+const mapContainer = root.getElementById('map-container');
+const mapLegend = root.getElementById('map-legend');
+
+const planModal = root.getElementById('plan-modal');
+const helpModal = root.getElementById('help-modal');
+const contactModal = root.getElementById('contact-modal');
+
+const popupNameElement = root.getElementById('popup-user-name');
+const popupTableElement = root.getElementById('popup-user-table');
+const floorPlanImg = root.getElementById('floor-plan-img');
+const planSvgContainer = root.getElementById('plan-svg-container');
+
+const toggleContainer = root.getElementById('lang-toggle');
+const pill = root.getElementById('glass-pill');
+
+let isDragging = false;
+let startX = 0;
+let currentTranslateX = 3;
+let minX = 3;
+let maxX = 93;
+
+const languageSlots = { 'EN': 3, 'BM': 48, 'SWK': 93 };
+
+// --- HELPERS ---
+function esc(s) {
+return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+function getDisplayName() { return state.guestName || textLibrary[currentLang].guestPlan; }
+function getTableMessage() {
+const lp = textLibrary[currentLang];
+return state.table === null ? lp.fallbackStatus : lp.tablePrefix + state.table;
+}
+function hasLayout() { return !!(layout && Array.isArray(layout.tables) && layout.tables.length > 0); }
+
+// --- RUN ENGINE ON LOAD ---
+
+const statusBox=root.getElementById('seat-status');
+const findButton=root.getElementById('find-btn');
+let pending=false;
+async function loadSeating(){
+  if(pending)return;
+  pending=true;
+  findButton.disabled=true;
+  statusBox.textContent=textLibrary[currentLang].loading;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const res=await fetch(WEB_APP_URL,{signal:controller.signal,cache:'no-store'});
+    if(!res.ok)throw Error('Seat service unavailable');
+    const data=await res.json();
+    if(!Array.isArray(data.rows)||!Array.isArray(data.headers)||!data.headers.some(h=>norm(h)==='table'))throw Error('Unexpected seat data');
+    const pax=data.headers.findIndex(h=>/pax/i.test(h)),table=data.headers.findIndex(h=>norm(h)==='table');
+    allData={headers:['Name','Table','Pax'],rows:data.rows.filter(r=>Array.isArray(r)&&String(r[0]??'').trim()).map(r=>[String(r[0]).trim(),String(r[table]??''),r[pax]||1])};
+    layout=data.layout||null;
+    uniqueNames=[...new Set(allData.rows.map(r=>r[0]))].sort();
+    dataLoaded=true;
+    findButton.disabled=false;
+    statusBox.textContent=uniqueNames.length?'':'Seating assignments are not available yet.';
+    if(searchInput.value)searchInput.dispatchEvent(new Event('input'));
+    if(planModal.style.display==='flex')openPlanModal();
+  }catch(err){
+    statusBox.innerHTML='Unable to load seating. <button type="button" id="retry-seat">Try again</button>';
+    statusBox.querySelector('button').onclick=loadSeating;
+    if(planModal.style.display==='flex')planModal.style.display='none';
+  }finally{clearTimeout(timer);pending=false}
+}
+
+// --- LANGUAGE TOGGLE ---
+function setupDraggablePill() {
+if (!pill || !toggleContainer) return;
+pill.addEventListener('pointerdown', dragStart);
+window.addEventListener('pointermove', dragMove);
+window.addEventListener('pointerup', dragEnd);
+window.addEventListener('pointercancel', dragEnd);
+
+toggleContainer.addEventListener('click', function(e) {
+if (e.target === pill) return;
+const rect = toggleContainer.getBoundingClientRect();
+const clickX = e.clientX - rect.left;
+let targetLang = 'EN';
+if (clickX > 46 && clickX <= 92) targetLang = 'BM';
+if (clickX > 92) targetLang = 'SWK';
+snapToLanguage(targetLang);
+});
+}
+
+function dragStart(e) {
+isDragging = true;
+e.preventDefault();
+startX = e.pageX - currentTranslateX;
+pill.classList.remove('snap-transition');
+pill.setPointerCapture(e.pointerId);
+}
+
+function dragMove(e) {
+if (!isDragging) return;
+let computedX = e.pageX - startX;
+if (computedX < minX) computedX = minX;
+if (computedX > maxX) computedX = maxX;
+currentTranslateX = computedX;
+pill.style.transform = `translateX(${currentTranslateX - minX}px)`;
+}
+
+function dragEnd(e) {
+if (!isDragging) return;
+isDragging = false;
+pill.classList.add('snap-transition');
+let closestLang = 'EN';
+let shortestDistance = Infinity;
+for (const [lang, slotPos] of Object.entries(languageSlots)) {
+let distance = Math.abs(currentTranslateX - slotPos);
+if (distance < shortestDistance) {
+shortestDistance = distance;
+closestLang = lang;
+}
+}
+snapToLanguage(closestLang);
+}
+
+function snapToLanguage(targetLang) {
+currentTranslateX = languageSlots[targetLang];
+pill.style.transform = `translateX(${currentTranslateX - minX}px)`;
+setLanguage(targetLang);
+}
+
+function setLanguage(selectedLang) {
+if (currentLang === selectedLang) return;
+currentLang = selectedLang;
+toggleContainer.setAttribute('data-active-lang', selectedLang);
+applyLanguageUI();
+if (state.table !== null) renderResultText();
+}
+
+function applyLanguageUI() {
+const langPack = textLibrary[currentLang];
+root.getElementById('main-heading').textContent = langPack.mainHeading;
+searchInput.placeholder = langPack.placeholder;
+root.getElementById('find-btn').textContent = langPack.findBtn;
+root.getElementById('link-help').textContent = langPack.linkHelp;
+root.getElementById('link-plan').textContent = langPack.linkPlan;
+root.getElementById('link-missing').textContent = langPack.linkMissing;
+root.getElementById('close-plan-btn').textContent = langPack.closeBtn;
+root.getElementById('download-pass-btn').textContent = langPack.downloadPassBtn;
+root.getElementById('help-title').textContent = langPack.helpTitle;
+root.getElementById('help-note').textContent = langPack.helpNote;
+root.getElementById('close-help-btn').textContent = langPack.closeHelpBtn;
+root.getElementById('contact-title').textContent = langPack.contactTitle;
+root.getElementById('close-contact-btn').textContent = langPack.closeBtn;
+viewMoreBtn.textContent = guestListOpen ? langPack.viewLess : langPack.viewMore;
+mapLegend.textContent = langPack.mapLegend;
+root.getElementById('t-boarding').textContent = langPack.boardingPass;
+root.getElementById('lbl-passenger').textContent = langPack.passenger;
+root.getElementById('lbl-date').textContent = langPack.date;
+root.getElementById('lbl-time').textContent = langPack.time;
+root.getElementById('lbl-venue').textContent = langPack.venue;
+root.getElementById('lbl-table').textContent = langPack.tableLbl;
+root.getElementById('lbl-pax').textContent = langPack.paxLbl;
+root.getElementById('expand-label').textContent = langPack.viewLarger;
+tPaxUnit.textContent = langPack.paxUnit;
+root.getElementById('t-date').textContent = EVENT_INFO.date;
+root.getElementById('t-time').textContent = EVENT_INFO.time;
+root.getElementById('t-venue').textContent = EVENT_INFO.venue;
+
+const helpStepsList = root.getElementById('help-steps');
+helpStepsList.innerHTML = '';
+langPack.helpSteps.forEach(stepText => {
+const li = document.createElement('li');
+li.textContent = stepText;
+helpStepsList.appendChild(li);
+});
+}
+
+// --- SEARCH SUGGESTIONS ---
+searchInput.addEventListener('input', function() {
+const query = this.value.toLowerCase().trim();
+if(state.guestName && query!==norm(state.guestName)){ ticket.classList.remove('show');state={guestName:null,table:null,pax:1,guests:[]};guestListOpen=false; }
+suggestionsBox.innerHTML = '';
+if (!query) {
+suggestionsBox.style.display = 'none';
+return;
+}
+const filteredNames = uniqueNames.filter(name => name.toLowerCase().includes(query)).slice(0,12);
+if (filteredNames.length > 0) {
+filteredNames.forEach(name => {
+const div = document.createElement('div');
+div.textContent = name;
+div.onclick = function() {
+searchInput.value = name;
+suggestionsBox.style.display = 'none';
+searchInput.blur();
+displayUserData();          // show the boarding pass straight away
+};
+suggestionsBox.appendChild(div);
+});
+suggestionsBox.style.display = 'block';
+} else {
+suggestionsBox.style.display = 'none';
+}
+});
+
+searchInput.addEventListener('keydown', function(e) {
+if (e.key === 'Enter') { e.preventDefault(); suggestionsBox.style.display = 'none'; searchInput.blur(); displayUserData(); }
+});
+
+root.addEventListener('click', function(e) {
+if (!searchInput.contains(e.target)) suggestionsBox.style.display = 'none';
+});
+
+// --- MODALS ---
+function openPlanModal() {
+if(!dataLoaded&&!pending){loadSeating();return}
+planZoom = 1;
+planSvgContainer.style.width = '100%';
+popupNameElement.textContent = getDisplayName();
+popupTableElement.textContent = getTableMessage();
+if (hasLayout()) {
+planSvgContainer.innerHTML = buildFloorPlanSVG(state.table, SHOW_ROUTE_IN_PLAN_MODAL && state.table !== null);
+planSvgContainer.style.display = 'block';
+floorPlanImg.style.display = 'none';
+} else if (!dataLoaded) {
+planSvgContainer.innerHTML = '<p style="text-align:center;color:#6c757d;padding:40px 0">Loading…</p>';
+planSvgContainer.style.display = 'block';
+floorPlanImg.style.display = 'none';
+} else {
+planSvgContainer.style.display = 'none';
+floorPlanImg.style.display = '';
+}
+planModal.style.display = 'flex';
+}
+// Zoom the big seat plan (useful on phones); the box scrolls when zoomed in
+function zoomPlan(step) {
+planZoom = Math.min(3, Math.max(1, planZoom + step * 0.5));
+planSvgContainer.style.width = (planZoom * 100) + '%';
+}
+
+function openHelpModal() { helpModal.style.display = 'flex'; }
+function openContactModal() { contactModal.style.display = 'flex'; }
+
+function dismiss(evt) {
+evt = evt || window.event;
+if (evt.keyCode == 27) {
+planModal.style.display = 'none';
+helpModal.style.display = 'none';
+contactModal.style.display = 'none';
+}
+};
+
+function closeOutsideModal(event, id) {
+const targetModal = root.getElementById(id);
+if (event.target === targetModal) targetModal.style.display = 'none';
+}
+
+// --- FIND TABLE ---
+function displayUserData() {
+if (!dataLoaded) { alert(textLibrary[currentLang].loading); return; }
+const selectedName = searchInput.value.trim().toLowerCase();
+const langPack = textLibrary[currentLang];
+ticket.classList.remove('show');
+guestListOpen = false;
+state = { guestName: null, table: null, pax: 1, guests: [] };
+
+if (!selectedName || !allData.rows) return;
+const tableColumnIndex = allData.headers.findIndex(header => header.toString().trim().toLowerCase() === 'table');
+if (tableColumnIndex === -1) {
+alert("Error: Could not find a column named 'Table'.");
+return;
+}
+const matchedRow = allData.rows.find(row => row[0].toString().trim().toLowerCase() === selectedName);
+if (matchedRow) {
+const tableName = String(matchedRow[tableColumnIndex]).trim();
+state.guestName = matchedRow[0];
+state.table = tableName || 'TBD';
+state.guests = tableName ? getGuestsAtTable(tableName, tableColumnIndex) : [];
+const paxIdx = allData.headers.findIndex(h => /pax/i.test(String(h)));
+state.pax = paxIdx > -1 ? (parseInt(matchedRow[paxIdx], 10) || 1) : 1;
+renderResultText();
+renderMap();
+void ticket.offsetWidth;            // restart the entrance animation
+ticket.classList.add('show');
+setTimeout(() => ticket.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+} else {
+alert(langPack.alertNoRecord);
+}
+}
+
+// Everyone on the same table (+ pax if the Seat sheet has a column with "pax" in its header, otherwise 1 each)
+function getGuestsAtTable(tableName, tableIdx) {
+const paxIdx = allData.headers.findIndex(h => /pax/i.test(String(h)));
+return allData.rows
+.filter(r => norm(r[tableIdx]) === norm(tableName))
+.map(r => ({
+name: String(r[0]).trim(),
+pax: paxIdx > -1 ? (parseInt(r[paxIdx], 10) || 1) : 1
+}));
+}
+
+function renderResultText() {
+tName.textContent = state.guestName || '';
+tableIconBox.innerHTML = tableIconSVG(state.table);
+tPax.textContent = state.pax;
+tPaxUnit.textContent = textLibrary[currentLang].paxUnit;
+root.getElementById('t-code').textContent = ('TABLE ' + String(state.table || '') + ' ' + String(state.guestName || '')).toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 36);
+const hasGuests = state.guests.length > 0;
+viewMoreBtn.style.display = hasGuests ? 'block' : 'none';
+guestListBox.classList.toggle('open', hasGuests && guestListOpen);
+viewMoreBtn.textContent = guestListOpen ? textLibrary[currentLang].viewLess : textLibrary[currentLang].viewMore;
+renderGuestList();
+}
+
+function renderGuestList() {
+const lp = textLibrary[currentLang];
+const total = state.guests.reduce((sum, g) => sum + g.pax, 0);
+let html = `<div class="guest-list-head">${esc(lp.guestsTitle)} &middot; ${total} ${esc(lp.paxUnit)}</div><ul>`;
+state.guests.forEach(g => {
+const me = norm(g.name) === norm(state.guestName);
+html += `<li class="${me ? 'me' : ''}"><span>${esc(g.name)}</span>` +
+`<span class="pax">${g.pax} ${esc(lp.paxUnit)}</span></li>`;
+});
+html += '</ul>';
+guestListBox.innerHTML = html;
+}
+
+function toggleGuestList() {
+guestListOpen = !guestListOpen;
+renderResultText();
+}
+
+// Floor plan under the result box (highlight + route from entrance)
+function renderMap() {
+if (!hasLayout() || state.table === null || !findTable(state.table)) {
+miniPlanWrap.style.display = 'none';
+return;
+}
+mapContainer.innerHTML = buildFloorPlanSVG(state.table, true);
+mapLegend.textContent = textLibrary[currentLang].mapLegend;
+miniPlanWrap.style.display = 'block';
+}
+
+// Table icon for the boarding pass: same shape as in the admin layout, label inside
+function tableIconSVG(id) {
+const t = id ? findTable(id) : null;
+const label = String(t ? (t.label || t.id) : (id || '-'));
+const rect = t && t.shape === 'rect';
+const seats = Math.max(4, Math.min(12, (t && t.seats) || 10));
+const fs = label.length <= 2 ? 30 : label.length <= 4 ? 22 : label.length <= 7 ? 15 : 11;
+let s = `<svg class="table-icon" viewBox="0 0 100 100" role="img" aria-label="Table ${esc(label)}">` +
+`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bb4f"/><stop offset="1" stop-color="#a5850c"/></linearGradient></defs>`;
+if (rect) {
+const top = Math.ceil(seats / 2), bot = seats - top;
+for (let i = 0; i < top; i++) s += `<circle cx="${(16 + 68 * (i + 0.5) / top).toFixed(1)}" cy="24" r="5.5" fill="#e8d79a"/>`;
+for (let i = 0; i < bot; i++) s += `<circle cx="${(16 + 68 * (i + 0.5) / bot).toFixed(1)}" cy="76" r="5.5" fill="#e8d79a"/>`;
+s += `<rect x="12" y="32" width="76" height="36" rx="9" fill="url(#tg)" stroke="#7a1f33" stroke-width="2"/>`;
+} else {
+for (let i = 0; i < seats; i++) {
+const a = (2 * Math.PI * i) / seats - Math.PI / 2;
+s += `<circle cx="${(50 + 41 * Math.cos(a)).toFixed(1)}" cy="${(50 + 41 * Math.sin(a)).toFixed(1)}" r="6" fill="#e8d79a"/>`;
+}
+s += `<circle cx="50" cy="50" r="31" fill="url(#tg)" stroke="#7a1f33" stroke-width="2"/>`;
+}
+s += `<text x="50" y="51" text-anchor="middle" dominant-baseline="middle" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="${fs}" font-weight="800" fill="#fff">${esc(label)}</text></svg>`;
+return s;
+}
+
+// --- FLOOR PLAN (SVG) ---
+function findTable(id) {
+return layout && layout.tables ? layout.tables.find(t => norm(t.id) === norm(id)) : null;
+}
+
+function buildFloorPlanSVG(highlightId, withRoute, exportScale) {
+const L = layout;
+const hl = highlightId !== null && highlightId !== undefined ? findTable(highlightId) : null;
+const sz = exportScale ? ` width="${L.w * exportScale}" height="${L.h * exportScale}"` : '';
+let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.w} ${L.h}"${sz} font-family="Arial, Helvetica, sans-serif">`;
+s += `<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e03131"/></marker></defs>`;
+s += `<style>@keyframes dash{to{stroke-dashoffset:-36}}.route{animation:dash 1.2s linear infinite}@keyframes pulse{50%{opacity:.25}}.pulse{animation:pulse 1.4s ease-in-out infinite}</style>`;
+s += `<rect width="${L.w}" height="${L.h}" rx="12" fill="#fafafa" stroke="#dee2e6"/>`;
+(L.decor || []).forEach(d => { s += carpetSVG(d); });
+if (L.stage) s += labelBox(L.stage, '#e9ecef', '#495057', '#ced4da');
+if (L.entrance) s += labelBox(L.entrance, '#212529', '#ffffff', '#212529');
+
+L.tables.forEach(t => { if (t !== hl) s += tableSVG(t, false); });
+
+if (hl && withRoute) {
+const pts = findRoute(L, hl);
+if (pts) s += walkerSVG(pts);
+}
+if (hl) s += tableSVG(hl, true);
+
+return s + '</svg>';
+}
+
+// Little person that walks entrance -> table, pauses, fades, loops
+function walkerSVG(pts) {
+let len = 0;
+for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+const SPEED = 120;                       // floor units per second (lower = slower)
+const walk = Math.max(3, len / SPEED);
+const total = walk + 1.5;                // 1.5s pause at the table before looping
+const f = (walk / total).toFixed(3);
+const d = 'M' + pts.map(p => p.join(',')).join(' L');
+return `<g>
+   <g>
+     <ellipse cx="0" cy="12" rx="9" ry="3" fill="#000" opacity=".18"/>
+     <rect x="-7" y="-6" width="14" height="18" rx="7" fill="#e03131" stroke="#fff" stroke-width="2"/>
+     <circle cx="0" cy="-13" r="7" fill="#e03131" stroke="#fff" stroke-width="2"/>
+     <animateTransform attributeName="transform" type="translate" values="0,0;0,-2;0,0" dur="0.5s" repeatCount="indefinite"/>
+   </g>
+   <animateMotion dur="${total.toFixed(1)}s" repeatCount="indefinite" path="${d}" calcMode="linear" keyPoints="0;1;1" keyTimes="0;${f};1"/>
+   <animate attributeName="opacity" values="1;1;0" keyTimes="0;${f};1" dur="${total.toFixed(1)}s" repeatCount="indefinite"/>
+ </g>`;
+}
+
+function carpetSVG(d) {
+let cx = d.x + d.w / 2, cy = d.y + d.h / 2;
+const col = /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color : '#c92a2a';
+const n = parseInt(col.slice(1), 16);
+const light = (((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000) > 150;
+const attrs = ` fill="${col}" fill-opacity=".85" stroke="rgba(0,0,0,.25)" stroke-width="1.5"`;
+let shp;
+if (d.shape === 'freeform' && Array.isArray(d.pts) && d.pts.length > 2) {
+let a = 0, sx = 0, sy = 0;
+for (let i = 0; i < d.pts.length; i++) {
+const p = d.pts[i], q = d.pts[(i + 1) % d.pts.length], f = p[0] * q[1] - q[0] * p[1];
+a += f; sx += (p[0] + q[0]) * f; sy += (p[1] + q[1]) * f;
+}
+if (Math.abs(a) > 1e-6) { cx = d.x + sx / (3 * a); cy = d.y + sy / (3 * a); }
+shp = `<polygon transform="translate(${d.x} ${d.y})" points="${d.pts.map(q => q.join(',')).join(' ')}" stroke-linejoin="round"${attrs}/>`;
+} else if (d.shape === 'oval') {
+shp = `<ellipse cx="${cx}" cy="${cy}" rx="${d.w / 2}" ry="${d.h / 2}"${attrs}/>`;
+} else {
+const rad = d.shape === 'rounded' ? Math.min(d.radius == null ? 24 : d.radius, Math.min(d.w, d.h) / 2) : 0;
+shp = `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="${rad}"${attrs}/>`;
+}
+const fs = Math.max(12, Math.min(22, Math.min(d.w, d.h) * 0.3));
+const txt = d.label ? `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="600" fill="${light ? '#212529' : '#ffffff'}">${esc(d.label)}</text>` : '';
+return `<g transform="rotate(${d.r || 0} ${d.x + d.w / 2} ${d.y + d.h / 2})">${shp}</g>${txt}`;
+}
+
+function labelBox(o, fill, textColor, stroke) {
+return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/>` +
+`<text x="${o.x + o.w / 2}" y="${o.y + o.h / 2}" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="600" fill="${textColor}">${esc(o.label)}</text>`;
+}
+
+function tableSVG(t, hl) {
+const cx = t.x + t.w / 2, cy = t.y + t.h / 2;
+const fill = hl ? '#a5792c' : '#ffffff';
+const stroke = hl ? '#7a1f33' : '#adb5bd';
+const txt = hl ? '#ffffff' : '#495057';
+const seatFill = hl ? '#d9c35b' : '#ced4da';
+let out = t.r ? `<g transform="rotate(${t.r} ${cx} ${cy})">` : '';
+
+if (hl) {
+out += t.shape === 'rect'
+? `<rect class="pulse" x="${t.x - 14}" y="${t.y - 22}" width="${t.w + 28}" height="${t.h + 44}" rx="18" fill="#a5792c" opacity=".35"/>`
+: `<ellipse class="pulse" cx="${cx}" cy="${cy}" rx="${t.w / 2 + 20}" ry="${t.h / 2 + 20}" fill="#a5792c" opacity=".35"/>`;
+}
+
+const n = t.seats || 0;
+if (t.shape === 'rect') {
+const top = Math.ceil(n / 2), bot = n - top;
+for (let i = 0; i < top; i++) out += `<circle cx="${(t.x + t.w * (i + 0.5) / top).toFixed(1)}" cy="${t.y - 8}" r="5" fill="${seatFill}"/>`;
+for (let i = 0; i < bot; i++) out += `<circle cx="${(t.x + t.w * (i + 0.5) / bot).toFixed(1)}" cy="${t.y + t.h + 8}" r="5" fill="${seatFill}"/>`;
+} else {
+for (let i = 0; i < n; i++) {
+const a = (2 * Math.PI * i) / n - Math.PI / 2;
+out += `<circle cx="${(cx + (t.w / 2 + 9) * Math.cos(a)).toFixed(1)}" cy="${(cy + (t.h / 2 + 9) * Math.sin(a)).toFixed(1)}" r="5" fill="${seatFill}"/>`;
+}
+}
+
+out += t.shape === 'rect'
+? `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${hl ? 4 : 2}"/>`
+: `<ellipse cx="${cx}" cy="${cy}" rx="${t.w / 2}" ry="${t.h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="${hl ? 4 : 2}"/>`;
+
+const fs = Math.max(12, Math.min(t.w, t.h) * 0.38);
+if (t.r) out += '</g>';
+out += `<text x="${cx}" y="${cy + 1}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="${txt}">${esc(t.label || t.id)}</text>`;
+return out;
+}
+
+// Shortest route from the entrance to the table that walks around other tables and the stage
+// (A* on a 10px grid, small penalty for turns so the path stays tidy)
+function bbox(t) {
+const r = (t.r || 0) * Math.PI / 180;
+if (!r) return t;
+const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
+const w = t.w * c + t.h * s, h = t.w * s + t.h * c;
+return { x: t.x + t.w / 2 - w / 2, y: t.y + t.h / 2 - h / 2, w: w, h: h };
+}
+
+// Is point (x, y) on / within `pad` of a carpet?
+function inCarpet(d, x, y, pad) {
+  if (d.shape === 'freeform' && Array.isArray(d.pts) && d.pts.length > 2) {
+    const px = x - d.x, py = y - d.y, P = d.pts;
+    let inside = false;
+    for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+      const a = P[i], b = P[j];
+      if ((a[1] > py) !== (b[1] > py) && px < (b[0] - a[0]) * (py - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+      const dx = b[0] - a[0], dy = b[1] - a[1], len2 = dx * dx + dy * dy;
+      let t = len2 ? ((px - a[0]) * dx + (py - a[1]) * dy) / len2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      if (Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy)) <= pad) return true;
+    }
+    return inside;
+  }
+  const th = -(d.r || 0) * Math.PI / 180, cx = d.x + d.w / 2, cy = d.y + d.h / 2;
+  const u = (x - cx) * Math.cos(th) - (y - cy) * Math.sin(th);
+  const v = (x - cx) * Math.sin(th) + (y - cy) * Math.cos(th);
+  if (d.shape === 'oval') return (u / (d.w / 2 + pad)) ** 2 + (v / (d.h / 2 + pad)) ** 2 <= 1;
+  return Math.abs(u) <= d.w / 2 + pad && Math.abs(v) <= d.h / 2 + pad;
+}
+
+// Route that stays off the carpets. If the carpets make that impossible
+// (e.g. an aisle splits the room), it falls back to crossing them as little as possible.
+function findRoute(L, target) {
+  return routeAStar(L, target, false) || routeAStar(L, target, true);
+}
+
+function routeAStar(L, target, crossCarpet) {
+const ent = L.entrance;
+if (!ent) return null;
+const S = 10, cols = Math.ceil(L.w / S), rows = Math.ceil(L.h / S);
+const blocked = new Uint8Array(cols * rows);
+const mark = (o, pad) => {
+const c0 = Math.max(0, Math.floor((o.x - pad) / S)), c1 = Math.min(cols - 1, Math.floor((o.x + o.w + pad) / S));
+const r0 = Math.max(0, Math.floor((o.y - pad) / S)), r1 = Math.min(rows - 1, Math.floor((o.y + o.h + pad) / S));
+for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) blocked[r * cols + c] = 1;
+};
+L.tables.forEach(t => { if (t !== target) mark(bbox(t), 16); });
+if (L.stage) mark(L.stage, 4);
+
+  // carpets: cells the walker should not step on (free zone around the entrance and the target table)
+  const carpet = new Uint8Array(cols * rows);
+  const tb = bbox(target);
+  const near = (o, x, y, pad) => x >= o.x - pad && x <= o.x + o.w + pad && y >= o.y - pad && y <= o.y + o.h + pad;
+  (L.decor || []).forEach(d => {
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * S + S / 2, y = r * S + S / 2;
+      if (inCarpet(d, x, y, 6) && !near(ent, x, y, 20) && !near(tb, x, y, 30)) carpet[r * cols + c] = 1;
+    }
+  });
+  if (!crossCarpet) for (let i = 0; i < carpet.length; i++) if (carpet[i]) blocked[i] = 1;
+
+const cellOf = (x, y) => Math.min(rows - 1, Math.max(0, Math.floor(y / S))) * cols + Math.min(cols - 1, Math.max(0, Math.floor(x / S)));
+const start = cellOf(ent.x + ent.w / 2, ent.y + ent.h / 2);
+const goal = cellOf(target.x + target.w / 2, target.y + target.h / 2);
+blocked[start] = 0;
+
+const gx = goal % cols, gy = Math.floor(goal / cols);
+const hFn = c => Math.abs(c % cols - gx) + Math.abs(Math.floor(c / cols) - gy);
+const key = (c, d) => c * 5 + d + 1;
+const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const best = new Map(), came = new Map(), heap = [];
+const push = n => {
+heap.push(n);
+let i = heap.length - 1;
+while (i > 0) {
+const p = (i - 1) >> 1;
+if (heap[p][0] <= heap[i][0]) break;
+[heap[p], heap[i]] = [heap[i], heap[p]];
+i = p;
+}
+};
+const pop = () => {
+const top = heap[0], last = heap.pop();
+if (heap.length) {
+heap[0] = last;
+let i = 0;
+for (;;) {
+const l = 2 * i + 1, r = l + 1;
+let m = i;
+if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+if (m === i) break;
+[heap[m], heap[i]] = [heap[i], heap[m]];
+i = m;
+}
+}
+return top;
+};
+
+best.set(key(start, -1), 0);
+push([hFn(start), 0, start, -1]);
+let endKey = null;
+while (heap.length) {
+const [, g, c, d] = pop();
+if (g > (best.has(key(c, d)) ? best.get(key(c, d)) : Infinity)) continue;
+if (c === goal) { endKey = key(c, d); break; }
+for (let nd = 0; nd < 4; nd++) {
+const nx = c % cols + dirs[nd][0], ny = Math.floor(c / cols) + dirs[nd][1];
+if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+const nc = ny * cols + nx;
+if (blocked[nc]) continue;
+      const ng = g + 1 + (d !== -1 && d !== nd ? 4 : 0) + (carpet[nc] ? 25 : 0);
+const nk = key(nc, nd);
+if (ng < (best.has(nk) ? best.get(nk) : Infinity)) {
+best.set(nk, ng);
+came.set(nk, key(c, d));
+push([ng + hFn(nc), ng, nc, nd]);
+}
+}
+}
+if (endKey === null) return null;
+
+const cells = [];
+for (let k = endKey; k !== undefined; k = came.get(k)) cells.push(Math.floor(k / 5));
+cells.reverse();
+
+  // stop the arrow just before the table (and its seats)
+const m = 12;
+const inTarget = (x, y) => x >= tb.x - m && x <= tb.x + tb.w + m && y >= tb.y - m && y <= tb.y + tb.h + m;
+const pts = [];
+for (const c of cells) {
+const x = (c % cols) * S + S / 2, y = Math.floor(c / cols) * S + S / 2;
+if (inTarget(x, y)) break;
+pts.push([x, y]);
+}
+if (pts.length < 2) return null;
+
+  // drop points that sit on a straight line
+const out = [pts[0]];
+for (let i = 1; i < pts.length - 1; i++) {
+const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+if ((b[0] - a[0]) * (c[1] - b[1]) !== (b[1] - a[1]) * (c[0] - b[0])) out.push(b);
+}
+out.push(pts[pts.length - 1]);
+return out;
+}
+
+// --- DOWNLOAD PASS (draws the same boarding pass as on screen, without the walking person) ---
+const PLANE_PATH = "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z";
+const HEART_PATH = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const MONO = 'ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace';
+
+function loadSvgImage(svgString) {
+return new Promise((resolve, reject) => {
+if (!/xmlns=/.test(svgString)) svgString = svgString.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+const img = new Image();
+img.onload = () => resolve(img);
+img.onerror = reject;
+img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+});
+}
+
+function txt(ctx, text, x, y, font, color, align, spacing) {
+ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+if ('letterSpacing' in ctx) ctx.letterSpacing = (spacing || 0) + 'px';
+ctx.fillText(text, x, y);
+if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+function wrapLines(ctx, text, font, maxW) {
+ctx.font = font;
+const words = String(text).split(/\s+/), lines = [];
+let line = '';
+words.forEach(w => {
+const test = line ? line + ' ' + w : w;
+if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test;
+});
+if (line) lines.push(line);
+return lines;
+}
+function rrect(ctx, x, y, w, h, r) {
+ctx.beginPath();
+ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function icon(ctx, path, x, y, size, color, rotateDeg) {
+ctx.save(); ctx.translate(x, y);
+if (rotateDeg) { ctx.translate(size / 2, size / 2); ctx.rotate(rotateDeg * Math.PI / 180); ctx.translate(-size / 2, -size / 2); }
+ctx.scale(size / 24, size / 24); ctx.fillStyle = color; ctx.fill(new Path2D(path)); ctx.restore();
+}
+// Ticket outline with half-circle notches at the tear line
+function ticketPath(ctx, x, y, w, h, r, tearY, n) {
+ctx.beginPath();
+ctx.moveTo(x + r, y);
+ctx.arcTo(x + w, y, x + w, y + h, r);
+ctx.lineTo(x + w, tearY - n);
+ctx.arc(x + w, tearY, n, -Math.PI / 2, Math.PI / 2, true);
+ctx.arcTo(x + w, y + h, x, y + h, r);
+ctx.arcTo(x, y + h, x, y, r);
+ctx.lineTo(x, tearY + n);
+ctx.arc(x, tearY, n, Math.PI / 2, -Math.PI / 2, true);
+ctx.arcTo(x, y, x + w, y, r);
+ctx.closePath();
+}
+
+async function buildPassCanvas() {
+const lp = textLibrary[currentLang];
+const S = 2.5;                         // export scale (480 wide -> 1200 px)
+const W = 480, X = 20, TW = 440, P = 22; // page width, ticket x, ticket width, inner padding
+const inner = TW - P * 2;
+
+// measure first so the canvas height fits the content
+const probe = document.createElement('canvas').getContext('2d');
+const nameFont = `700 21px ${SANS}`;
+const nameLines = wrapLines(probe, state.guestName || '', nameFont, inner);
+const hasPlan = hasLayout() && state.table !== null && !!findTable(state.table);
+const planW = TW - 32, planH = hasPlan ? planW * layout.h / layout.w : 0;
+
+const top = 20;
+const yName = top + 152;
+const yFields = yName + (nameLines.length - 1) * 26 + 34;
+const ySeat = yFields + 44;
+const seatH = 150;
+const tearY = ySeat + seatH + 26;
+const yPlan = tearY + 22;
+const yBar = yPlan + (hasPlan ? planH + 22 : 6);
+const ticketBottom = yBar + 70;
+const H = ticketBottom + 56;
+
+const canvas = document.createElement('canvas');
+canvas.width = W * S; canvas.height = Math.ceil(H * S);
+const ctx = canvas.getContext('2d');
+ctx.scale(S, S);
+
+// background: wedding burgundy, with soft blobs
+const bg = ctx.createLinearGradient(0, 0, W * 0.4, H);
+bg.addColorStop(0, '#5b1024'); bg.addColorStop(0.5, '#220810'); bg.addColorStop(1, '#12050a');
+ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+[[40, 40, 260, 'rgba(168,50,77,.55)'], [W - 30, H - 40, 260, 'rgba(135,36,58,.55)'], [W * 0.8, H * 0.45, 200, 'rgba(165,121,44,.40)']].forEach(([cx, cy, r, c]) => {
+const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+g.addColorStop(0, c); g.addColorStop(1, 'rgba(255,255,255,0)');
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+});
+
+// ticket body
+ctx.save();
+ctx.shadowColor = 'rgba(31,38,56,.14)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+ticketPath(ctx, X, top, TW, ticketBottom - top, 24, tearY, 13);
+ctx.fillStyle = '#fff7eb'; ctx.fill();
+ctx.restore();
+ticketPath(ctx, X, top, TW, ticketBottom - top, 24, tearY, 13);
+ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+const L0 = X + P, R0 = X + TW - P;
+const gold = '#a5792c', goldDeep = '#7a1f33', ink = '#36121d', muted = '#755662', faint = '#845e59', pink = '#a8324d';
+
+// header
+icon(ctx, PLANE_PATH, L0, top + 19, 14, gold);
+txt(ctx, lp.boardingPass, L0 + 20, top + 31, `800 11px ${SANS}`, goldDeep, 'left', 2.4);
+const tag = (root.querySelector('.t-tag') || {}).textContent || '';
+txt(ctx, tag, R0, top + 31, `500 11px ${MONO}`, muted, 'right', 1);
+
+// route  MAL ♥ FIRA
+const codes = [...root.querySelectorAll('.t-city .code')].map(e => e.textContent);
+const subs = [...root.querySelectorAll('.t-city .sub')].map(e => e.textContent);
+txt(ctx, codes[0] || 'MAL', L0, top + 84, `800 31px ${SANS}`, ink, 'left', -0.5);
+txt(ctx, codes[1] || 'FIRA', R0, top + 84, `800 31px ${SANS}`, ink, 'right', -0.5);
+txt(ctx, subs[0] || '', L0, top + 103, `400 11.5px ${SANS}`, muted, 'left');
+txt(ctx, subs[1] || '', R0, top + 103, `400 11.5px ${SANS}`, muted, 'right');
+ctx.font = `800 31px ${SANS}`;
+const lx1 = L0 + ctx.measureText(codes[0] || 'MAL').width + 14, lx2 = R0 - ctx.measureText(codes[1] || 'FIRA').width - 14;
+const midX = (lx1 + lx2) / 2, lineY = top + 73;
+ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = 'rgba(232,121,155,.6)'; ctx.lineWidth = 1.5;
+ctx.beginPath(); ctx.moveTo(lx1, lineY); ctx.lineTo(midX - 18, lineY); ctx.moveTo(midX + 18, lineY); ctx.lineTo(lx2, lineY); ctx.stroke(); ctx.restore();
+icon(ctx, HEART_PATH, midX - 12, lineY - 12, 24, pink);
+
+// passenger
+txt(ctx, lp.passenger.toUpperCase(), L0, yName - 26, `700 9.5px ${SANS}`, faint, 'left', 1.6);
+nameLines.forEach((ln, i) => txt(ctx, ln, L0, yName + i * 26, nameFont, ink));
+
+// date / time / venue
+const colW = inner / 3;
+[[lp.date, EVENT_INFO.date], [lp.time, EVENT_INFO.time], [lp.venue, EVENT_INFO.venue]].forEach(([l, v], i) => {
+const cx = L0 + colW * i;
+txt(ctx, l.toUpperCase(), cx, yFields, `700 9.5px ${SANS}`, faint, 'left', 1.6);
+const vl = wrapLines(ctx, v, `600 12.5px ${MONO}`, colW - 8);
+vl.forEach((t, k) => txt(ctx, t, cx, yFields + 18 + k * 15, `600 12.5px ${MONO}`, ink));
+});
+
+// seat row: table icon | pax
+rrect(ctx, L0, ySeat, inner, seatH, 18);
+ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+ctx.strokeStyle = 'rgba(21,23,28,.06)'; ctx.lineWidth = 1; ctx.stroke();
+const half = inner / 2;
+ctx.fillStyle = 'rgba(21,23,28,.10)'; ctx.fillRect(L0 + half, ySeat + 18, 1, seatH - 36);
+txt(ctx, lp.tableLbl.toUpperCase(), L0 + half / 2, ySeat + 24, `700 9.5px ${SANS}`, faint, 'center', 1.6);
+const tIcon = await loadSvgImage(tableIconSVG(state.table));
+ctx.drawImage(tIcon, L0 + half / 2 - 50, ySeat + 34, 100, 100);
+const px = L0 + half + half / 2;
+txt(ctx, lp.paxLbl.toUpperCase(), px, ySeat + 40, `700 9.5px ${SANS}`, faint, 'center', 1.6);
+txt(ctx, String(state.pax), px, ySeat + 100, `800 54px ${SANS}`, ink, 'center', -2);
+txt(ctx, lp.paxUnit, px, ySeat + 124, `600 12px ${SANS}`, muted, 'center');
+
+// tear line
+ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(21,23,28,.18)'; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(X + 22, tearY); ctx.lineTo(X + TW - 22, tearY); ctx.stroke(); ctx.restore();
+
+// seat plan (still image, no walking person)
+if (hasPlan) {
+const px0 = X + 16;
+rrect(ctx, px0, yPlan, planW, planH, 16);
+ctx.fillStyle = '#ffffff'; ctx.fill();
+const plan = await loadSvgImage(buildFloorPlanSVG(state.table, false, 3));
+ctx.save(); rrect(ctx, px0, yPlan, planW, planH, 16); ctx.clip();
+ctx.drawImage(plan, px0, yPlan, planW, planH);
+ctx.restore();
+}
+
+// barcode
+let bx = L0 + 6;
+const pattern = [2, 2, 1, 3, 3, 1, 1, 4, 2, 1, 1, 2, 3, 2, 1, 1];
+let k = 0, dark = true;
+ctx.fillStyle = 'rgba(21,23,28,.82)';
+while (bx < R0 - 6) {
+const w = pattern[k % pattern.length]; k++;
+if (dark) ctx.fillRect(bx, yBar, Math.min(w, R0 - 6 - bx), 38);
+bx += w; dark = !dark;
+}
+const code = (root.getElementById('t-code') || {}).textContent || '';
+txt(ctx, code, X + TW / 2, yBar + 56, `500 10px ${MONO}`, muted, 'center', 3);
+
+// footer
+txt(ctx, '#MALamarFIRA', W / 2, ticketBottom + 34, `700 11px ${SANS}`, gold, 'center', 1.5);
+
+return canvas;
+}
+
+function savePassCanvas(canvas) {
+const fileName = 'Boarding_Pass_' + getDisplayName().replace(/[^a-z0-9]/gi, '_') + '.png';
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+(navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+
+canvas.toBlob(async function(blob) {
+if (!blob) { alert("Could not create the pass. Please take a screenshot instead."); return; }
+const file = new File([blob], fileName, { type: 'image/png' });
+
+// Phones: open the share sheet -> "Save Image" / Photos / Gallery
+if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+try {
+await navigator.share({ files: [file], title: getDisplayName() });
+return;
+} catch (err) {
+if (err && err.name === 'AbortError') return;   // guest closed the sheet
+}
+}
+
+// Phone without share support (e.g. in-app browsers): show image to press and hold
+if (isMobile) { showPassOverlay(URL.createObjectURL(blob)); return; }
+
+// Desktop: normal download
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url; a.download = fileName;
+document.body.appendChild(a); a.click(); document.body.removeChild(a);
+setTimeout(() => URL.revokeObjectURL(url), 5000);
+}, 'image/png');
+}
+
+function showPassOverlay(url) {
+const o = document.createElement('div');
+o.style.cssText = 'position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+o.innerHTML = '<img src="' + url + '" style="max-width:100%;max-height:75vh;border-radius:12px">' +
+'<p style="color:#fff;font-size:14px;text-align:center;margin:14px 0">Press and hold the image, then choose "Save to Photos" / "Download image"</p>' +
+'<button style="padding:10px 28px;border:none;border-radius:10px;font-size:15px">Close</button>';
+o.querySelector('button').onclick = () => document.body.removeChild(o);
+document.body.appendChild(o);
+}
+
+async function downloadSeatingPassImage() {
+const lp = textLibrary[currentLang];
+if (!dataLoaded) { alert(lp.loading); return; }
+if (state.table === null) { alert(lp.fallbackStatus); return; }   // pass needs a guest
+try {
+savePassCanvas(await buildPassCanvas());
+} catch (err) {
+console.error(err);
+alert("Could not create the pass. Please take a screenshot instead.");
+}
+}
+
+root.querySelector('[data-seat-action="1"]').addEventListener("click",event=>{displayUserData()});
+root.querySelector('[data-seat-action="2"]').addEventListener("click",event=>{openHelpModal()});
+root.querySelector('[data-seat-action="3"]').addEventListener("click",event=>{openPlanModal()});
+root.querySelector('[data-seat-action="4"]').addEventListener("click",event=>{openContactModal()});
+root.querySelector('[data-seat-action="5"]').addEventListener("click",event=>{openPlanModal()});
+root.querySelector('[data-seat-action="6"]').addEventListener("click",event=>{event.stopPropagation(); openPlanModal()});
+root.querySelector('[data-seat-action="7"]').addEventListener("click",event=>{toggleGuestList()});
+root.querySelector('[data-seat-action="8"]').addEventListener("click",event=>{closeOutsideModal(event, 'plan-modal')});
+root.querySelector('[data-seat-action="9"]').addEventListener("click",event=>{zoomPlan(-1)});
+root.querySelector('[data-seat-action="10"]').addEventListener("click",event=>{zoomPlan(1)});
+root.querySelector('[data-seat-action="11"]').addEventListener("click",event=>{root.getElementById('plan-modal').style.display = 'none'});
+root.querySelector('[data-seat-action="12"]').addEventListener("click",event=>{downloadSeatingPassImage()});
+root.querySelector('[data-seat-action="13"]').addEventListener("click",event=>{closeOutsideModal(event, 'help-modal')});
+root.querySelector('[data-seat-action="14"]').addEventListener("click",event=>{root.getElementById('help-modal').style.display = 'none'});
+root.querySelector('[data-seat-action="15"]').addEventListener("click",event=>{closeOutsideModal(event, 'contact-modal')});
+root.querySelector('[data-seat-action="16"]').addEventListener("click",event=>{root.getElementById('contact-modal').style.display = 'none'});
+    const syncDialogs=()=>document.body.classList.toggle('seat-dialog',page.classList.contains('active')&&[planModal,helpModal,contactModal].some(el=>el.style.display==='flex'));
+    const dialogs=new MutationObserver(syncDialogs);
+    for(const el of [planModal,helpModal,contactModal])dialogs.observe(el,{attributes:true,attributeFilter:['style']});
+    window.addEventListener('keydown',dismiss);
+    window.addEventListener('hashchange',()=>dismiss({keyCode:27}));
+    applyLanguageUI();
+    setupDraggablePill();
+    loadSeating();
+  }
+  new MutationObserver(mount).observe(page,{attributes:true,attributeFilter:['class']});
+  mount();
 })();
 </script>
 </body>
