@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MALamarFIRA//Wedding Family//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+SUMMARY:Akmal & Musfirah's Wedding (Family) #MALamarFIRA
+DTSTART:20270430T233000Z
+DTEND:20270501T053000Z
+DTSTAMP:20261220T000000Z
+UID:malamarfira-family-20270501@malamarfira.github.io
+DESCRIPTION:Akad Nikah & Walimatul Urus of Akmal & Musfirah.\nFamily: door
+ s open 7:30 AM\, solemnization 8:00 AM\, refreshments 9:15 AM. Reception 1
+ 0:00 AM – 1:30 PM.\nDress code: Traditional Malay attire. Groom's family
+ : light yellow. Bride's family: light blue.
+LOCATION:Grand Ballroom\, Eastwood Valley Golf & Country Club\, Miri\, Sar
+ awak
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Akad Nikah\, doors open 7:30 AM
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Akad Nikah in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
