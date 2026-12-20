@@ -1988,17 +1988,11 @@ THE SOFTWARE.
 .modal-save-btn { color: #fff; background: linear-gradient(180deg, #23262d, #000); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
 .modal-close-btn { color: #3a3f47; background: rgba(255,255,255,.8); border: 1px solid rgba(21,23,28,.08); }
 
-.help-content h4, .contact-content h4 { margin: 0 0 16px; font-size: 20px; font-weight: 700; text-align: center; }
+.help-content h4 { margin: 0 0 16px; font-size: 20px; font-weight: 700; text-align: center; }
 .help-flow { text-align: left; padding-left: 22px; margin: 0 0 16px; }
 .help-flow li { margin-bottom: 10px; font-size: 15px; color: #3f4650; line-height: 1.45; }
 .case-note { font-size: 13px; color: #c2410c; font-weight: 500; text-align: center; margin-bottom: 18px; }
 
-.contact-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-.contact-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.95); }
-.contact-name { font-size: 16px; font-weight: 600; }
-.whatsapp-icon-link { display: flex; transition: transform .2s; }
-.whatsapp-icon-link:hover { transform: scale(1.1); }
-.whatsapp-icon-link svg { width: 30px; height: 30px; fill: #25D366; }
 
 footer { text-align: center; padding: 18px 20px 8px; font-size: 11px; letter-spacing: 1.5px; margin-top: auto; color: var(--muted); }
 footer span { color: var(--gold); font-weight: 700; }
@@ -2007,7 +2001,6 @@ footer span { color: var(--gold); font-weight: 700; }
 @media (max-width: 480px) {
   .links-container { gap: 7px; }
   .plan-link { font-size: 12.5px; }
-  .link-divider { font-size: 7px; }
   .search-container { flex-direction: column; }
   .search-btn { width: 100%; }
   .t-top { padding: 16px 16px 14px; }
@@ -2030,7 +2023,7 @@ footer span { color: var(--gold); font-weight: 700; }
 button,input{font-family:inherit}
 .wrap{max-width:460px;margin-block:auto}
 .brand{text-transform:none;font-size:14px;letter-spacing:0}
-.contact-row,.zoom-btn,.modal-close-btn{background:var(--glass);color:var(--ink);border-color:var(--stroke)}
+.zoom-btn,.modal-close-btn{background:var(--glass);color:var(--ink);border-color:var(--stroke)}
 .search-btn,.modal-save-btn{background:linear-gradient(115deg,#f6dca0,#e3bd6d 68%,#d6aa59);color:#30101a;font-weight:800}
 .search-card{padding:0 0 24px;border-radius:24px;box-shadow:var(--shadow);background:linear-gradient(145deg,#ffffff1c,#ffffff0d)}
 .hero{border-radius:23px 23px 0 0;position:relative;isolation:isolate;overflow:hidden;padding:22px 6% 12px;background:radial-gradient(100% 120% at 100% 100%,#e3bd6d55,transparent 55%),linear-gradient(135deg,#9a2741,#5b1024 55%,#2a0712);box-shadow:inset 0 1px #fff5}
@@ -2055,13 +2048,11 @@ h1{text-align:center;font:700 clamp(19px,5.6vw,26px)/1.25 'Space Grotesk',system
 .suggestions{top:54px;background:#37141f;border-color:#ffffff30;box-shadow:0 12px 30px #0006}
 .suggestions div:hover,.suggestions div:active{background:#e3bd6d29}
 .links-container{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
-.link-divider{display:none}
 .plan-link{display:flex;justify-content:flex-start;align-items:center;gap:9px;background:#ffffff0a;border:1px solid #ffffff1f;border-radius:14px;padding:11px 12px;min-height:48px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4;text-align:left;text-decoration:none;cursor:pointer}
 .plan-link:hover{background:#ffffff18}
 .plan-link:before{content:'';background:var(--gold-2);width:19px;height:19px;flex:none;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat}
 #link-help{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%201%201-20%200%2010%2010%200%201%201%2020%200M9%209a3%203%200%201%201%204%203q-1%20.5-1%202M12%2017v.2%22/%3E%3C/svg%3E")}
 #link-plan{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M2%205l7-3%206%203%207-3v17l-7%203-6-3-7%203zM9%202v17M15%205v17%22/%3E%3C/svg%3E")}
-#link-missing{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M16%208a4%204%200%201%201-8%200%204%204%200%201%201%208%200M4%2021a8%206%200%200%201%2012-5M18%2016v2M18%2021v.2%22/%3E%3C/svg%3E")}
 #link-event{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M3%205h18v16H3zM3%2010h18M8%203v4M16%203v4M8%2015h3%22/%3E%3C/svg%3E")}
 
 .ticket{scroll-margin-top:18px;--glass-strong:#fff7eb;--ink:#36121d;--muted:#755662;--faint:#845e59;--gold-deep:#7a1f33;--gold:#a5792c;color:var(--ink)}
@@ -2081,7 +2072,7 @@ footer{margin-top:0}
 #seat-status{font-size:13px;text-align:center;line-height:1.6;color:var(--muted);margin:8px 18px 12px}
 #seat-status:empty{display:none}
 #retry-seat{border:1px solid var(--stroke);padding:8px 14px;border-radius:18px;background:var(--glass);color:var(--gold-2);cursor:pointer}
-#ticket{scroll-margin-top:20px} #link-missing{grid-column:1/-1;justify-content:center} .modal{touch-action:auto}
+#ticket{scroll-margin-top:20px} .modal{touch-action:auto}
 .modal{overscroll-behavior:contain}
 .modal-content{overscroll-behavior:contain}
 .search-card:focus-within{z-index:5}
@@ -2143,10 +2134,7 @@ footer{margin-top:0}
 
   <div class="links-container">
     <button id="link-help" class="plan-link" data-seat-action="2">How To Use</button>
-    <span class="link-divider">●</span>
     <button id="link-plan" class="plan-link" data-seat-action="3">Seat Plan</button>
-    <span class="link-divider">●</span>
-    <button id="link-missing" class="plan-link" data-seat-action="4">Missing?</button>
 
   </div>
 
@@ -2252,27 +2240,6 @@ footer{margin-top:0}
   </div>
 </div>
 
-<!-- CONTACT -->
-<div id="contact-modal" class="modal" data-seat-action="15">
-  <div class="modal-content contact-content">
-    <h4 id="contact-title">Contact</h4>
-    <div class="contact-list">
-      <div class="contact-row">
-        <span class="contact-name">Akmal</span>
-        <a class="whatsapp-icon-link" href="https://wa.me/601110703042?text=Hi,%20I%20couldn't%20find%20my%20name%20on%20the%20wedding%20list%20%23MALamarFIRA" target="_blank" rel="noopener noreferrer" title="Chat with Akmal via WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.292 1.493 4.907 1.493 5.305 0 9.622-4.305 9.625-9.613.002-2.569-1.002-4.984-2.825-6.809-1.821-1.823-4.24-2.827-6.81-2.829-5.319 0-9.633 4.308-9.636 9.622-.001 1.683.456 3.32 1.32 4.803l-.988 3.606 3.707-.972zm11.45-6.19c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
-        </a>
-      </div>
-      <div class="contact-row">
-        <span class="contact-name">Musfirah</span>
-        <a class="whatsapp-icon-link" href="https://wa.me/601125073990?text=Hi,%20I%20couldn't%20find%20my%20name%20on%20the%20wedding%20list%20%23MALamarFIRA" target="_blank" rel="noopener noreferrer" title="Chat with Musfirah via WhatsApp">
-          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.292 1.493 4.907 1.493 5.305 0 9.622-4.305 9.625-9.613.002-2.569-1.002-4.984-2.825-6.809-1.821-1.823-4.24-2.827-6.81-2.829-5.319 0-9.633 4.308-9.636 9.622-.001 1.683.456 3.32 1.32 4.803l-.988 3.606 3.707-.972zm11.45-6.19c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
-        </a>
-      </div>
-    </div>
-    <button id="close-contact-btn" class="modal-btn modal-close-btn" data-seat-action="16">Close</button>
-  </div>
-</div>
 
 </template>
 <script>
@@ -2313,7 +2280,6 @@ findBtn: "Find Table",
 linkHelp: "How To Use",
 closeHelpBtn: "Got it!",
 linkPlan: "Seat Plan",
-linkMissing: "Missing?",
 linkEvent: "Event Details",
 guestPlan: "Guest Plan",
 fallbackStatus: "Please select your name first to find your table.",
@@ -2323,8 +2289,7 @@ downloadPassBtn: "Download Pass",
 helpTitle: "How to Use",
 helpSteps: ["Type your name as per RSVP", "Select from suggestions", "Click \"Find Table\"", "Click \"Seat Plan\" for layout"],
 helpNote: "*Names are not case-sensitive",
-contactTitle: "Contact",
-alertNoRecord: "No record found. Please select your name directly from the suggestions dropdown list or contact us.",
+alertNoRecord: "No match found. Check the name you used for your RSVP and select it from the suggestions.",
 alertSetUrl: "Please set up a valid floor plan image URL first.",
 viewMore: "View more",
 viewLess: "View less",
@@ -2357,7 +2322,6 @@ const mapLegend = root.getElementById('map-legend');
 
 const planModal = root.getElementById('plan-modal');
 const helpModal = root.getElementById('help-modal');
-const contactModal = root.getElementById('contact-modal');
 
 const popupNameElement = root.getElementById('popup-user-name');
 const popupTableElement = root.getElementById('popup-user-table');
@@ -2427,14 +2391,11 @@ searchInput.placeholder = langPack.placeholder;
 root.getElementById('find-btn').textContent = langPack.findBtn;
 root.getElementById('link-help').textContent = langPack.linkHelp;
 root.getElementById('link-plan').textContent = langPack.linkPlan;
-root.getElementById('link-missing').textContent = langPack.linkMissing;
 root.getElementById('close-plan-btn').textContent = langPack.closeBtn;
 root.getElementById('download-pass-btn').textContent = langPack.downloadPassBtn;
 root.getElementById('help-title').textContent = langPack.helpTitle;
 root.getElementById('help-note').textContent = langPack.helpNote;
 root.getElementById('close-help-btn').textContent = langPack.closeHelpBtn;
-root.getElementById('contact-title').textContent = langPack.contactTitle;
-root.getElementById('close-contact-btn').textContent = langPack.closeBtn;
 viewMoreBtn.textContent = guestListOpen ? langPack.viewLess : langPack.viewMore;
 mapLegend.textContent = langPack.mapLegend;
 root.getElementById('t-boarding').textContent = langPack.boardingPass;
@@ -2523,14 +2484,12 @@ planSvgContainer.style.width = (planZoom * 100) + '%';
 }
 
 function openHelpModal() { helpModal.style.display = 'flex'; }
-function openContactModal() { contactModal.style.display = 'flex'; }
 
 function dismiss(evt) {
 evt = evt || window.event;
 if (evt.keyCode == 27) {
 planModal.style.display = 'none';
 helpModal.style.display = 'none';
-contactModal.style.display = 'none';
 }
 };
 
@@ -3161,7 +3120,6 @@ alert("Could not create the pass. Please take a screenshot instead.");
 root.querySelector('[data-seat-action="1"]').addEventListener("click",event=>{displayUserData()});
 root.querySelector('[data-seat-action="2"]').addEventListener("click",event=>{openHelpModal()});
 root.querySelector('[data-seat-action="3"]').addEventListener("click",event=>{openPlanModal()});
-root.querySelector('[data-seat-action="4"]').addEventListener("click",event=>{openContactModal()});
 root.querySelector('[data-seat-action="5"]').addEventListener("click",event=>{openPlanModal()});
 root.querySelector('[data-seat-action="6"]').addEventListener("click",event=>{event.stopPropagation(); openPlanModal()});
 root.querySelector('[data-seat-action="7"]').addEventListener("click",event=>{toggleGuestList()});
@@ -3172,11 +3130,9 @@ root.querySelector('[data-seat-action="11"]').addEventListener("click",event=>{r
 root.querySelector('[data-seat-action="12"]').addEventListener("click",event=>{downloadSeatingPassImage()});
 root.querySelector('[data-seat-action="13"]').addEventListener("click",event=>{closeOutsideModal(event, 'help-modal')});
 root.querySelector('[data-seat-action="14"]').addEventListener("click",event=>{root.getElementById('help-modal').style.display = 'none'});
-root.querySelector('[data-seat-action="15"]').addEventListener("click",event=>{closeOutsideModal(event, 'contact-modal')});
-root.querySelector('[data-seat-action="16"]').addEventListener("click",event=>{root.getElementById('contact-modal').style.display = 'none'});
-    const syncDialogs=()=>document.body.classList.toggle('seat-dialog',page.classList.contains('active')&&[planModal,helpModal,contactModal].some(el=>el.style.display==='flex'));
+    const syncDialogs=()=>document.body.classList.toggle('seat-dialog',page.classList.contains('active')&&[planModal,helpModal].some(el=>el.style.display==='flex'));
     const dialogs=new MutationObserver(syncDialogs);
-    for(const el of [planModal,helpModal,contactModal])dialogs.observe(el,{attributes:true,attributeFilter:['style']});
+    for(const el of [planModal,helpModal])dialogs.observe(el,{attributes:true,attributeFilter:['style']});
     window.addEventListener('keydown',dismiss);
     window.addEventListener('hashchange',()=>dismiss({keyCode:27}));
     setSeatLabels();
