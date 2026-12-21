@@ -1905,6 +1905,8 @@ THE SOFTWARE.
   });
 
   // Private link: send the code so the bot may answer solemnization questions (checked on the server)
+  // Random id for this visit, so the chat log can group one conversation together (no personal data)
+  const CHAT_ID=Math.random().toString(36).slice(2,8).toUpperCase();
   function privateKey(){ if(!document.body.classList.contains('is-family')) return {}; try{ const k=localStorage.getItem('mf_family_key'); return k?{private:k}:{}; }catch(e){ return {}; } }
   async function ask(text){
     text=text.trim(); if(!text||busy) return;
@@ -1914,7 +1916,7 @@ THE SOFTWARE.
     try{
       if(BOT_URL.startsWith('PASTE')) throw new Error('not-configured');
       // text/plain avoids a CORS preflight, which Apps Script can't answer
-      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({messages:history.slice(-10)},privateKey()))});
+      const r=await fetch(BOT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({messages:history.slice(-10),sid:CHAT_ID},privateKey()))});
       const data=await r.json(); t.remove();
       if(data.ok){ const r=parseReply(data.reply), d=add('bot',r.text||'Here you go 👇');
         if(r.tags.length){ d.classList.add('has-cards'); const c=document.createElement('div'); c.className='mc'; c.innerHTML=r.tags.map(k=>CARDS[k]()).join(''); d.appendChild(c); box.scrollTop=box.scrollHeight; }
