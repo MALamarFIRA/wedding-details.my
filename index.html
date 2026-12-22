@@ -367,6 +367,10 @@
     box-shadow:0 0 0 1.5px rgba(227,189,109,.75),0 18px 50px rgba(0,0,0,.6);animation:artPop .35s cubic-bezier(.2,.9,.3,1.2)}
   .art-pic::after{content:'';position:absolute;inset:0}
   @keyframes artPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+  .avatar{border:0;padding:0;cursor:zoom-in;background-size:cover;background-position:center;-webkit-tap-highlight-color:transparent;transition:transform .25s}
+  .avatar:active{transform:scale(.92)}
+  .avatar.pic{font-size:0}
+  .art-cap .vt{display:block;margin-bottom:5px;font:700 .95rem/1.2 'Plus Jakarta Sans',sans-serif;color:#fbf1e6;letter-spacing:.02em}
   .art-cap{font-size:.8rem;color:var(--sub)}
   .art-cap a{color:var(--gold-2);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(227,189,109,.4)}
   .art-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
@@ -603,7 +607,7 @@ body.seat-dialog{overflow:hidden}
     <div class="hello"><b>You're invited ✨</b></div>
     <div class="top-r">
       <button class="get-app" id="getApp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Get app</button>
-      <div class="avatar" aria-hidden="true">AM</div>
+      <button type="button" class="avatar noshare" id="avBtn" aria-label="View picture">AM</button>
     </div>
   </div>
 
@@ -1008,8 +1012,8 @@ body.seat-dialog{overflow:hidden}
 <!-- Couple art pop-up -->
 <div class="art noshare" id="art" role="dialog" aria-modal="true" aria-label="Akmal &amp; Musfirah" aria-hidden="true">
   <button class="art-x" id="artX" type="button" aria-label="Close">×</button>
-  <div class="art-pic" role="img" aria-label="Illustration of Akmal &amp; Musfirah"></div>
-  <div class="art-cap">Art by <a href="https://vgen.co/Zeroart" target="_blank" rel="noopener">Zeroart</a></div>
+  <div class="art-pic" id="artPic" role="img" aria-label="Illustration of Akmal &amp; Musfirah"></div>
+  <div class="art-cap" id="artCap">Art by <a href="https://vgen.co/Zeroart" target="_blank" rel="noopener">Zeroart</a></div>
 </div>
 <div class="lb" id="lb" aria-hidden="true">
   <div class="lb-bar">
@@ -1862,19 +1866,30 @@ THE SOFTWARE.
 
 /* ================= Couple art pop-up (view only) ================= */
 (function(){
-  const art=document.getElementById('art'), hearts=[...document.querySelectorAll('.sig-heart')]; if(!art||!hearts.length) return;
-  const open=()=>{ art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+  const art=document.getElementById('art'), pic=document.getElementById('artPic'), cap=document.getElementById('artCap');
+  const hearts=[...document.querySelectorAll('.sig-heart')], av=document.getElementById('avBtn'); if(!art) return;
+  const ART={
+    couple:{src:'couple.png',ratio:'2048/1103',label:'Illustration of Akmal & Musfirah',cap:'Art by <a href="https://vgen.co/Zeroart" target="_blank" rel="noopener">Zeroart</a>'},
+    momoleia:{src:'avatar-momoleia.png',ratio:'1/1',label:'Momoleia',cap:'<span class="vt">Momoleia</span>Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'},
+    krisen:{src:'avatar-krisen.png',ratio:'1/1',label:'Krisen Mirai',cap:'<span class="vt">Krisen Mirai</span>Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'}
+  };
+  const open=key=>{ const a=ART[typeof key==='string'&&ART[key]?key:'couple'];
+    pic.style.backgroundImage='url('+a.src+')'; pic.style.aspectRatio=a.ratio; pic.style.width=a.ratio==='1/1'?'min(100%,380px)':''; pic.setAttribute('aria-label',a.label); cap.innerHTML=a.cap;
+    art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
   const close=()=>{ art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
-  // load the picture only when a heart comes near the screen
+  // top-bar avatar: a random one of the two pictures each visit
+  if(av){ const k=Math.random()<.5?'momoleia':'krisen'; av.dataset.k=k; av.style.backgroundImage='url('+ART[k].src+')'; av.classList.add('pic'); av.setAttribute('aria-label','View '+ART[k].label+' picture');
+    av.addEventListener('click',()=>open(k)); }
+  // load the couple picture only when a heart comes near the screen
   const loadAll=()=>hearts.forEach(h=>h.classList.add('ld'));
-  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ loadAll(); io.disconnect(); } },{rootMargin:'400px'}); hearts.forEach(h=>io.observe(h)); } else loadAll();
-  hearts.forEach(h=>h.addEventListener('click',open));
-  window.mfArtOpen=open;
+  if(hearts.length){ if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ loadAll(); io.disconnect(); } },{rootMargin:'400px'}); hearts.forEach(h=>io.observe(h)); } else loadAll(); }
+  hearts.forEach(h=>h.addEventListener('click',()=>open('couple')));
+  window.mfArtOpen=()=>open('couple');
   document.getElementById('artX').addEventListener('click',close);
   art.addEventListener('click',e=>{ if(e.target===art) close(); });
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&art.classList.contains('open')) close(); });
   // no right-click / long-press save, no dragging the picture out
-  [art,...hearts].forEach(el=>{ el.addEventListener('contextmenu',e=>{ if(!e.target.closest('a')) e.preventDefault(); }); el.addEventListener('dragstart',e=>e.preventDefault()); });
+  [art,...hearts,av].filter(Boolean).forEach(el=>{ el.addEventListener('contextmenu',e=>{ if(!e.target.closest('a')) e.preventDefault(); }); el.addEventListener('dragstart',e=>e.preventDefault()); });
 })();
 
 /* ================= AI assistant ================= */
