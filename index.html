@@ -2514,6 +2514,17 @@ function esc(s) {
 return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function norm(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+// Full Name support: the Seat sheet's "Full Name" column is what guests see; the short RSVP name (first column) still works in the search
+function fullIdx() { return (allData.headers || []).findIndex(h => norm(h) === 'full name'); }
+function fullOf(row) { const i = fullIdx(); const f = i > -1 ? String(row[i] == null ? '' : row[i]).trim() : ''; return f || String(row[0]).trim(); }
+function searchNames(query) {
+const seen = new Set(), out = [];
+(allData.rows || []).forEach(r => {
+const full = fullOf(r);
+if ((norm(full).includes(query) || norm(r[0]).includes(query)) && !seen.has(norm(full))) { seen.add(norm(full)); out.push(full); }
+});
+return out.sort((a, b) => a.localeCompare(b));
+}
 function getDisplayName() { return state.guestName || seatText.guestPlan; }
 function getTableMessage() {
 const lp = seatText;
@@ -2548,10 +2559,10 @@ async function loadSeating(){
     if(!res.ok)throw Error('Seat service unavailable');
     const data=await res.json();
     if(!Array.isArray(data.rows)||!Array.isArray(data.headers)||!data.headers.some(h=>norm(h)==='table'))throw Error('Unexpected seat data');
-    const pax=data.headers.findIndex(h=>/pax/i.test(h)),table=data.headers.findIndex(h=>norm(h)==='table');
-    allData={headers:['Name','Table','Pax'],rows:data.rows.filter(r=>Array.isArray(r)&&String(r[0]??'').trim()).map(r=>[String(r[0]).trim(),String(r[table]??''),r[pax]||1])};
+    const pax=data.headers.findIndex(h=>/pax/i.test(h)),table=data.headers.findIndex(h=>norm(h)==='table'),full=data.headers.findIndex(h=>norm(h)==='full name');
+    allData={headers:['Name','Table','Pax','Full Name'],rows:data.rows.filter(r=>Array.isArray(r)&&String(r[0]??'').trim()).map(r=>[String(r[0]).trim(),String(r[table]??''),r[pax]||1,full>-1?String(r[full]??'').trim():''])};
     layout=data.layout||null;
-    uniqueNames=[...new Set(allData.rows.map(r=>r[0]))].sort();
+    uniqueNames=[...new Set(allData.rows.map(r=>fullOf(r)))].sort();
     dataLoaded=true;
     findButton.disabled=false;
     showSeatStatus();
@@ -2610,7 +2621,7 @@ if (!query) {
 suggestionsBox.style.display = 'none';
 return;
 }
-const filteredNames = uniqueNames.filter(name => name.toLowerCase().includes(query)).slice(0,12);
+const filteredNames = searchNames(query).slice(0,12);
 if (filteredNames.length > 0) {
 filteredNames.forEach(name => {
 const div = document.createElement('div');
@@ -2694,10 +2705,11 @@ if (tableColumnIndex === -1) {
 alert("Error: Could not find a column named 'Table'.");
 return;
 }
-const matchedRow = allData.rows.find(row => row[0].toString().trim().toLowerCase() === selectedName);
+const matchedRow = allData.rows.find(row => norm(fullOf(row)) === selectedName) ||
+allData.rows.find(row => norm(row[0]) === selectedName);   // full name, or the short RSVP name
 if (matchedRow) {
 const tableName = String(matchedRow[tableColumnIndex]).trim();
-state.guestName = matchedRow[0];
+state.guestName = fullOf(matchedRow);
 state.table = tableName || 'TBD';
 state.guests = tableName ? getGuestsAtTable(tableName, tableColumnIndex) : [];
 const paxIdx = allData.headers.findIndex(h => /pax/i.test(String(h)));
@@ -2718,7 +2730,7 @@ const paxIdx = allData.headers.findIndex(h => /pax/i.test(String(h)));
 return allData.rows
 .filter(r => norm(r[tableIdx]) === norm(tableName))
 .map(r => ({
-name: String(r[0]).trim(),
+name: fullOf(r),
 pax: paxIdx > -1 ? (parseInt(r[paxIdx], 10) || 1) : 1
 }));
 }
