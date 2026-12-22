@@ -703,7 +703,7 @@ body.seat-dialog{overflow:hidden}
     </div>
   </section>
 
-  <div class="foot rise"><div class="sig">Akmal<button type="button" class="sig-heart noshare" id="artOpen" aria-label="View our picture"><span></span></button>Musfirah</div>We look forward to celebrating with you</div>
+  <div class="foot rise"><div class="sig">Akmal<button type="button" class="sig-heart noshare" aria-label="View our picture"><span></span></button>Musfirah</div>We look forward to celebrating with you</div>
 </div>
 
 <!-- ============ VENUE PAGE ============ -->
@@ -1862,18 +1862,19 @@ THE SOFTWARE.
 
 /* ================= Couple art pop-up (view only) ================= */
 (function(){
-  const art=document.getElementById('art'), btn=document.getElementById('artOpen'); if(!art||!btn) return;
+  const art=document.getElementById('art'), hearts=[...document.querySelectorAll('.sig-heart')]; if(!art||!hearts.length) return;
   const open=()=>{ art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
   const close=()=>{ art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
-  // load the picture only when the guest scrolls near the footer
-  const load=()=>btn.classList.add('ld');
-  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'400px'}); io.observe(btn); } else load();
-  btn.addEventListener('click',open);
+  // load the picture only when a heart comes near the screen
+  const loadAll=()=>hearts.forEach(h=>h.classList.add('ld'));
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ loadAll(); io.disconnect(); } },{rootMargin:'400px'}); hearts.forEach(h=>io.observe(h)); } else loadAll();
+  hearts.forEach(h=>h.addEventListener('click',open));
+  window.mfArtOpen=open;
   document.getElementById('artX').addEventListener('click',close);
   art.addEventListener('click',e=>{ if(e.target===art) close(); });
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&art.classList.contains('open')) close(); });
   // no right-click / long-press save, no dragging the picture out
-  [art,btn].forEach(el=>{ el.addEventListener('contextmenu',e=>{ if(!e.target.closest('a')) e.preventDefault(); }); el.addEventListener('dragstart',e=>e.preventDefault()); });
+  [art,...hearts].forEach(el=>{ el.addEventListener('contextmenu',e=>{ if(!e.target.closest('a')) e.preventDefault(); }); el.addEventListener('dragstart',e=>e.preventDefault()); });
 })();
 
 /* ================= AI assistant ================= */
@@ -2192,7 +2193,12 @@ button,input{font-family:inherit}
 .route div:last-child{text-align:right}
 .route small{display:block;font:500 12px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;margin-top:5px}
 .route svg{flex:1;min-width:0;fill:currentColor;color:var(--gold-2);margin-top:-18px}
-.couple{font:italic clamp(24px,7vw,32px)/1.4 'Great Vibes',Georgia,serif;text-align:center;color:var(--gold-2)}
+.couple{font:italic clamp(24px,7vw,32px)/1.4 'Great Vibes',Georgia,serif;text-align:center;color:var(--gold-2);display:flex;align-items:center;justify-content:center;gap:10px}
+.couple .sig-heart{position:relative;flex:none;width:64px;height:58px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  filter:drop-shadow(0 0 1.5px var(--gold-2)) drop-shadow(0 0 1px var(--gold-2)) drop-shadow(0 5px 12px rgba(0,0,0,.45));transition:transform .25s}
+.couple .sig-heart:active{transform:scale(.94)}
+.couple .sig-heart span{position:absolute;inset:0;background:url(couple.png) 49% 50%/cover no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C22 66 2 50 2 27 2 12 14 2 28 2c9 0 17 5 22 13C55 7 63 2 72 2c14 0 26 10 26 25 0 23-20 39-48 61z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C22 66 2 50 2 27 2 12 14 2 28 2c9 0 17 5 22 13C55 7 63 2 72 2c14 0 26 10 26 25 0 23-20 39-48 61z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .tear{margin:0 5%;border-top:1px dashed #f6dca07a}
 .tear:before,.tear:after{content:'';position:absolute;background:#220c14;border:1px solid #ffffff26;width:18px;height:18px;border-radius:50%;left:-11px;transform:translateY(-55%)}
 .tear:after{left:auto;right:-11px}
@@ -2278,7 +2284,7 @@ footer{margin-top:0}
         </svg>
         <div>MYY<small>Miri</small></div>
       </div>
-      <div class="couple">Akmal &amp; Musfirah</div>
+      <div class="couple">Akmal<button type="button" class="sig-heart noshare" aria-label="View our picture"><span></span></button>Musfirah</div>
     </div>
     <div class="tear" aria-hidden="true"></div>
     <h1 id="main-heading">Find Your Seat</h1>
@@ -2408,6 +2414,8 @@ footer{margin-top:0}
     if(!page.classList.contains('active')||host.shadowRoot)return;
     const root=host.attachShadow({mode:'open'});
     root.append(document.getElementById('seat-template').content.cloneNode(true));
+    // couple picture heart: open the view-only pop-up, no saving
+    root.querySelectorAll('.sig-heart').forEach(h=>{ h.addEventListener('click',()=>window.mfArtOpen&&window.mfArtOpen()); h.addEventListener('contextmenu',e=>e.preventDefault()); h.addEventListener('dragstart',e=>e.preventDefault()); });
 
 // --- CONFIGURATION ---
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyVwQL48uk27ApqlWu71qcm-12xilkSkiULCKOAAo0ZKWfAbSok9UGa9PhDByGm0I93/exec";
