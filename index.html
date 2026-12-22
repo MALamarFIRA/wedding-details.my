@@ -351,7 +351,26 @@
   .badge{position:absolute;top:11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.55rem;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:99px;background:rgba(227,189,109,.2);color:var(--gold-2);border:1px solid rgba(227,189,109,.35)}
 
   .foot{text-align:center;padding:10px 0 0;color:var(--faint);font-size:.72rem}
-  .foot .sig{font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--gold-2);line-height:1.2}
+  .foot .sig{font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--gold-2);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:12px}
+  /* couple art: heart in the footer, tap to view (no saving) */
+  .sig-heart{position:relative;flex:none;width:90px;height:81px;padding:0;border:0;background:none;cursor:zoom-in;-webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 0 1.5px var(--gold-2)) drop-shadow(0 0 1px var(--gold-2)) drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .25s}
+  .sig-heart:active{transform:scale(.94)}
+  .sig-heart span{position:absolute;inset:0;background:rgba(227,189,109,.18) 49% 50%/cover no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C22 66 2 50 2 27 2 12 14 2 28 2c9 0 17 5 22 13C55 7 63 2 72 2c14 0 26 10 26 25 0 23-20 39-48 61z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cpath d='M50 88C22 66 2 50 2 27 2 12 14 2 28 2c9 0 17 5 22 13C55 7 63 2 72 2c14 0 26 10 26 25 0 23-20 39-48 61z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  .sig-heart.ld span{background-image:url(couple.png)}
+  .noshare,.noshare *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .art{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:22px;
+    background:rgba(10,2,5,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .art.open{display:flex;animation:artIn .3s ease}
+  @keyframes artIn{from{opacity:0}to{opacity:1}}
+  .art-pic{position:relative;width:min(100%,560px);aspect-ratio:2048/1103;border-radius:22px;background:url(couple.png) center/contain no-repeat;
+    box-shadow:0 0 0 1.5px rgba(227,189,109,.75),0 18px 50px rgba(0,0,0,.6);animation:artPop .35s cubic-bezier(.2,.9,.3,1.2)}
+  .art-pic::after{content:'';position:absolute;inset:0}
+  @keyframes artPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+  .art-cap{font-size:.8rem;color:var(--sub)}
+  .art-cap a{color:var(--gold-2);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(227,189,109,.4)}
+  .art-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;cursor:pointer}
+  @media (max-width:360px){.foot .sig{font-size:1.8rem;gap:8px}.sig-heart{width:80px;height:72px}}
 
   /* bottom tab bar */
   .tabbar{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(430px,calc(100% - 28px));
@@ -684,7 +703,7 @@ body.seat-dialog{overflow:hidden}
     </div>
   </section>
 
-  <div class="foot rise"><div class="sig">Akmal &amp; Musfirah</div>We look forward to celebrating with you</div>
+  <div class="foot rise"><div class="sig">Akmal<button type="button" class="sig-heart noshare" id="artOpen" aria-label="View our picture"><span></span></button>Musfirah</div>We look forward to celebrating with you</div>
 </div>
 
 <!-- ============ VENUE PAGE ============ -->
@@ -986,6 +1005,12 @@ body.seat-dialog{overflow:hidden}
 </div>
 
 <!-- Lightbox -->
+<!-- Couple art pop-up -->
+<div class="art noshare" id="art" role="dialog" aria-modal="true" aria-label="Akmal &amp; Musfirah" aria-hidden="true">
+  <button class="art-x" id="artX" type="button" aria-label="Close">×</button>
+  <div class="art-pic" role="img" aria-label="Illustration of Akmal &amp; Musfirah"></div>
+  <div class="art-cap">Art by <a href="https://vgen.co/Zeroart" target="_blank" rel="noopener">Zeroart</a></div>
+</div>
 <div class="lb" id="lb" aria-hidden="true">
   <div class="lb-bar">
     <button type="button" id="zIn" aria-label="Zoom in">+</button>
@@ -1833,6 +1858,22 @@ THE SOFTWARE.
       if(window.mfDress&&mfDress.family) mfDress.family();
     }catch(e){ try{localStorage.removeItem(SK);}catch(_){} }   // wrong/old key: stay hidden
   })();
+})();
+
+/* ================= Couple art pop-up (view only) ================= */
+(function(){
+  const art=document.getElementById('art'), btn=document.getElementById('artOpen'); if(!art||!btn) return;
+  const open=()=>{ art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+  const close=()=>{ art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
+  // load the picture only when the guest scrolls near the footer
+  const load=()=>btn.classList.add('ld');
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ load(); io.disconnect(); } },{rootMargin:'400px'}); io.observe(btn); } else load();
+  btn.addEventListener('click',open);
+  document.getElementById('artX').addEventListener('click',close);
+  art.addEventListener('click',e=>{ if(e.target===art) close(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&art.classList.contains('open')) close(); });
+  // no right-click / long-press save, no dragging the picture out
+  [art,btn].forEach(el=>{ el.addEventListener('contextmenu',e=>{ if(!e.target.closest('a')) e.preventDefault(); }); el.addEventListener('dragstart',e=>e.preventDefault()); });
 })();
 
 /* ================= AI assistant ================= */
