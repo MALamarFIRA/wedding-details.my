@@ -1,6 +1,6 @@
 /* #MALamarFIRA SuperApp: lets the site install to the Home Screen and open even with weak signal.
    After changing index.html, bump VERSION so guests get the update. */
-const VERSION = 'malamarfira-v3';
+const VERSION = 'malamarfira-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
