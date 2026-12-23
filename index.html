@@ -1870,15 +1870,15 @@ THE SOFTWARE.
   const hearts=[...document.querySelectorAll('.sig-heart')], av=document.getElementById('avBtn'); if(!art) return;
   const ART={
     couple:{src:'couple.png',ratio:'2048/1103',label:'Illustration of Akmal & Musfirah',cap:'Art by <a href="https://vgen.co/Zeroart" target="_blank" rel="noopener">Zeroart</a>'},
-    momoleia:{src:'avatar-momoleia.png',ratio:'1/1',label:'Momoleia',cap:'<span class="vt">Momoleia</span>Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'},
-    krisen:{src:'avatar-krisen.png',ratio:'1/1',label:'Krisen Mirai',cap:'<span class="vt">Krisen Mirai</span>Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'}
+    momoleia:{src:'avatar-momoleia.png',ratio:'1/1',label:'Avatar picture',cap:'Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'},
+    krisen:{src:'avatar-krisen.png',ratio:'1/1',label:'Avatar picture',cap:'Art by <a href="https://vgen.co/jojo_inai" target="_blank" rel="noopener">jojo_inai</a>'}
   };
   const open=key=>{ const a=ART[typeof key==='string'&&ART[key]?key:'couple'];
     pic.style.backgroundImage='url('+a.src+')'; pic.style.aspectRatio=a.ratio; pic.style.width=a.ratio==='1/1'?'min(100%,380px)':''; pic.setAttribute('aria-label',a.label); cap.innerHTML=a.cap;
     art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
   const close=()=>{ art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
   // top-bar avatar: a random one of the two pictures each visit
-  if(av){ const k=Math.random()<.5?'momoleia':'krisen'; av.dataset.k=k; av.style.backgroundImage='url('+ART[k].src+')'; av.classList.add('pic'); av.setAttribute('aria-label','View '+ART[k].label+' picture');
+  if(av){ const k=Math.random()<.5?'momoleia':'krisen'; av.dataset.k=k; av.style.backgroundImage='url('+ART[k].src+')'; av.classList.add('pic'); av.setAttribute('aria-label','View picture');
     av.addEventListener('click',()=>open(k)); }
   // load the couple picture only when a heart comes near the screen
   const loadAll=()=>hearts.forEach(h=>h.classList.add('ld'));
