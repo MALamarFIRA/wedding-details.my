@@ -233,6 +233,7 @@
   .pg-toast{position:absolute;left:50%;top:76px;transform:translate(-50%,-8px);opacity:0;padding:7px 12px;border-radius:10px;background:rgba(30,10,18,.9);border:1px solid rgba(255,255,255,.2);font-size:.74rem;max-width:88%;text-align:center;transition:.3s;pointer-events:none}
   .pg-toast.on{opacity:1;transform:translate(-50%,0)}
   .gb-ctrl{flex:none;position:relative;height:186px;margin-top:14px}
+  .pg .gb,.pg .gb *{touch-action:none}
   .pg,.pg .gb,.pg .gb *{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .pg .gb button:focus,.pg .gb-pad:focus{outline:none}
   .pg .pg-form input,.pg .pg-form textarea{-webkit-user-select:text;user-select:text}
@@ -1659,6 +1660,15 @@ THE SOFTWARE.
     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
     g.setIndex(idx); g.computeVertexNormals(); return mesh(g,c);
   }
+  // a thin solid plate from a polygon (fan from the first point), used for shirt-collar points
+  function flap(c,pts,t){
+    const g=new T.BufferGeometry(),pos=[],idx=[],n=pts.length;
+    for(const k of [1,-1])pts.forEach(([x,y,z])=>pos.push(x,y,z+k*t/2));
+    for(let i=1;i<n-1;i++){ idx.push(0,i,i+1); idx.push(n,n+i+1,n+i); }
+    for(let i=0;i<n;i++){ const j=(i+1)%n; idx.push(i,n+i,j, j,n+i,n+j); }
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+    const m=mesh(g,c); m.material.side=T.DoubleSide; return m;
+  }
   function cord(c,r,...points){
     mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),28,r,8),c);
   }
@@ -1801,7 +1811,10 @@ THE SOFTWARE.
     }
     if(['shirt','long','short','batik'].includes(t)){
       const collar=new T.Color(c.top).lerp(new T.Color('#ffffff'),.17);
-      for(const s of [-1,1])loft('#'+collar.getHexString(),[[3.846,.004,.004,s*.158,.36],[4.035,.119,.049,s*.129,.297],[4.205,.06,.044,s*.171,.166]]);
+      const cc='#'+collar.getHexString();
+      loft(cc,[[4.13,.206,.198],[4.3,.194,.186]]);                       // collar stand around the neck
+      loft(cc,[[4.19,.275,.24],[4.255,.24,.215],[4.31,.205,.195]]);       // fold that sits on the shoulders
+      for(const s of [-1,1])flap(cc,[[s*.016,4.285,.222],[s*.125,4.31,.165],[s*.19,4.19,.21],[s*.3,4.045,.262],[s*.145,3.915,.34]],.022);  // pointed front flaps with a V gap
     }
     if(has('tie')){
       loft(c.tie,[[jacket?3.14:2.713,.001,.002,0,.366],[jacket?3.255:2.84,.111,.026,0,.369],[3.727,.064,.032,0,.378],[3.971,.047,.023,0,.354]]);
@@ -1999,11 +2012,13 @@ THE SOFTWARE.
     });
   }
   const sheetCache=new Map();
+  const sheetOf=new WeakMap();                  // look object -> sheet, so frames don't re-stringify outfits
   function sheet(L){
-    const key=JSON.stringify(L); if(sheetCache.has(key)) return sheetCache.get(key);
+    const hit=sheetOf.get(L); if(hit) return hit;
+    const key=JSON.stringify(L); if(sheetCache.has(key)){ const c=sheetCache.get(key); sheetOf.set(L,c); return c; }
     const cv=document.createElement('canvas'); cv.width=48; cv.height=72; const g=cv.getContext('2d');
     DIRS.forEach((d,r)=>{ for(let f=0;f<3;f++) g.drawImage(charFrame(L,d,f),f*16,r*24); });
-    sheetCache.set(key,cv); return cv;
+    sheetCache.set(key,cv); sheetOf.set(L,cv); return cv;
   }
   function cleanLook(l){
     l=l||{}; const c=(v,d)=>hexOk(v)?v:d;
@@ -2264,11 +2279,22 @@ THE SOFTWARE.
     else ctx.drawImage(sh,a.frame*16,row*24,16,24,X,Y,16*scale,24*scale);
     return {x:SX(a.x),y:Y};
   }
+  const tagCache=new Map();                       // each name tag rendered once (with its sub-pixel offset), then copied
+  if(document.fonts) document.fonts.addEventListener('loadingdone',()=>tagCache.clear());
   function tag(x,y,text,me){
-    ctx.font=`700 ${Math.round(10*DPR)}px "Plus Jakarta Sans",system-ui,sans-serif`; ctx.textAlign='center';
-    const w=ctx.measureText(text).width+10*DPR, h=15*DPR, X=x-w/2, Y=y-h-3*DPR;
-    ctx.fillStyle=me?'rgba(246,220,160,.96)':'rgba(30,10,18,.75)'; ctx.beginPath(); ctx.roundRect(X,Y,w,h,7*DPR); ctx.fill();
-    ctx.fillStyle=me?'#2b0a12':'#fff3e6'; ctx.fillText(text,x,Y+10.8*DPR);
+    const key=text+'|'+(me?1:0)+'|'+DPR+'|'+(x%1)+'|'+(y%1);
+    let c=tagCache.get(key);
+    if(!c){
+      const font=`700 ${Math.round(10*DPR)}px "Plus Jakarta Sans",system-ui,sans-serif`;
+      ctx.font=font; const w=ctx.measureText(text).width+10*DPR, h=15*DPR, X=x-w/2, Y=y-h-3*DPR;
+      const ox=Math.floor(X), oy=Math.floor(Y);
+      c=document.createElement('canvas'); c.width=Math.ceil(X+w)-ox+1; c.height=Math.ceil(Y+h)-oy+1; c._dx=ox-x; c._dy=oy-y;
+      const g=c.getContext('2d'); g.translate(-ox,-oy); g.font=font; g.textAlign='center';
+      g.fillStyle=me?'rgba(246,220,160,.96)':'rgba(30,10,18,.75)'; g.beginPath(); g.roundRect(X,Y,w,h,7*DPR); g.fill();
+      g.fillStyle=me?'#2b0a12':'#fff3e6'; g.fillText(text,x,Y+10.8*DPR);
+      if(tagCache.size>300) tagCache.clear(); tagCache.set(key,c);
+    }
+    ctx.drawImage(c,x+c._dx,y+c._dy);
   }
   // the sea at sunset: warm colours near the sun, glittering path of light
   function drawSea(vw,vh){
@@ -2298,6 +2324,7 @@ THE SOFTWARE.
       ctx.fillStyle='#fff1c4'; ctx.beginPath(); ctx.arc(sx,sy,7*scale,0,7); ctx.fill();
     }
   }
+  const hud={zo:-1,pt:null}, zoneEl=$('#pgZone'), promptEl=$('#pgPrompt');
   function frame(now){
     const dt=Math.min(.05,(now-last)/1000||0); last=now; t+=dt;
     // ----- update -----
@@ -2353,8 +2380,8 @@ THE SOFTWARE.
     // ----- HUD text -----
     const z=ZONES.find(z=>z.test(player.x,player.y)).name;
     if(z!==zoneName){ zoneName=z; zoneT=2.6; $('#pgZone').textContent='📍 '+z; }
-    zoneT-=dt; $('#pgZone').style.opacity=zoneT>0?Math.min(1,zoneT):0;
-    $('#pgPrompt').textContent=prompt&&!dialog&&!golf?'Ⓐ '+prompt.label:'';
+    zoneT-=dt; const zo=zoneT>0?Math.min(1,zoneT):0; if(zo!==hud.zo){ hud.zo=zo; zoneEl.style.opacity=zo; }   // touch the page only on change
+    const pt=prompt&&!dialog&&!golf?'Ⓐ '+prompt.label:''; if(pt!==hud.pt){ hud.pt=pt; promptEl.textContent=pt; }
     raf=requestAnimationFrame(frame);
   }
 
@@ -2432,9 +2459,10 @@ THE SOFTWARE.
   pad.addEventListener('pointerup',padUp); pad.addEventListener('pointercancel',padUp); pad.addEventListener('lostpointercapture',padUp);
   const press=(id,fn)=>{ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('down'); fn(); }); const up=()=>b.classList.remove('down'); b.addEventListener('pointerup',up); b.addEventListener('pointerleave',up); };
   press('#pgA',pressA); press('#pgB',pressB);
-  $('#pgStart').addEventListener('click',()=>close());
-  $('#pgSelect').addEventListener('click',()=>{ cancelAnimationFrame(raf); closeDialog(); golf=null; $('#pgForm').hidden=false; preview(); });
-  $('#pgDlg').addEventListener('click',closeDialog);
+  const sysBtn=(id,fn)=>{ const b=$(id); b.addEventListener('pointerup',e=>{ e.preventDefault(); fn(); }); b.addEventListener('click',e=>{ if(e.detail===0) fn(); }); };
+  sysBtn('#pgStart',()=>close());
+  sysBtn('#pgSelect',()=>{ cancelAnimationFrame(raf); closeDialog(); golf=null; $('#pgForm').hidden=false; preview(); });
+  $('#pgDlg').addEventListener('pointerup',closeDialog);
   const keyOn=e=>{
     if(ov.hidden||!$('#pgForm').hidden) return;
     const k=e.key.length===1?e.key.toLowerCase():e.key, down=e.type==='keydown';
@@ -2446,6 +2474,12 @@ THE SOFTWARE.
   addEventListener('keydown',keyOn); addEventListener('keyup',keyOn);
   addEventListener('resize',()=>{ if(!ov.hidden) resize(); });
   ov.addEventListener('contextmenu',e=>e.preventDefault()); ov.querySelector('.gb').addEventListener('selectstart',e=>e.preventDefault());
+  // no double-tap zoom or pinch zoom while playing (iOS ignores touch-action on quick taps, so stop the touch itself)
+  const gbEl=ov.querySelector('.gb');
+  gbEl.addEventListener('touchstart',e=>{ if(e.touches.length>1||e.target.closest('button,.gb-pad,canvas,.gb-ctrl')) e.preventDefault(); },{passive:false});
+  gbEl.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  ov.addEventListener('dblclick',e=>e.preventDefault());
+  ['gesturestart','gesturechange'].forEach(n=>ov.addEventListener(n,e=>e.preventDefault()));
 
   /* ================= wishes: load & save ================= */
   let myId=''; try{ myId=localStorage.getItem('mf_game_id')||''; }catch(e){}
