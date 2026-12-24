@@ -222,6 +222,8 @@
   .gb-screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#12050a;box-shadow:inset 0 0 0 2px #120a10}
   #pgCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
   .pg-top{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;pointer-events:none}
+  .pg-music{pointer-events:auto;cursor:pointer;color:#fff7ec;font-family:inherit;font-weight:700}
+  .pg-music.off{opacity:.6;text-decoration:line-through}
   .pg-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:rgba(30,10,18,.75);border:1px solid rgba(255,255,255,.18);font-size:.7rem;font-weight:700}
   .pg-zone{position:absolute;left:50%;top:40px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(246,220,160,.95);color:#2b0a12;font-weight:800;font-size:.75rem;white-space:nowrap;pointer-events:none;transition:opacity .3s}
   .pg-prompt{position:absolute;right:8px;bottom:8px;padding:5px 10px;border-radius:10px;background:rgba(30,10,18,.82);font-size:.72rem;font-weight:700;pointer-events:none}
@@ -1093,7 +1095,7 @@ body.seat-dialog{overflow:hidden}
   <div class="gb">
     <div class="gb-bezel"><div class="gb-screen">
       <canvas id="pgCanvas" aria-label="Pixel Miri. Use the D-pad to walk and A to talk, read or play."></canvas>
-      <div class="pg-top"><span class="pg-chip">💌 <span id="pgCount">0</span> wishes</span></div>
+      <div class="pg-top"><span class="pg-chip">💌 <span id="pgCount">0</span> wishes</span><button class="pg-chip pg-music" id="pgMusic" type="button" aria-label="Music: on" aria-pressed="true">🎵 Music</button></div>
       <div class="pg-zone" id="pgZone" style="opacity:0"></div>
       <div class="pg-toast" id="pgToast" role="status"></div>
       <div class="pg-prompt" id="pgPrompt"></div>
@@ -2566,6 +2568,7 @@ THE SOFTWARE.
       else if(Math.hypot(a.x-player.x,a.y-player.y)<5) tag(x,y,a.name+' 💌',false);
     });
     if(near&&!dialog) wishBubble(near[0],near[1]-18*DPR,near[2]);
+    music.setBeach(Math.max(0,Math.min(1,(17-player.x)/9)));
     // ----- sunset glow over the beach -----
     const warm=Math.max(0,Math.min(1,(18-player.x)/8));
     if(warm>0){ const gr=ctx.createLinearGradient(0,0,cv.width,0); gr.addColorStop(0,`rgba(255,120,70,${.28*warm})`); gr.addColorStop(.6,`rgba(255,170,110,${.12*warm})`); gr.addColorStop(1,'rgba(120,60,140,0)');
@@ -2718,11 +2721,105 @@ THE SOFTWARE.
   const viewCv=$('#pgViewCv'), sunsetView=makeSunsetScene(viewCv,false);
   let watching=false;
   function watchSunset(){
-    watching=true; $('#pgView').hidden=false;
+    watching=true; music.duck(true); $('#pgView').hidden=false;
     viewCv.width=Math.round(viewCv.clientWidth*DPR); viewCv.height=Math.round(viewCv.clientHeight*DPR);
     sunsetView.start(); say('Tanjong Lobang','The sun melts into the South China Sea… a perfect evening in Miri 🌅');
   }
-  function stopWatching(){ if(!watching) return; watching=false; sunsetView.stop(); $('#pgView').hidden=true; }
+  function stopWatching(){ if(!watching) return; watching=false; music.duck(false); sunsetView.stop(); $('#pgView').hidden=true; }
+
+  /* ================= Music: an original, generated chiptune loop + sea waves (Web Audio, no files) ================= */
+  // 84 bpm, D major pentatonic, 8 bars: a plucked sape-like lead, soft pads, triangle bass, bells, shaker; waves near the beach.
+  const music=(()=>{
+    let ctx=null, master, bus, delay, waveG, noiseBuf, pulseWave, timer=0, step=0, loop=0, nextT=0, playing=false, beach=0, duckOn=false;
+    let on=true; try{ on=localStorage.getItem('mf_game_music')!=='off'; }catch(e){}
+    const BPM=84, E8=60/BPM/2, mtof=m=>440*Math.pow(2,(m-69)/12);
+    const CH=[[62,66,69,73],[59,62,66,69],[59,62,67,71],[61,64,69,71],[62,66,69,73],[61,66,69,73],[59,62,67,71],[61,64,67,69]];
+    const BASS=[50,47,43,45,50,42,43,45];
+    const MEL=[[69,0,74,0,71,69,66,0],[71,0,69,66,64,0,62,0],[66,0,69,71,74,0,71,0],[69,0,0,0,64,66,69,0],
+               [74,0,76,74,71,0,69,0],[66,69,71,0,69,66,64,0],[62,0,64,66,69,0,71,74],[76,0,74,0,69,0,0,0]];
+    function init(){
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+      ctx=new AC();
+      const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=3; comp.connect(ctx.destination);
+      master=ctx.createGain(); master.gain.value=0; master.connect(comp);
+      bus=ctx.createGain(); bus.gain.value=1; bus.connect(master);                 // music (ducked while watching the sunset)
+      delay=ctx.createDelay(1); delay.delayTime.value=E8*1.5;
+      const fb=ctx.createGain(), wet=ctx.createGain(); fb.gain.value=.3; wet.gain.value=.25;
+      const dl=ctx.createBiquadFilter(); dl.type='lowpass'; dl.frequency.value=2200;
+      delay.connect(dl); dl.connect(fb); fb.connect(delay); dl.connect(wet); wet.connect(bus);
+      noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+      const n=32, re=new Float32Array(n), im=new Float32Array(n); for(let k=1;k<n;k++) re[k]=2/(k*Math.PI)*Math.sin(k*Math.PI*.25);   // 25% pulse
+      pulseWave=ctx.createPeriodicWave(re,im);
+      // sea: looping noise, low-passed, swelling slowly
+      const src=ctx.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
+      const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=650;
+      const swell=ctx.createGain(); swell.gain.value=.5; const lfo=ctx.createOscillator(); lfo.frequency.value=.11; const lfoG=ctx.createGain(); lfoG.gain.value=.45;
+      lfo.connect(lfoG); lfoG.connect(swell.gain); lfo.start();
+      waveG=ctx.createGain(); waveG.gain.value=0;
+      src.connect(lp); lp.connect(swell); swell.connect(waveG); waveG.connect(master); src.start();
+      return true;
+    }
+    const env=(g,t,a,peak,dec)=>{ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+dec); };
+    function pluck(m,t,len,vel){                                   // sape-like: bright attack, quick fade, a little echo
+      const o1=ctx.createOscillator(), o2=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+      o1.type='sawtooth'; o2.setPeriodicWave(pulseWave); o1.frequency.value=mtof(m); o2.frequency.value=mtof(m)*1.003;
+      f.type='lowpass'; f.Q.value=4; f.frequency.setValueAtTime(3200,t); f.frequency.exponentialRampToValueAtTime(700,t+.25);
+      env(g,t,.004,vel,len+.5); o1.connect(f); o2.connect(f); f.connect(g); g.connect(bus); g.connect(delay);
+      o1.start(t); o2.start(t); o1.stop(t+len+.6); o2.stop(t+len+.6);
+    }
+    function pad(ch,t,len){
+      const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1100; f.connect(bus);
+      ch.forEach((m,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=mtof(m); o.detune.value=(i%2?6:-6);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.022,t+.5); g.gain.setValueAtTime(.022,t+len-.3); g.gain.linearRampToValueAtTime(0,t+len+.4);
+        o.connect(g); g.connect(f); o.start(t); o.stop(t+len+.5); });
+    }
+    function bass(m,t,len){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=mtof(m); env(g,t,.01,.13,len); o.connect(g); g.connect(bus); o.start(t); o.stop(t+len+.1); }
+    function bell(m,t,vel=.035){
+      [[1,vel],[2.76,vel*.35],[5.4,vel*.12]].forEach(([r,v])=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=mtof(m)*r; env(g,t,.003,v,1.4/r); o.connect(g); g.connect(bus); g.connect(delay); o.start(t); o.stop(t+1.6); });
+    }
+    function shaker(t,v){ const s=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=noiseBuf; f.type='highpass'; f.frequency.value=7000; env(g,t,.002,v,.06); s.connect(f); f.connect(g); g.connect(bus); s.start(t,Math.random()); s.stop(t+.1); }
+    function kick(t){ const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(45,t+.14); env(g,t,.003,.16,.22); o.connect(g); g.connect(bus); o.start(t); o.stop(t+.3); }
+    function play(s,t){
+      const bar=s>>3, e=s&7, breakdown=loop%4===3;
+      if(e===0){ pad(CH[bar],t,E8*8); bass(BASS[bar],t,E8*3); kick(t); }
+      if(e===5) bass(BASS[bar]+(bar%2?7:12),t,E8*2);
+      if(e===4&&!breakdown) kick(t);
+      shaker(t,e%2?.022:.012);
+      const m=MEL[bar][e];
+      if(m&&!breakdown){ const len=(MEL[bar][e+1]===0||e===7)?E8*2:E8; pluck(m+(loop%2&&bar>=4?12:0),t,len,.06); }
+      if(breakdown&&e%3===0) bell(CH[bar][(e+bar)%4]+12,t,.03);
+      if(!breakdown&&e===6&&bar%2===1) bell(CH[bar][3]+12,t);
+    }
+    function tick(){
+      while(nextT<ctx.currentTime+.25){
+        play(step,nextT+(step%2?E8*.1:0));                         // a light swing on the off-beats
+        nextT+=E8; step=(step+1)%64; if(step===0) loop++;
+      }
+    }
+    function run(){ if(!ctx||!on||!playing) return; if(ctx.state!=='running') ctx.resume();
+      if(!timer){ nextT=ctx.currentTime+.08; timer=setInterval(tick,30); tick(); }
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.55,ctx.currentTime,.6); }
+    function halt(){ if(!ctx) return; clearInterval(timer); timer=0; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0,ctx.currentTime,.08);
+      setTimeout(()=>{ if(!timer&&ctx.state==='running') ctx.suspend(); },400); }
+    return {
+      get on(){ return on; },
+      unlock(){ if(!ctx&&on&&!init()) return; if(ctx&&ctx.state!=='running') ctx.resume(); },      // must run inside a tap
+      play(){ playing=true; run(); },
+      pause(){ playing=false; halt(); },
+      toggle(){ on=!on; try{ localStorage.setItem('mf_game_music',on?'on':'off'); }catch(e){} if(on){ if(!ctx) init(); run(); } else halt(); return on; },
+      setBeach(v){ v=Math.round(v*20)/20; if(!ctx||v===beach) return; beach=v; waveG.gain.setTargetAtTime(v*(duckOn?.5:.32),ctx.currentTime,.5); },
+      duck(d){ duckOn=d; if(!ctx) return; bus.gain.setTargetAtTime(d?.55:1,ctx.currentTime,.4); waveG.gain.setTargetAtTime((d?Math.max(beach,.8)*.5:beach*.32),ctx.currentTime,.5); },
+      jingle(){ if(!ctx||!on||!timer) return; const t=ctx.currentTime+.05; [74,78,81,86].forEach((m,i)=>bell(m,t+i*.09,.06)); },
+      _state:()=>({ctx:ctx&&ctx.state,timer:!!timer,on,step,loop}),
+      _fill:(sec)=>{ if(!ctx) init(); master.gain.value=.55; nextT=0; while(nextT<sec){ play(step,nextT+(step%2?E8*.1:0)); nextT+=E8; step=(step+1)%64; if(step===0) loop++; } return ctx; }
+    };
+  })();
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) music.pause(); else if(!ov.hidden&&$('#pgForm').hidden) music.play(); });
+  const musicBtn=$('#pgMusic');
+  function setMusic(v){ musicBtn.classList.toggle('off',!v); musicBtn.textContent=v?'🎵 Music':'🔇 Music'; musicBtn.setAttribute('aria-pressed',v); musicBtn.setAttribute('aria-label','Music: '+(v?'on':'off')); }
+  setMusic(music.on);
+  musicBtn.addEventListener('pointerup',e=>{ e.preventDefault(); e.stopPropagation(); music.unlock(); setMusic(music.toggle()); });
+  musicBtn.addEventListener('click',e=>{ if(e.detail===0){ music.unlock(); setMusic(music.toggle()); } });
 
   /* ================= interactions ================= */
   const TEE={x:39,y:30.6}, HOLE={x:43.1,y:22.1};
@@ -2765,7 +2862,7 @@ THE SOFTWARE.
       if(b.k>=1){
         golf.phase='done';
         const d=Math.hypot(b.x-HOLE.x,b.y-HOLE.y);
-        if(d<.45){ holes++; b.x=HOLE.x; b.y=HOLE.y; b.z=-3; say('Hole in one! ⛳','Amazing shot! Holes in one: '+holes+'. Tap Ⓐ to close, then Ⓐ again to play another.'); }
+        if(d<.45){ holes++; music.jingle(); b.x=HOLE.x; b.y=HOLE.y; b.z=-3; say('Hole in one! ⛳','Amazing shot! Holes in one: '+holes+'. Tap Ⓐ to close, then Ⓐ again to play another.'); }
         else say(d<1.5?'So close! 😮':'Nice swing!','The ball stopped '+d.toFixed(1)+' m from the hole. Stop the bar in the gold zone for a hole in one.');
       }
     }
@@ -2807,6 +2904,7 @@ THE SOFTWARE.
     if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){ keys[k]=down; e.preventDefault(); }
     if(down&&!e.repeat&&(k==='z'||k==='Enter'||k===' ')){ e.preventDefault(); pressA(); }
     if(down&&!e.repeat&&k==='x'){ pressB(); }
+    if(down&&!e.repeat&&k==='m'){ setMusic(music.toggle()); }
     if(down&&k==='Escape'){ if(dialog||golf) pressB(); else close(); }
   };
   addEventListener('keydown',keyOn); addEventListener('keyup',keyOn);
@@ -2849,14 +2947,16 @@ THE SOFTWARE.
     $('#pgName').value=saved.name||''; $('#pgWish').value=saved.wish||''; $('#pgLen').textContent=$('#pgWish').value.length+'/200';
     $('#pgForm').hidden=false; $('#pgMsg').textContent=''; preview(); resize(); loadWishes(); titleScene.start();
   }
-  function close(){ ov.hidden=true; document.body.style.overflow=''; cancelAnimationFrame(raf); titleScene.stop(); clearInterval(pollT); keys={}; padUp(); closeDialog(); golf=null; }
+  function close(){ ov.hidden=true; document.body.style.overflow=''; cancelAnimationFrame(raf); titleScene.stop(); music.pause(); clearInterval(pollT); keys={}; padUp(); closeDialog(); golf=null; }
   function start(){
     player.look=currentLook(); $('#pgForm').hidden=true; titleScene.stop(); resize(); last=performance.now();
     cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
     clearInterval(pollT); pollT=setInterval(loadWishes,60000);
+    music.play();
   }
   $('#pgWish').addEventListener('input',e=>$('#pgLen').textContent=e.target.value.length+'/200');
   $('#pgGo').addEventListener('click',async()=>{
+    music.unlock();                                   // browsers only allow sound to start from a tap
     const name=$('#pgName').value.replace(/\s+/g,' ').trim(), wish=$('#pgWish').value.replace(/\s+/g,' ').trim(), msg=$('#pgMsg');
     if(name.length<2){ msg.textContent='Please write your name 🙂'; $('#pgName').focus(); return; }
     if(wish.length<2){ msg.textContent='Please write a wish for Akmal & Musfirah 💌'; $('#pgWish').focus(); return; }
@@ -2870,11 +2970,11 @@ THE SOFTWARE.
     }
     btn.disabled=false; start();
   });
-  $('#pgSkip').addEventListener('click',()=>{ player.name=$('#pgName').value.trim()||'You'; start(); });
+  $('#pgSkip').addEventListener('click',()=>{ music.unlock(); player.name=$('#pgName').value.trim()||'You'; start(); });
   $('#pgFormClose').addEventListener('click',close);
   function toast(text){ const el=$('#pgToast'); el.textContent=text; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
   const btn=document.getElementById('playBtn'); if(btn) btn.addEventListener('click',open);
-  window.mfGame={open,close,_state:()=>({player,npcs,cats,golf,prompt,dialog,holes}),_a:pressA,_b:pressB};
+  window.mfGame={open,close,_state:()=>({player,npcs,cats,golf,prompt,dialog,holes}),_a:pressA,_b:pressB,_music:()=>music._state()};
 })();
 
 /* ================= Save the date ================= */
