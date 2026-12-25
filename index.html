@@ -255,6 +255,8 @@
   .gb-sys{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:26px}
   .gb-sys button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 2px;background:none;border:0;color:rgba(246,220,160,.8);font:800 .58rem 'Space Grotesk',sans-serif;letter-spacing:.14em;cursor:pointer}
   .gb-sys button::before{content:'';width:40px;height:10px;border-radius:99px;background:#241018;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 2px 0 #12060b;transform:rotate(-16deg)}
+  .gb-sys button.on{color:#ffe7a0}
+  .gb-sys button.on::before{background:linear-gradient(180deg,#ffe7a0,#e3bd6d);box-shadow:0 0 8px rgba(255,214,120,.7),0 2px 0 #6b4a1e}
   .gb-sys button:active::before{transform:rotate(-16deg) translateY(1px);box-shadow:inset 0 2px 0 rgba(255,255,255,.08)}
   .gb-help{position:absolute;left:0;right:0;top:-4px;text-align:center;font-size:.6rem;color:rgba(246,220,160,.55);pointer-events:none}
   .pg-form{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(120% 90% at 50% 0%,#5b1024,#12050a 70%);overflow:auto}
@@ -1105,8 +1107,8 @@ body.seat-dialog{overflow:hidden}
     <div class="gb-ctrl">
       <div class="gb-pad" id="pgPad" aria-label="Direction pad"><i class="h"></i><i class="v"></i><i class="c"></i><b class="bu">▲</b><b class="bd">▼</b><b class="bl">◀</b><b class="br">▶</b></div>
       <div class="gb-ab"><button id="pgB" type="button" aria-label="B: back">B</button><button id="pgA" type="button" aria-label="A: talk, read or play">A</button></div>
-      <div class="gb-help">Ⓐ talk · read · play &nbsp;·&nbsp; Ⓑ back &nbsp;·&nbsp; hold Ⓑ to run</div>
-      <div class="gb-sys"><button id="pgSelect" type="button" aria-label="Select: edit my wish">SELECT</button><button id="pgStart" type="button" aria-label="Start: exit game">EXIT</button></div>
+      <div class="gb-help">Ⓐ talk · read · play &nbsp;·&nbsp; Ⓑ back &nbsp;·&nbsp; RUN on/off</div>
+      <div class="gb-sys"><button id="pgSelect" type="button" aria-label="Select: edit my wish">SELECT</button><button id="pgRun" type="button" aria-pressed="false" aria-label="Run: off">RUN</button><button id="pgStart" type="button" aria-label="Start: exit game">EXIT</button></div>
     </div>
   </div>
   <div class="pg-form" id="pgForm">
@@ -2614,7 +2616,7 @@ THE SOFTWARE.
     if(kx||ky){ vx=kx; vy=ky; }
     const m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; }
     const want=(vx||vy)&&!dialog&&!golf;
-    const run=want&&(keys.run||bHeld)&&!watching;   // hold B (or Shift) to run
+    const run=want&&runOn&&!watching;               // RUN button switches between walking and running
     const top=run?4.4:2.4, cur=player.v||1;
     player.v=want?(cur<top?Math.min(top,cur+dt*(run?7:8)):Math.max(top,cur-dt*6)):0;   // ease up to a run, ease back down to a walk
     player.running=run&&player.v>3;
@@ -3155,25 +3157,29 @@ THE SOFTWARE.
   pad.addEventListener('pointerup',padUp); pad.addEventListener('pointercancel',padUp); pad.addEventListener('lostpointercapture',padUp);
   const press=(id,fn)=>{ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('down'); fn(); }); const up=()=>b.classList.remove('down'); b.addEventListener('pointerup',up); b.addEventListener('pointerleave',up); };
   press('#pgA',pressA); press('#pgB',pressB);
-  const bBtn=$('#pgB'); let bHeld=false;
-  bBtn.addEventListener('pointerdown',()=>{ bHeld=true; });
-  ['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(n=>bBtn.addEventListener(n,()=>{ bHeld=false; }));
+  let runOn=false; try{ runOn=localStorage.getItem('mf_game_run')==='on'; }catch(e){}
+  const runBtn=$('#pgRun');
+  function setRun(v,announce){ runOn=v; runBtn.classList.toggle('on',v); runBtn.setAttribute('aria-pressed',v); runBtn.setAttribute('aria-label','Run: '+(v?'on':'off'));
+    try{ localStorage.setItem('mf_game_run',v?'on':'off'); }catch(e){}
+    if(announce){ music.sfx.blip(); toast(v?'🏃 Running on':'🚶 Walking'); } }
+  setRun(runOn,false);
   const sysBtn=(id,fn)=>{ const b=$(id); b.addEventListener('pointerup',e=>{ e.preventDefault(); fn(); }); b.addEventListener('click',e=>{ if(e.detail===0) fn(); }); };
   sysBtn('#pgStart',()=>close());
+  sysBtn('#pgRun',()=>setRun(!runOn,true));
   sysBtn('#pgSelect',()=>{ cancelAnimationFrame(raf); closeDialog(); golf=null; $('#pgForm').hidden=false; preview(); titleScene.start(); });
   $('#pgDlg').addEventListener('pointerup',closeDialog);
   const keyOn=e=>{
     if(ov.hidden||!$('#pgForm').hidden) return;
     const k=e.key.length===1?e.key.toLowerCase():e.key, down=e.type==='keydown';
     if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d'].includes(k)){ keys[k]=down; e.preventDefault(); }
-    if(k==='Shift'||k==='x') keys.run=down;          // hold Shift (or X) to run
+    if(down&&!e.repeat&&(k==='Shift'||k==='r')) setRun(!runOn,true);   // Shift or R switches running on and off
     if(down&&!e.repeat&&(k==='z'||k==='Enter'||k===' ')){ e.preventDefault(); pressA(); }
     if(down&&!e.repeat&&k==='x'){ pressB(); }
     if(down&&!e.repeat&&k==='m'){ cycleSound(); }
     if(down&&k==='Escape'){ if(dialog||golf) pressB(); else close(); }
   };
   addEventListener('keydown',keyOn); addEventListener('keyup',keyOn);
-  addEventListener('blur',()=>{ keys={}; bHeld=false; });
+  addEventListener('blur',()=>{ keys={}; });
   addEventListener('resize',()=>{ if(!ov.hidden) resize(); });
   ov.addEventListener('contextmenu',e=>e.preventDefault()); ov.querySelector('.gb').addEventListener('selectstart',e=>e.preventDefault());
   // no double-tap zoom or pinch zoom while playing (iOS ignores touch-action on quick taps, so stop the touch itself)
