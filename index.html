@@ -246,11 +246,11 @@
   .gb-pad b{position:absolute;color:rgba(246,220,160,.5);font-size:12px;line-height:1}
   .gb-pad .bu{left:56px;top:8px}.gb-pad .bd{left:56px;bottom:8px}.gb-pad .bl{left:8px;top:55px}.gb-pad .br{right:8px;top:55px}
   .gb-pad[data-dir*="u"] .bu,.gb-pad[data-dir*="d"] .bd,.gb-pad[data-dir*="l"] .bl,.gb-pad[data-dir*="r"] .br{color:#f6dca0}
-  .gb-ab{position:absolute;right:4px;top:24px;width:150px;height:96px;transform:rotate(-22deg)}
+  .gb-ab{position:absolute;right:6px;top:43px;width:140px;height:62px}
   .gb-ab button{position:absolute;width:58px;height:58px;border-radius:50%;border:0;font:800 1.05rem 'Space Grotesk',sans-serif;color:#2b0a12;cursor:pointer;touch-action:manipulation;
     background:radial-gradient(circle at 35% 30%,#ffe9b8,#e3bd6d 55%,#b98a3e);box-shadow:0 5px 0 #6b4a1e,inset 0 -3px 0 rgba(0,0,0,.15)}
   .gb-ab button.down{transform:translateY(4px);box-shadow:0 1px 0 #6b4a1e}
-  .gb-ab #pgB{left:0;top:30px}.gb-ab #pgA{right:0;top:0}
+  .gb-ab #pgB{left:0;top:0}.gb-ab #pgA{right:0;top:0}
   .gb-ab span{position:absolute;font-size:.62rem;font-weight:800;color:rgba(246,220,160,.75);letter-spacing:.1em}
   .gb-sys{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:26px}
   .gb-sys button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 2px;background:none;border:0;color:rgba(246,220,160,.8);font:800 .58rem 'Space Grotesk',sans-serif;letter-spacing:.14em;cursor:pointer}
@@ -279,7 +279,7 @@
   .pg-go:disabled{opacity:.6}
   .pg-skip{display:block;margin:10px auto 0;background:none;border:0;color:var(--sub);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer}
   .pg-note{margin:10px 0 0;font-size:.7rem;color:var(--sub);text-align:center}
-  @media (max-height:640px){.gb-ctrl{height:160px}.gb-pad{transform:scale(.85);transform-origin:left top}.gb-ab{transform:rotate(-22deg) scale(.85)}}
+  @media (max-height:640px){.gb-ctrl{height:160px}.gb-pad{transform:scale(.85);transform-origin:left top}.gb-ab{transform:scale(.85);transform-origin:right top;top:36px}}
   .tip.park{background:linear-gradient(135deg,rgba(46,196,128,.16),rgba(46,196,128,.05));border-color:rgba(46,196,128,.35)}
   .tip.park .ti{background:rgba(46,196,128,.22)}
   .tip.park svg{color:#7fe0b0}
@@ -1107,7 +1107,7 @@ body.seat-dialog{overflow:hidden}
     <div class="gb-ctrl">
       <div class="gb-pad" id="pgPad" aria-label="Direction pad"><i class="h"></i><i class="v"></i><i class="c"></i><b class="bu">▲</b><b class="bd">▼</b><b class="bl">◀</b><b class="br">▶</b></div>
       <div class="gb-ab"><button id="pgB" type="button" aria-label="B: back">B</button><button id="pgA" type="button" aria-label="A: talk, read or play">A</button></div>
-      <div class="gb-help">Ⓐ talk · read · play &nbsp;·&nbsp; Ⓑ back &nbsp;·&nbsp; RUN on/off</div>
+      <div class="gb-help">Ⓐ talk · read · play &nbsp;·&nbsp; Ⓑ back</div>
       <div class="gb-sys"><button id="pgSelect" type="button" aria-label="Select: edit my wish">SELECT</button><button id="pgRun" type="button" aria-pressed="false" aria-label="Run: off">RUN</button><button id="pgStart" type="button" aria-label="Start: exit game">EXIT</button></div>
     </div>
   </div>
