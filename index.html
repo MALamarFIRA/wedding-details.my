@@ -2377,7 +2377,7 @@ THE SOFTWARE.
       if(sy){ if(free(a.x,a.y+sy)){ a.y+=sy; moved=true; } else if(!sx) moved=slide(a,'x',sy)||moved; }
     }
     if(Math.abs(vx)>Math.abs(vy)){ a.dir='side'; a.flip=vx<0; } else if(vy){ a.dir=vy<0?'up':'down'; }
-    a.moving=moved; a.anim+=dt*(moved?3.4+speed*1.6:0);   // step rate follows walking speed a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;
+    a.moving=moved; a.anim+=dt*(moved?3.4+speed*1.6:0); a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;   // step rate follows walking speed
     return moved;
   }
   // corner help: walking into the edge of a tree or wall nudges you sideways around it
@@ -2607,14 +2607,14 @@ THE SOFTWARE.
   let lastNear=null;
   const hud={zo:-1,pt:null}, zoneEl=$('#pgZone'), promptEl=$('#pgPrompt');
   function frame(now){
-    const dt=Math.max(0,Math.min(.05,(now-last)/1000||0));   // never negative (a frame's timestamp can precede start) last=now; t+=dt;
+    const dt=Math.max(0,Math.min(.05,(now-last)/1000||0)); last=now; t+=dt;   // never negative (a frame's timestamp can precede start)
     // ----- update -----
     let vx=input.x, vy=input.y;
     const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0), ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
     if(kx||ky){ vx=kx; vy=ky; }
     const m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; }
     const want=(vx||vy)&&!dialog&&!golf;
-    player.v=want?Math.min(2.8,(player.v||1.2)+dt*9):0;                      // brisk walking pace, a quick ease-in
+    player.v=want?Math.min(2.4,(player.v||1)+dt*8):0;                        // a relaxed walking pace, a quick ease-in
     if(want) move(player,vx,vy,dt,player.v); else { player.moving=false; player.frame=0; }
     if(player.moving&&(player.frame===1||player.frame===3)&&player.frame!==player._lf){       // a foot lands: a step sound and a puff
       const sf=surfaceAt(player.x,player.y); music.sfx.step(sf); puff(player.x+(player.frame===1?-.12:.12),player.y,vx,vy,sf); }
