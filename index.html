@@ -2377,7 +2377,7 @@ THE SOFTWARE.
       if(sy){ if(free(a.x,a.y+sy)){ a.y+=sy; moved=true; } else if(!sx) moved=slide(a,'x',sy)||moved; }
     }
     if(Math.abs(vx)>Math.abs(vy)){ a.dir='side'; a.flip=vx<0; } else if(vy){ a.dir=vy<0?'up':'down'; }
-    a.moving=moved; a.anim+=dt*(moved?8:0); a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;
+    a.moving=moved; a.anim+=dt*(moved?3.4+speed*1.6:0);   // step rate follows walking speed a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;
     return moved;
   }
   // corner help: walking into the edge of a tree or wall nudges you sideways around it
@@ -2419,25 +2419,27 @@ THE SOFTWARE.
     if(!a.path||a.pi>=a.path.length) return false;
     const c=a.path[a.pi], cx=c%MW+.5, cy=((c/MW)|0)+.6, dx=cx-a.x, dy=cy-a.y, d=Math.hypot(dx,dy);
     if(d<.08){ a.pi++; return a.pi<a.path.length; }
-    move(a,dx/d,dy/d,dt,Math.min(speed,d/dt));
+    const left=(a.path.length-a.pi-1)+d, tgt=speed*Math.min(1,.45+left*.8);       // speed up gently, slow down as they arrive
+    a.v=(a.v||0)+(tgt-(a.v||0))*Math.min(1,dt*4);
+    move(a,dx/d,dy/d,dt,Math.min(a.v,d/dt));
     a.wd=(a.wd||0)+dt;                              // watchdog: no real progress for 0.7 s means find another way
     if(a.wd>.7){ if(a.wx!==undefined&&Math.hypot(a.x-a.wx,a.y-a.wy)<.12){ a.path=null; a.moving=false; a.frame=0; a.wd=0; return false; } a.wd=0; a.wx=a.x; a.wy=a.y; }
     return true;
   }
-  const idle=a=>{ a.moving=false; a.frame=0; };
+  const idle=a=>{ a.moving=false; a.frame=0; a.v=0; };
   function wander(n,dt,speed,range){
     if(n.follow>0){                                 // a petted cat trots after you, finding its way round things
       n.follow-=dt; const dx=player.x-n.x, dy=player.y-n.y, d=Math.hypot(dx,dy);
       if(d<=1.3){ idle(n); n.path=null; return; }
       n.rp=(n.rp||0)-dt; if(n.rp<=0||!n.path){ n.rp=.45; n.path=pathTo(n,Math.floor(player.x),Math.floor(player.y),80); n.pi=0; }
-      if(!stepPath(n,dt,3.4)) idle(n);
+      if(!stepPath(n,dt,d>4?2.6:1.9)) idle(n);
       return;
     }
     if(n.wait>0){ n.wait-=dt; idle(n); return; }
     if(stepPath(n,dt,speed)) return;
-    if(n.path){ n.path=null; n.wait=1.5+Math.random()*4; idle(n); return; }      // arrived: stand a while
+    if(n.path){ n.path=null; n.wait=3+Math.random()*7; idle(n); return; }        // arrived: stand a good while, as people do
     n.path=randomPath(n,2,Math.round(range*2)); n.pi=0;
-    if(!n.path){ n.wait=1+Math.random()*2; idle(n); }
+    if(!n.path){ n.wait=2+Math.random()*3; idle(n); }
   }
   const CATS=[
     {name:'Oyen',pitch:1.0,col:'#e8964a',stripes:true,at:[24,27.6]},
@@ -2471,7 +2473,7 @@ THE SOFTWARE.
     cpl.greeting=false; if(dP>3.4) greeted=false;
     // the groom leads along the loop
     if(groom.wait>0){ groom.wait-=dt; idle(groom); }
-    else if(!stepPath(groom,dt,1.2)){
+    else if(!stepPath(groom,dt,.95)){
       if(groom.path){ groom.wait=WAY[wi][2]; groom.path=null; idle(groom); }
       else { wi=(wi+1)%WAY.length; const [tx,ty]=WAY[wi]; groom.path=pathTo(groom,tx,ty,400)||randomPath(groom,1,3); groom.pi=0; }
     }
@@ -2484,12 +2486,13 @@ THE SOFTWARE.
     if(dB>5){ bride.x=groom.x; bride.y=groom.y; unstick(bride); bride.path=null; }
     if(free(tx,ty)&&dB<2.4){
       const dx=tx-bride.x, dy=ty-bride.y, d=Math.hypot(dx,dy);
-      if(d>.06) move(bride,dx/d,dy/d,dt,Math.min(d/dt,d>.6?1.8:1.25)); else { idle(bride); if(!groom.moving) bride.dir=groom.dir, bride.flip=groom.flip; }
+      if(d>.4) bride.adj=true; else if(d<.08) bride.adj=false;            // only step when noticeably out of place, no shuffling
+      if(bride.adj) move(bride,dx/d,dy/d,dt,Math.min(d/dt,d>.6?1.25:.95)); else { idle(bride); if(!groom.moving) bride.dir=groom.dir, bride.flip=groom.flip; }
       if(groom.moving){ bride.dir=groom.dir; bride.flip=groom.flip; }
       bride.path=null;
     }else{
       bride.rp=(bride.rp||0)-dt; if(bride.rp<=0||!bride.path){ bride.rp=.4; bride.path=pathTo(bride,Math.floor(groom.x),Math.floor(groom.y),60); bride.pi=0; }
-      if(!stepPath(bride,dt,1.6)) idle(bride);
+      if(!stepPath(bride,dt,1.25)) idle(bride);
     }
     // little hearts float up between them now and then
     heartT-=dt; if(heartT<=0){ heartT=1.1+Math.random()*.8; if(Math.hypot(player.x-mx,player.y-my)<9) fx.push({k:'heart',x:mx,y:my-1.5,t:0,vx:(Math.random()-.5)*.3}); }
@@ -2610,15 +2613,17 @@ THE SOFTWARE.
     const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0), ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
     if(kx||ky){ vx=kx; vy=ky; }
     const m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; }
-    if(!dialog&&!golf) move(player,vx,vy,dt,4); else { player.moving=false; player.frame=0; }
+    const want=(vx||vy)&&!dialog&&!golf;
+    player.v=want?Math.min(2.8,(player.v||1.2)+dt*9):0;                      // brisk walking pace, a quick ease-in
+    if(want) move(player,vx,vy,dt,player.v); else { player.moving=false; player.frame=0; }
     if(player.moving&&(player.frame===1||player.frame===3)&&player.frame!==player._lf){       // a foot lands: a step sound and a puff
       const sf=surfaceAt(player.x,player.y); music.sfx.step(sf); puff(player.x+(player.frame===1?-.12:.12),player.y,vx,vy,sf); }
     player._lf=player.frame;
     updateFx(dt); fireTick(dt);
     cats.forEach(c=>{ const d=Math.hypot(c.x-player.x,c.y-player.y); if(c.mc===undefined) c.mc=4+Math.random()*10;
       if(d<4.5){ c.mc-=dt; if(c.mc<=0){ c.mc=10+Math.random()*14; music.sfx.meow(c.pitch||1,Math.max(.25,1-d/4.5)*.7); } } });
-    npcs.forEach(n=>wander(n,dt,1.5,3));
-    cats.forEach(c=>{ wander(c,dt,2.2,2.5); c.heart=Math.max(0,c.heart-dt); });
+    npcs.forEach(n=>wander(n,dt,1.1,2.5));
+    cats.forEach(c=>{ wander(c,dt,.85,2); c.heart=Math.max(0,c.heart-dt); });
     updateCouple(dt);
     if(golf) updateGolf(dt);
     // ----- camera -----
