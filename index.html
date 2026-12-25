@@ -793,6 +793,25 @@ body.seat-dialog{overflow:hidden}
  .pg .pg-panel textarea{height:58px}
 }
 #pgSave{margin:8px 0 14px}
+@media(max-width:759px) and (orientation:portrait){
+  #pgMap{max-height:clamp(100px,15svh,167px);margin:7px auto}
+  #pgList button{padding:3px 9px}
+  #pgList small{font-size:10px}
+  .pg-sheet{padding:9px 12px}
+  .pg-sheet .pg-heading{top:-9px}
+  .pg-sheet #pgBookText{font-size:11.5px;margin:0 0 6px}
+  #pgStats{margin-top:7px}
+}
+@media(max-height:735px) and (orientation:portrait){
+  #pgList{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #pgList button{gap:5px;min-height:48px;padding:4px 5px;font-size:11px}
+  #pgList button b{width:19px;height:19px;font-size:10px}
+  #pgList button em{display:none}
+  #pgList button[data-done="true"]{background:#dff3cd;border-color:#62916c}
+  #pgList button:last-child{grid-column:1/-1;min-height:39px}
+  #pgMap{max-height:102px}
+}
+
 .pg .pg-mini p{min-height:3.2em}
 .pg .pg-mini .pg-heading{position:sticky;top:-12px;z-index:2;background:#fff0cb}
 @media(min-width:760px) and (min-height:675px){
@@ -1240,7 +1259,7 @@ body.seat-dialog{overflow:hidden}
       <canvas id="pgCanvas" aria-label="Pixel Miri. Use the D-pad to walk and A to talk, read or play."></canvas>
       <div class="pg-top">
         <button type="button" class="pg-chip" id="pgLettersBtn" aria-label="Read guest wishes"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span id="pgCount">0</span> wishes</button>
-        <button type="button" id="pgPassport" class="pg-chip" aria-label="Miri passport and map"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Passport <b id="pgScore">0/6</b></button>
+        <button type="button" id="pgPassport" class="pg-chip" aria-label="Miri passport and map"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Passport <b id="pgScore">0/7</b></button>
         <button class="pg-chip pg-music" id="pgMusic" type="button" aria-label="Sound"></button>
       </div>
       <div class="pg-zone" id="pgZone" style="opacity:0"></div>
@@ -1255,7 +1274,7 @@ body.seat-dialog{overflow:hidden}
           <p id="pgBookText">Tap a stop to walk there.</p>
           <button type="button" id="pgSave" hidden>Save your postcard ↓</button>
           <div id="pgPlaces">
-            <canvas id="pgMap" width="384" height="288" aria-label="Map of the six stops"></canvas>
+            <canvas id="pgMap" width="384" height="288" aria-label="Map of the seven stops"></canvas>
             <div id="pgList"></div>
             <div id="pgStats"></div>
           </div>
@@ -1286,7 +1305,7 @@ body.seat-dialog{overflow:hidden}
       <h3 class="pg-sr">Pixel Miri</h3>
       <div class="pg-welcome">
         <canvas id="pgPreview" width="64" height="96" aria-hidden="true"></canvas>
-        <div><b>Explore Miri in your outfit</b><p class="sub">Fish off the jetty, stack kek lapis and spot a hornbill. Earn six stamps for a wedding postcard.</p></div>
+        <div><b>Explore Miri in your outfit</b><p class="sub">Visit Crocodile Farm, fish off the jetty and stack kek lapis. Earn any six stamps for a wedding postcard.</p></div>
       </div>
       <label for="pgName">Your name</label>
       <input id="pgName" maxlength="30" autocomplete="name" placeholder="e.g. Aunty Ros">
@@ -2642,11 +2661,25 @@ THE SOFTWARE.
       else if(k<.25) add('rock',x,y,rock);
       else if(k<.34&&v===0) set(x,y,12);
     }
+    // Reuse the wooded corner for the farm without changing the other seeded areas.
+    for(let i=props.length-1;i>=0;i--){
+      const p=props[i];if(p.x>=18&&p.x<30&&p.y>=2&&p.y<=13)props.splice(i,1);
+    }
+    for(let y=1;y<=12;y++)solid.fill(0,y*MW+18,y*MW+30);
+    fill(18,1,12,12,4);
+    fill(18,10,11,2,8);fill(29,10,2,2,3);
+    fill(20,12,2,1,3);fill(20,13,2,1,6);fill(20,14,2,2,3);
+    for(let y=13;y<=15;y++)solid.fill(0,y*MW+20,y*MW+22);
+    block(18,1,11,9);
+    for(const x of [18,27])add('palm',x,12,palm);
+    for(const x of [19,22,25,26,28])add('bush',x,12,bushes[x%2]);
+    add('tree',29,3,oaks[1]);add('tree',29,6,oaks[2]);add('bush',29,8,bushes[0]);
     // a pair of benches facing the sunset
     props.push({kind:'bench',x:10.5,y:13.9}); props.push({kind:'bench',x:10.5,y:20.9}); block(10,13); block(10,20);
   })();
   const walkable=(tx,ty)=>inb(tx,ty)&&!solid[ty*MW+tx];
   const ZONES=[
+    {name:'Miri · Crocodile Farm',test:(x,y)=>x>=18&&x<30&&y<13.5},
     {name:'Miri · Market Lane',test:(x,y)=>(x>17&&x<28&&y>=14&&y<18.5)||(x>=14&&x<19&&y>=21&&y<26)},
     {name:'Tanjong Lobang · Sunset Beach',test:(x,y)=>x<17},
     {name:'Canada Hill · Grand Old Lady',test:(x,y)=>y<15.5},
@@ -2699,6 +2732,127 @@ THE SOFTWARE.
       r(28,1,1,6,'#3e2e45');r(29,1,8,2,'#fb6252');r(29,3,5,2,'#ffe18b');
       line(50,4,53,17,'#6c4041');line(50,4,38,15,'#eed892');line(50,4,60,14,'#eed892');
     },false);
+  }
+  // Crocodile Farm, north of the market. The viewing deck connects to the hill path.
+  function crocodile(variant,blink,tail){
+    return sprite(46,21,P=>{
+      const {r,px,ell,line}=pen(P);
+      const [ink,under,body,ridge,shine,belly]=[
+        ['#193d39','#336143','#629443','#a3c655','#e5e77e','#efe6a0'],
+        ['#153e40','#296450','#3e9566','#79bd65','#d2e779','#f7da8a'],
+        ['#49374a','#a4542c','#de882c','#f7bb3c','#ffef85','#fff2b2']
+      ][variant];
+      // Tail, feet, dorsal scutes, lower jaw and eyes
+      for(let i=0;i<17;i++){
+        const h=1+Math.floor(i*.22),y=11-Math.round((1-i/16)*(1-i/16)*(5+tail*4));
+        r(i+1,y-h,1,2*h+1,ink);r(i+1,y-h+1,1,2*h-1,body);
+        if(i%3===0){r(i+1,y-h-1,1,2,ink);px(i+1,y-h,ridge)}
+      }
+      ell(20,11,11,6,ink);ell(20,11,10,5,under);ell(20,10,10,4,body);
+      for(const x of [14,24]){
+        r(x,13,5,5,ink);r(x+1,13,3,3,under);r(x+1,16,6,2,ink);r(x+2,16,3,1,body);
+        px(x+3,17,belly);px(x+5,17,belly);
+      }
+      for(let j=0;j<5;j++){
+        const x=11+3*j,y=6+Math.abs(j-3);
+        r(x,y-1,3,3,ink);r(x+1,y-2,1,2,ink);r(x,y,2,2,ridge);px(x+1,y-1,shine);
+        r(x+1,10+(j%2),2,1,ridge);px(x+2,12,under);
+      }
+      ell(29,10,6,6,ink);ell(29,10,5,5,body);
+      r(28,9,16,7,ink);r(43,8,2,6,ink);r(39,7,5,4,ink);r(28,10,16,3,body);r(40,8,3,3,ridge);
+      r(27,13,16,2,belly);r(30,12,14,1,ink);r(29,11,2,1,ink);px(42,9,ink);
+      for(let j=0;j<3;j++){r(33+j*4,12,2,1,'#fff9cf');px(33+j*4,13,'#fff9cf')}
+      r(31,9,9,1,ridge);r(33,9,5,1,shine);r(26,4,7,6,ink);r(27,3,5,1,ink);
+      r(27,4,5,6,ridge);r(28,5,4,4,blink?body:'#fef6b5');r(29,blink?7:5,blink?4:2,blink?1:4,ink);
+      if(!blink)px(29,5,'#ffffff');
+      px(26,10,ridge);r(21,14,4,1,belly);
+    },false);
+  }
+  let reptiles;
+  function reptileFrame(style,age){
+    if(!reptiles)reptiles=[0,1,2].map(v=>Array.from({length:6},(_,i)=>crocodile(v,i>=3,i%3-1)));
+    return reptiles[style][(age%4.3>4.08?3:0)+[0,1,2,1][Math.floor(age*3)%4]];
+  }
+  function lily(P,x,y,bloom){
+    const {ell,r,px,flower}=pen(P);
+    ell(x,y+1,6,3,'#185557');ell(x,y,6,3,'#407f4a');ell(x,y-1,5,2,'#97ca59');
+    r(x-4,y-2,4,1,'#d4e46a');r(x+1,y,5,1,'#29795d');
+    if(bloom){flower(x,y-3,'#ff9aac');px(x,y-5,'#fff5d1')}
+  }
+  function marsh(P,w,h,miniature){
+    const {r,px,ell,line}=pen(P),rand=dice(824);
+    r(0,0,w,h,'#226c72');
+    for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=3){
+      const k=Math.sin(y*.16+x*.04)+Math.cos(x*.06+y*.03)+rand(4)*.23;
+      r(x,y,3,2,['#216674','#237578','#278382','#2f9090','#409b8f'][Math.min(4,Math.floor(k+2))]);
+    }
+    for(let i=0;i<260;i++){
+      const x=rand(w-12),y=rand(h),z=rand(9)+2;
+      r(x,y,z,1,i%4===0?'#64b6a1':'#28747b');if(i%5===1)r(x+3,y+1,3,1,'#83cfaa');
+    }
+    // Dappled banks with rocks, water lilies, leaf clusters and reeds.
+    for(let i=0;i<w;i+=3)for(const side of [0,1]){
+      const y=side?h:0,dy=side?-1:1,H=(miniature?3:5)+rand(5);
+      ell(i,y,9,H+3,'#3a997e');ell(i,y,8,H,'#315d48');ell(i,y,7,H-2,'#5d924f');
+      if(rand(3)===0){ell(i,y+dy*H,5,3,'#284650');ell(i,y+dy*H-1,4,2,'#827368');r(i-3,y+dy*H-2,4,1,'#beae83')}
+    }
+    for(let i=0;i<h;i+=5)for(const side of [0,1]){
+      const x=side?w:0;ell(x,i,miniature?4:10,8,'#1d5252');ell(x,i,miniature?3:7,5,'#5f964f');
+    }
+    for(const [x,y] of (miniature?[[8,43],[61,48],[124,47],[164,11],[113,85],[50,9]]:[[22,41],[43,48],[105,64],[155,89],[30,98],[130,35],[74,77],[155,70],[135,101]])){
+      lily(P,x,y,true);lily(P,x+8,y+3,false);
+    }
+    for(let k=0;k<(miniature?11:26);k++){
+      const x=rand(w-12)+6,y=k%2?h-1-rand(5):7+rand(4);
+      for(let j=-3;j<4;j++){const f=rand(7)+4;line(x,y,x+j*2,y-f,'#275944',2);line(x,y-1,x+j*2,y-f,j%2?'#88bd48':'#b7d956')}
+      r(x,y-9,1,8,'#673a32');r(x-1,y-12,3,5,'#914636');r(x-1,y-12,1,4,'#ffd577');
+    }
+  }
+  function farmPool(){
+    return sprite(176,128,P=>{
+      const {r,box,ell,line,text,flower}=pen(P),rand=dice(373);
+      marsh(P,176,128,false);
+      for(let x=0;x<184;x+=15)tuft(P,x,8+rand(5),14,14,LEAVES[rand(3)],rand);
+      for(let i=0;i<4;i++)tuft(P,i%2?169:8,i<2?28:78,11,15,LEAVES[i%3],rand);
+      for(let x=5;x<175;x+=11)flower(x,12+rand(9),x%2?'#ffe481':'#ff8163');
+      // Carved timber sign under a two-tone shingled canopy
+      for(let x of [48,125]){
+        box(x,20,6,25,'#934837','#4c2b37');r(x+1,23,1,20,'#dfa056');
+        for(let y of [36,39])r(x-1,y,8,2,'#f8ba62');
+        ell(x+2,45,7,2,'#225960');r(x-2,45,7,1,'#90ceb0');
+      }
+      for(let j=0;j<4;j++){
+        const x=49-j*4;
+        box(x,9+j*3,176-x*2,5,'#984538','#532d39');
+        for(let a=x+1;a<174-x;a+=5){r(a,10+j*3,4,2,'#e77a39');r(a,10+j*3,3,1,'#ffba61')}
+      }
+      box(44,21,88,16,'#5c3138','#331f2b');box(46,22,84,13,'#5d3337','#e3a84c');
+      text('CROCODILE FARM',88,26,'#fff2ae');
+      for(const x of [37,139]){r(x,20,1,6,'#452832');lamp(P,x,24)}
+      // Observation railing in front of the marsh
+      for(const y of [109,117]){r(0,y,176,5,'#593542');r(0,y,176,3,'#be6837');r(0,y,176,1,'#ffd079')}
+      for(let x=4;x<=172;x+=21){
+        box(x-3,105,7,23,'#854434','#422c39');r(x-2,106,2,20,'#d88745');box(x-4,104,9,5,'#da9553','#563141');r(x-3,105,7,1,'#ffdf82');
+        r(x-3,121,7,2,'#f1bf64');
+      }
+    },false);
+  }
+  function drawFarm(vw,vh){
+    if(cam.x+vw<288||cam.x>464||cam.y>160||cam.y+vh<32)return;
+    ctx.save();ctx.scale(scale,scale);ctx.translate(288-cam.x,32-cam.y);
+    for(let j=0;j<16;j++){
+      const x=18+j*61%132,y=49+j*23%52;
+      ctx.fillStyle='#a3e8ba';ctx.fillRect(x+Math.round(3*Math.sin(t+j)),y,2+Math.round(Math.cos(t*2+j)),1);
+    }
+    for(const [j,[x,y,rad]] of [[53,60,13],[128,56,9],[99,90,18],[39,84,6]].entries()){
+      const p=t*(.55+j*.05)+j*3,X=Math.round(x+rad*Math.sin(p)),Y=Math.round(y+3*Math.sin(p*2));
+      ctx.fillStyle='#174e59';ctx.beginPath();ctx.ellipse(X,Y+5,21,4,0,0,7);ctx.fill();
+      ctx.save();ctx.translate(X,Y);ctx.scale(Math.cos(p)<0?-1:1,1);
+      ctx.drawImage(reptileFrame(j%2,t+j*1.5),-23,-10);
+      ctx.fillStyle='#93dab5';ctx.fillRect(-21,5,10,1);ctx.fillRect(8,6,12,1);ctx.fillRect(-13,8,11,1);
+      ctx.restore();
+    }
+    ctx.restore();
   }
   const lights=[];
   function landscape(){
@@ -2811,6 +2965,8 @@ THE SOFTWARE.
     },false);
     ground=scene;
     const g=ground.getContext('2d');
+    g.drawImage(farmPool(),18*TS,2*TS);
+    lights.push([18+37/16,2+29/16],[18+139/16,2+29/16]);
     const add=(img,x,y,ox=img.width/2,oy=img.height)=>props.push({kind:'img',img,x,y,ox,oy});
     add(seaHorse(),16.5,16.09,29,64);add(resort(),28,25.18,102,134);add(tower(),37,7,38,104);
     add(stall(true),24,15.91);add(stall(false),16.5,23.9);
@@ -3115,14 +3271,15 @@ THE SOFTWARE.
     }
     ctx.drawImage(c,x+c._dx,y+c._dy);
   }
-  // A six-stop, device-local passport. Nothing here changes the wedding guestbook.
+  // A seven-stop, device-local passport. Nothing here changes the wedding guestbook.
   const stops=[
     {id:'light',name:'Light the lanterns',place:'Eastwood Valley',x:29,y:28,mx:30.5,my:26.15},
     {id:'cake',name:'Stack kek lapis',place:'Market Lane',x:24,y:16,mx:24,my:12.46},
     {id:'bird',name:'Photograph a hornbill',place:'Canada Hill',x:36,y:8,mx:38.6,my:6.75},
     {id:'fish',name:'Fish off the jetty',place:'Tanjong Lobang',x:4,y:17,mx:4.6,my:16.35},
     {id:'sun',name:'Watch the sunset',place:'Beach bench',x:10,y:21,mx:10.5,my:19.95},
-    {id:'golf',name:'Try the fairway',place:'Eastwood Valley',x:39,y:30,mx:39,my:29.9}
+    {id:'golf',name:'Try the fairway',place:'Eastwood Valley',x:39,y:30,mx:39,my:29.9},
+    {id:'croc',name:'Spot the crocodiles',place:'Crocodile Farm',x:23,y:11,mx:25.5,my:9.42,mapY:6}
   ];
   const satchel={stamps:[],fish:[],cats:[],shells:0};
   const memoryKey='mf_miri_trip_1';
@@ -3131,20 +3288,24 @@ THE SOFTWARE.
     for(const key of ['stamps','fish','cats'])if(Array.isArray(old[key]))satchel[key]=old[key].filter(x=>typeof x==='string').slice(0,12);
     satchel.shells=Math.max(0,Math.floor(+old.shells||0));
   }catch(e){}
+  const cardGoal=6;
+  satchel.stamps=stops.filter(s=>satchel.stamps.includes(s.id)).map(s=>s.id);
+  const fullPassport=()=>satchel.stamps.length===stops.length;
   const visited=id=>satchel.stamps.includes(id);
   function remember(){
-    $('#pgScore').textContent=satchel.stamps.length+'/6';
+    $('#pgScore').textContent=satchel.stamps.length+'/'+stops.length;
     try{localStorage.setItem(memoryKey,JSON.stringify(satchel))}catch(e){}
   }
   function award(id){
     if(visited(id))return;
     satchel.stamps.push(id);remember();music.sfx.chime();
     sparkles(player.x,player.y-1.3,12,1.3);
-    toast(satchel.stamps.length===6?'All six stamps! Save a postcard in Passport.':'Passport stamped  ·  '+satchel.stamps.length+' of 6');
+    toast(fullPassport()?'Gold crocodile unlocked! See your postcard.':satchel.stamps.length===cardGoal?'Your postcard is ready in Passport!':'Passport stamped  ·  '+satchel.stamps.length+' of '+stops.length);
   }
   const miniBox=$('#pgMini'),bookBox=$('#pgBook'),mapCv=$('#pgMap'),miniCanvas=$('#pgStage');
   let book=false,mini=null,trip=null,night=false,twilight=0,coffee=0;
   const isBusy=()=>book||mini||dialog||golf||watching;
+  const onFarmDeck=()=>player.x>=18&&player.x<29&&player.y>=10&&player.y<12;
   const stopDist=s=>Math.hypot(player.x-s.x-.5,player.y-s.y-.6);
   function routeEnd(){
     trip=null;player.path=null;player.pi=0;player.wd=0;delete player.wx;delete player.wy;
@@ -3160,7 +3321,7 @@ THE SOFTWARE.
     props.filter(p=>p.img).sort((a,b)=>a.y-b.y).forEach(p=>g.drawImage(p.img,p.x*16-(p.ox??p.img.width/2),p.y*16-(p.oy??p.img.height)));
     g.restore();
     for(const [i,s] of stops.entries()){
-      const x=s.x*8+4,y=s.y*8+4;
+      const x=s.x*8+4,y=(s.mapY??s.y)*8+4;
       g.beginPath();g.arc(x,y,15,0,7);g.fillStyle=visited(s.id)?'#1e715e':'#882947';g.fill();
       g.lineWidth=3;g.strokeStyle='#fff6bf';g.stroke();g.fillStyle='white';g.textAlign='center';g.font='bold 17px system-ui';g.fillText(String(i+1),x,y+6);
     }
@@ -3174,10 +3335,10 @@ THE SOFTWARE.
     const list=$('#pgList'),lettersBox=$('#pgLetters');
     $('#pgPlaces').hidden=letters;lettersBox.hidden=!letters;
     $('#pgBookTitle').textContent=letters?'Wedding wishes':'Miri passport';
-    $('#pgBookText').textContent=letters?(npcs.length?'Tap a guest’s name to walk to them.':'No other wishes here yet. Use SELECT to leave a wish.'):(satchel.stamps.length===6?'Your souvenir is ready! Save it below.':'Tap a stop to walk there. Press A to play. Collect six stamps for a postcard.');
-    $('#pgKicker').textContent=letters?'AKMAL & MUSFIRAH':'SARAWAK   /   '+satchel.stamps.length+' OF 6 STAMPS';
+    $('#pgBookText').textContent=letters?(npcs.length?'Tap a guest’s name to walk to them.':'No other wishes here yet. Use SELECT to leave a wish.'):(fullPassport()?'All seven stamps! Your postcard now has a gold crocodile.':satchel.stamps.length>=cardGoal?'Your postcard is ready! Collect one more stamp to add a gold crocodile.':'Tap a stop, then press A when you arrive. 6 stamps earn a postcard. All 7 add a gold crocodile.');
+    $('#pgKicker').textContent=letters?'AKMAL & MUSFIRAH':'SARAWAK   /   '+satchel.stamps.length+' OF '+stops.length+' STAMPS';
     list.replaceChildren();lettersBox.replaceChildren();
-    $('#pgSave').hidden=letters||satchel.stamps.length!==6;
+    $('#pgSave').hidden=letters||satchel.stamps.length<cardGoal;
     if(letters){
       for(const guest of npcs){
         const card=document.createElement('article'),who=document.createElement('button');
@@ -3198,7 +3359,7 @@ THE SOFTWARE.
   }
   function goStop(s){
     stopActivity();
-    if(stopDist(s)<.8){playStop(s);return}
+    if(stopDist(s)<.8||(s.id==='croc'&&onFarmDeck())){playStop(s);return}
     walkTo(s.x,s.y,s);
   }
   function walkTo(x,y,stop=null,guest=null){
@@ -3256,6 +3417,7 @@ THE SOFTWARE.
     if(Math.hypot(x-cpl.mid[0],y-cpl.mid[1]+.6)<1.12){
       routeEnd();say('Akmal & Musfirah',COUPLE_MSG);return;
     }
+    if(x>=18&&x<29&&y>=2&&y<10){goStop(stops.find(q=>q.id==='croc'));return}
     if(x>=22&&x<=26&&y>13&&y<=16){goStop(stops[1]);return}
     if(x>=35&&x<=39&&y<7){goStop(stops[2]);return}
     if(x>=15&&x<=18&&y>=12&&y<16){walkTo(16,16);return}
@@ -3363,16 +3525,87 @@ THE SOFTWARE.
       drawImgAt(marker,s.mx,s.my,6,14+Math.round(Math.sin(t*3+s.x)*1.6));
     });
   }
-  // Three local activities, all playable with one button.
+  // Tap a crocodile directly, or use the automatic finder and A.
+  function newSurvey(m){
+    m.cells=['croc','croc','croc','log','lily','log'];
+    for(let j=5;j>0;j--){
+      const i=Math.floor(Math.random()*(j+1));
+      [m.cells[i],m.cells[j]]=[m.cells[j],m.cells[i]];
+    }
+    m.found=new Set();m.focus=0;m.until=1.5;m.miss=-1;m.flash=0;
+    miniCanvas.style.cursor='pointer';
+  }
+  function spotAnimal(m,i){
+    if(m.found.has(i))return;
+    if(m.cells[i]!=='croc'){
+      m.miss=i;m.flash=.5;music.sfx.plunk();
+      $('#pgMiniText').textContent=(m.cells[i]==='log'?'A floating log! ':'That’s a water lily. ')+'Look for eyes and teeth. '+m.found.size+'/3 spotted.';
+      return;
+    }
+    m.miss=-1;m.found.add(i);
+    if(m.found.size===3){
+      endRound(true,'You spotted all three crocodiles from the deck!');
+    }else{
+      music.sfx.blip();m.until=m.age+.4;
+      $('#pgMiniText').textContent=m.found.size+'/3 spotted. Tap another crocodile or press A when the frame reaches it.';
+    }
+  }
+  function surveyScene(g,m,dt,r){
+    if(m.found.size<3&&m.phase!=='finished'&&m.age>=m.until){
+      do{m.focus=(m.focus+1)%6}while(m.found.has(m.focus));
+      m.until=m.age+1.45;
+    }
+    m.flash=Math.max(0,m.flash-dt);
+    for(let j=0;j<6;j++){
+      const col=j%3,row=Math.floor(j/3),x=30+60*col,y=28+40*row;
+      const bob=Math.round(1.5*Math.sin(m.age*2+j)),u=x+Math.round(2*Math.sin(m.age+j*3)),v=y+bob;
+      g.fillStyle='#165260a0';g.beginPath();g.ellipse(u,v+5,21,4,0,0,7);g.fill();
+      g.save();g.translate(u,v);
+      if(j%2)g.scale(-1,1);
+      if(m.cells[j]==='croc')g.drawImage(reptileFrame(j%2,m.age+j),-23,-11);
+      else if(m.cells[j]==='log'){
+        r(-17,-5,36,11,'#423235');r(-16,-4,34,8,'#9f5737');r(-15,-4,31,2,'#ce9251');
+        r(-9,-1,10,1,'#723539');r(3,2,11,1,'#633736');r(8,-9,4,5,'#713a2a');
+        r(-17,-3,5,7,'#ffbf77');r(-16,-2,2,5,'#b77043');r(0,-6,10,3,'#87af4b');
+      }else{
+        g.drawImage(lilyPatch,-18,-11);
+      }
+      r(-19,7,14,1,'#80d7bf');r(8,6,14,1,'#b4e8c3');
+      g.restore();
+      if(m.found.has(j)){
+        r(x+10,y-14,13,13,'#225246');r(x+11,y-13,11,11,'#e5ffac');
+        for(let k=0;k<3;k++)r(x+12+k,y-8+k,2,2,'#207957');
+        for(let k=0;k<6;k++)r(x+15+k,y-6-k,2,2,'#207957');
+      }else if((m.phase!=='finished'&&m.focus===j)||(m.flash&&m.miss===j)){
+        const color=m.flash&&m.miss===j?'#ff9169':'#ffe57f';
+        for(const a of [-1,1])for(const b of [-1,1]){
+          const X=x+26*a,Y=y+15*b;
+          r(X-(a>0?7:0),Y,9,2,color);r(X,Y-(b>0?6:0),2,8,color);
+        }
+      }
+    }
+  }
+  const lilyPatch=sprite(36,22,P=>{lily(P,10,15,false);lily(P,25,14,true);lily(P,14,9,true)},false);
+  function tapStage(e){
+    const m=mini;
+    if(m?.id!=='croc'){miniAction();return}
+    if(m.phase==='finished')return;
+    const b=miniCanvas.getBoundingClientRect(),x=180*(e.clientX-b.left)/b.width,y=96*(e.clientY-b.top)/b.height;
+    const i=Math.min(2,Math.max(0,Math.floor(x/60)))+(y>=48?3:0);
+    spotAnimal(m,i);paintMini(0);
+  }
+  // Local activities, all playable with one button.
   const catches=['Silver pomfret','Golden snapper','Blue swimmer crab','Tiger prawn'];
   const layerColors=[['#f4ae2d','#ffe188'],['#9c3351','#f96d87'],['#449957','#b1db58'],['#6a3446','#ad6546']];
   function startMini(s){
     mini={id:s.id,s,age:0,bite:1.7+Math.random()*2.6,stack:[{x:60,w:60}],phase:'play',wins:0};
-    miniBox.hidden=false;
+    miniBox.hidden=false;miniBox.firstElementChild.scrollTop=0;
+    miniCanvas.style.cursor='';
+    if(s.id==='croc')newSurvey(mini);
     $('#pgMiniPlace').textContent=s.place.toUpperCase();
-    $('#pgMiniTitle').textContent={cake:'Kek lapis Sarawak',fish:'Jetty fishing',bird:'Hornbill lookout'}[s.id];
-    $('#pgMiniText').textContent={cake:'Line up five layers. Only the overlapping part stays on the cake.',fish:'Wait for the float to dip. Reel when you see the splash!',bird:'Press the shutter when the hornbill is inside the gold frame.'}[s.id];
-    $('#pgMiniA').textContent={cake:'A  ·  Drop layer',fish:'A  ·  Reel in',bird:'A  ·  Take photo'}[s.id];
+    $('#pgMiniTitle').textContent={croc:'Spot the crocodiles',cake:'Kek lapis Sarawak',fish:'Jetty fishing',bird:'Hornbill lookout'}[s.id];
+    $('#pgMiniText').textContent={croc:'Tap all 3 crocodiles, or press A when the gold frame is on one.',cake:'Line up five layers. Only the overlapping part stays on the cake.',fish:'Wait for the float to dip. Reel when you see the splash!',bird:'Press the shutter when the hornbill is inside the gold frame.'}[s.id];
+    $('#pgMiniA').textContent={croc:'A  ·  Check frame',cake:'A  ·  Drop layer',fish:'A  ·  Reel in',bird:'A  ·  Take photo'}[s.id];
     music.sfx.blip();paintMini(0);
   }
   function endRound(won,msg){
@@ -3381,15 +3614,17 @@ THE SOFTWARE.
     $('#pgMiniText').textContent=msg;
     $('#pgMiniA').textContent=won?'A  ·  Back to Miri':'A  ·  Try again';
     if(won){
-      const completed=!visited(m.id)&&satchel.stamps.length===5;
+      const completed=!visited(m.id)&&satchel.stamps.length===cardGoal-1,upgraded=!visited(m.id)&&satchel.stamps.length===stops.length-1;
       award(m.id);
-      if(completed)$('#pgMiniText').textContent+=' Your postcard is ready in Passport!';
+      if(upgraded)$('#pgMiniText').textContent+=' Gold crocodile unlocked!';
+      else if(completed)$('#pgMiniText').textContent+=' Your postcard is ready in Passport!';
       else music.sfx.chime();
     }else music.sfx.thud();
   }
   function miniAction(){
     const m=mini;if(!m)return;
     if(m.phase==='finished'){if(m.won)stopActivity();else startMini(m.s);return}
+    if(m.id==='croc'){spotAnimal(m,m.focus);paintMini(0);return}
     if(m.id==='cake'){
       const last=m.stack[m.stack.length-1],x=Math.max(last.x,m.x),w=Math.min(last.x+last.w,m.x+last.w)-x;
       if(w<4){endRound(false,'That layer slipped! Drop it closer to the middle.');return}
@@ -3409,6 +3644,7 @@ THE SOFTWARE.
     paintMini(0);
   }
   function miniBackdrop(id){
+    if(id==='croc')return sprite(180,96,P=>marsh(P,180,96,true),false);
     return sprite(180,96,P=>{
       const {r,px,ell,line,box,text}=pen(P),rd=dice(157);
       if(id==='cake'){
@@ -3445,6 +3681,7 @@ THE SOFTWARE.
     const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
     if(!backdrop[m.id])backdrop[m.id]=miniBackdrop(m.id);
     g.drawImage(backdrop[m.id],0,0);
+    if(m.id==='croc'){surveyScene(g,m,dt,r);return}
     if(m.id==='cake'){
       const layer=(x,w,i)=>{
         const y=75-i*9,cs=layerColors[i%4];
@@ -3501,8 +3738,11 @@ THE SOFTWARE.
     [groom,player,bride].forEach((p,i)=>g.drawImage(sheet(p.look),0,0,16,24,332+i*144,674,128,192));
     write('Akmal  &  Musfirah',969,64,'#772944','Georgia');
     write('1 MAY 2027     •     #MALamarFIRA',1030,30,'#945134');
-    write(player.name==='You'?'Miri passport complete  •  6 of 6 stamps':'Six stamps collected by '+player.name,1122,40,'#39635d');
-    write('Eastwood Valley   /   Market Lane   /   Canada Hill   /   Tanjong Lobang',1193,25,'#7c4c42');
+    if(fullPassport()){
+      g.drawImage(reptileFrame(2,0),765,765,230,105);
+    }
+    write(satchel.stamps.length+' of '+stops.length+' stamps'+(player.name==='You'?'  •  Miri passport':'  •  '+player.name),1122,40,'#39635d');
+    write('Eastwood Valley  /  Market Lane  /  Canada Hill  /  Tanjong Lobang  /  Crocodile Farm',1193,23,'#7c4c42');
     const a=document.createElement('a');a.download='Pixel-Miri-postcard.png';a.href=c.toDataURL('image/png');document.body.append(a);a.click();a.remove();
   }
   let lastNear=null;
@@ -3548,7 +3788,7 @@ THE SOFTWARE.
     // ----- ground -----
     ctx.fillStyle='#2a1622'; ctx.fillRect(0,0,cv.width,cv.height);
     ctx.drawImage(ground,cam.x,cam.y,vw,vh,0,0,vw*scale,vh*scale);
-    coast(vw,vh);
+    coast(vw,vh);drawFarm(vw,vh);
     drawFxGround();trail();
     // signs
     SIGNS.forEach(s=>{ drawImgAt(signImg,s.x+.5,s.y+1,7,15); });
@@ -4056,7 +4296,7 @@ THE SOFTWARE.
     const P=player, near=(x,y,r)=>Math.hypot(P.x-x,P.y-y)<r;
     let best=null,bd=9;
     const consider=(d,o)=>{ if(d<bd){ bd=d; best=o; } };
-    const site=stops.find(s=>stopDist(s)<(s.id==='cake'?1.98:1.32));
+    const site=stops.find(s=>s.id==='croc'?onFarmDeck():stopDist(s)<(s.id==='cake'?1.98:1.32));
     if(site)return {label:sideStop(site),act:()=>playStop(site)};
     if(near(16.5,16.4,1.85))return {label:'Toss flower petals',act:()=>{
       fountain=5;music.sfx.plunk();sparkles(16.5,13.5,10,1.5);
@@ -4139,10 +4379,10 @@ THE SOFTWARE.
   $('#pgMiniA').onclick=miniAction;
   $('#pgSave').onclick=postcard;
   $('#pgPrompt').onclick=pressA;
-  miniCanvas.onclick=miniAction;
+  miniCanvas.onclick=tapStage;
   mapCv.onclick=e=>{
     const b=mapCv.getBoundingClientRect(),x=(e.clientX-b.left)*48/b.width,y=(e.clientY-b.top)*36/b.height;
-    const s=stops.find(q=>Math.hypot(q.x+.5-x,q.y+.5-y)<2.35);
+    const s=stops.find(q=>Math.hypot(q.x+.5-x,(q.mapY??q.y)+.5-y)<2.35);
     if(s)goStop(s);
   };
   cv.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0){e.preventDefault();onCanvas(e)}});
