@@ -2379,7 +2379,7 @@ THE SOFTWARE.
       if(sy){ if(free(a.x,a.y+sy)){ a.y+=sy; moved=true; } else if(!sx) moved=slide(a,'x',sy)||moved; }
     }
     if(Math.abs(vx)>Math.abs(vy)){ a.dir='side'; a.flip=vx<0; } else if(vy){ a.dir=vy<0?'up':'down'; }
-    a.moving=moved; a.anim+=dt*(moved?3.4+speed*1.6:0); a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;   // step rate follows walking speed
+    a.moving=moved; a.anim+=dt*(moved?Math.min(12,3.4+speed*1.6):0); a.frame=moved?WALK[((Math.floor(a.anim)%4)+4)%4]:0;   // step rate follows walking speed
     return moved;
   }
   // corner help: walking into the edge of a tree or wall nudges you sideways around it
@@ -2434,7 +2434,7 @@ THE SOFTWARE.
       n.follow-=dt; const dx=player.x-n.x, dy=player.y-n.y, d=Math.hypot(dx,dy);
       if(d<=1.3){ idle(n); n.path=null; return; }
       n.rp=(n.rp||0)-dt; if(n.rp<=0||!n.path){ n.rp=.45; n.path=pathTo(n,Math.floor(player.x),Math.floor(player.y),80); n.pi=0; }
-      if(!stepPath(n,dt,d>4?(player.running?4.6:2.6):(player.running?3.6:1.9))) idle(n);
+      if(!stepPath(n,dt,d>4?(player.running?6.4:2.6):(player.running?5:1.9))) idle(n);
       return;
     }
     if(n.wait>0){ n.wait-=dt; idle(n); return; }
@@ -2617,9 +2617,9 @@ THE SOFTWARE.
     const m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; }
     const want=(vx||vy)&&!dialog&&!golf;
     const run=want&&runOn&&!watching;               // RUN button switches between walking and running
-    const top=run?4.4:2.4, cur=player.v||1;
-    player.v=want?(cur<top?Math.min(top,cur+dt*(run?7:8)):Math.max(top,cur-dt*6)):0;   // ease up to a run, ease back down to a walk
-    player.running=run&&player.v>3;
+    const top=run?6.2:2.4, cur=player.v||1;   // run is 40% quicker than before (4.4 → 6.2)
+    player.v=want?(cur<top?Math.min(top,cur+dt*(run?10:8)):Math.max(top,cur-dt*8)):0;   // ease up to a run, ease back down to a walk
+    player.running=run&&player.v>3.5;
     if(want) move(player,vx,vy,dt,player.v); else { player.moving=false; player.frame=0; }
     if(player.moving&&(player.frame===1||player.frame===3)&&player.frame!==player._lf){       // a foot lands: a step sound and a puff
       const sf=surfaceAt(player.x,player.y); music.sfx.step(sf); puff(player.x+(player.frame===1?-.12:.12),player.y,vx,vy,sf);
