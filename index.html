@@ -240,12 +240,12 @@
   .pg .gb button:focus,.pg .gb-pad:focus{outline:none}
   .pg .pg-form input,.pg .pg-form textarea{-webkit-user-select:text;user-select:text}
   .gb-pad{position:absolute;left:6px;top:10px;width:124px;height:124px;touch-action:none;cursor:pointer}
-  .gb-pad i{position:absolute;background:#241018;border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 4px 0 #12060b}
-  .gb-pad .h{left:0;right:0;top:42px;height:40px}.gb-pad .v{top:0;bottom:0;left:42px;width:40px}
-  .gb-pad .c{left:50px;top:50px;width:24px;height:24px;border-radius:50%;background:#1a0b12;box-shadow:none}
-  .gb-pad b{position:absolute;color:rgba(246,220,160,.5);font-size:12px;line-height:1}
-  .gb-pad .bu{left:56px;top:8px}.gb-pad .bd{left:56px;bottom:8px}.gb-pad .bl{left:8px;top:55px}.gb-pad .br{right:8px;top:55px}
-  .gb-pad[data-dir*="u"] .bu,.gb-pad[data-dir*="d"] .bd,.gb-pad[data-dir*="l"] .bl,.gb-pad[data-dir*="r"] .br{color:#f6dca0}
+  .gb-stick{border-radius:50%;background:radial-gradient(circle at 50% 45%,#2c1520 0 52%,#1c0c13 70%,#150910);box-shadow:inset 0 4px 10px rgba(0,0,0,.6),inset 0 -2px 0 rgba(255,255,255,.06),0 2px 0 rgba(255,255,255,.08)}
+  .gb-ring{position:absolute;inset:14px;border-radius:50%;border:1px dashed rgba(246,220,160,.16)}
+  .gb-knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;will-change:transform;transition:transform .16s cubic-bezier(.3,1.6,.6,1);
+    background:radial-gradient(circle at 38% 32%,#5a3242,#3a1c29 45%,#22101a 75%);box-shadow:0 6px 0 #10060b,0 8px 14px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.14)}
+  .gb-knob::before{content:'';position:absolute;inset:11px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#2a1420 0 2px,#341a28 2px 4px);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .gb-stick.active .gb-knob{transition:none;box-shadow:0 3px 0 #10060b,0 5px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.14)}
   .gb-ab{position:absolute;right:6px;top:43px;width:140px;height:62px}
   .gb-ab button{position:absolute;width:58px;height:58px;border-radius:50%;border:0;font:800 1.05rem 'Space Grotesk',sans-serif;color:#2b0a12;cursor:pointer;touch-action:manipulation;
     background:radial-gradient(circle at 35% 30%,#ffe9b8,#e3bd6d 55%,#b98a3e);box-shadow:0 5px 0 #6b4a1e,inset 0 -3px 0 rgba(0,0,0,.15)}
@@ -1105,7 +1105,7 @@ body.seat-dialog{overflow:hidden}
       <div class="pg-dlg" id="pgDlg" hidden><b id="pgDlgT"></b><p id="pgDlgX"></p><small>▼ Ⓐ</small></div>
     </div></div>
     <div class="gb-ctrl">
-      <div class="gb-pad" id="pgPad" aria-label="Direction pad"><i class="h"></i><i class="v"></i><i class="c"></i><b class="bu">▲</b><b class="bd">▼</b><b class="bl">◀</b><b class="br">▶</b></div>
+      <div class="gb-pad gb-stick" id="pgPad" aria-label="Thumb stick: drag to walk"><span class="gb-ring"></span><span class="gb-knob" id="pgKnob"></span></div>
       <div class="gb-ab"><button id="pgB" type="button" aria-label="B: back">B</button><button id="pgA" type="button" aria-label="A: talk, read or play">A</button></div>
       <div class="gb-help">Ⓐ talk · read · play &nbsp;·&nbsp; Ⓑ back</div>
       <div class="gb-sys"><button id="pgSelect" type="button" aria-label="Select: edit my wish">SELECT</button><button id="pgRun" type="button" aria-pressed="false" aria-label="Run: off">RUN</button><button id="pgStart" type="button" aria-label="Start: exit game">EXIT</button></div>
@@ -2614,13 +2614,15 @@ THE SOFTWARE.
     let vx=input.x, vy=input.y;
     const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0), ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
     if(kx||ky){ vx=kx; vy=ky; }
-    const m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; }
+    let m=Math.hypot(vx,vy); if(m>1){ vx/=m; vy/=m; m=1; }
+    const push=m?Math.max(.4,Math.min(1,(m-.18)/.6+.4)):0;    // how far the stick is pushed sets the pace
+    if(m){ vx/=m; vy/=m; }
     const want=(vx||vy)&&!dialog&&!golf;
     const run=want&&runOn&&!watching;               // RUN button switches between walking and running
     const top=run?6.2:2.4, cur=player.v||1;   // run is 40% quicker than before (4.4 → 6.2)
     player.v=want?(cur<top?Math.min(top,cur+dt*(run?10:8)):Math.max(top,cur-dt*8)):0;   // ease up to a run, ease back down to a walk
-    player.running=run&&player.v>3.5;
-    if(want) move(player,vx,vy,dt,player.v); else { player.moving=false; player.frame=0; }
+    player.running=run&&player.v*push>3.5;
+    if(want) move(player,vx,vy,dt,player.v*push); else { player.moving=false; player.frame=0; }
     if(player.moving&&(player.frame===1||player.frame===3)&&player.frame!==player._lf){       // a foot lands: a step sound and a puff
       const sf=surfaceAt(player.x,player.y); music.sfx.step(sf); puff(player.x+(player.frame===1?-.12:.12),player.y,vx,vy,sf);
       if(player.running){ music.sfx.step(sf); puff(player.x-vx*.25,player.y-vy*.15,vx,vy,sf); } }
@@ -3146,14 +3148,15 @@ THE SOFTWARE.
 
   /* ================= Game Boy controls ================= */
   const pad=$('#pgPad');
-  function padDir(e){
-    const r=pad.getBoundingClientRect(), dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2), d=Math.hypot(dx,dy);
-    if(d<6){ input={x:0,y:0}; } else { const a=Math.atan2(dy,dx), oct=Math.round(a/(Math.PI/4)); input={x:Math.round(Math.cos(oct*Math.PI/4)),y:Math.round(Math.sin(oct*Math.PI/4))}; }
-    pad.dataset.dir=(input.y<0?'u':input.y>0?'d':'')+(input.x<0?'l':input.x>0?'r':'');
+  const knob=$('#pgKnob');
+  function padDir(e){                               // thumb stick: direction and how far it's pushed (0..1), with a small dead zone
+    const r=pad.getBoundingClientRect(), R=r.width/2-18, dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2), d=Math.hypot(dx,dy);
+    const k=d>R?R/d:1, kx=dx*k, ky=dy*k; knob.style.transform=`translate(${kx}px,${ky}px)`;
+    const m=Math.min(1,d/R); input=m<.18?{x:0,y:0}:{x:kx/R,y:ky/R};
   }
-  pad.addEventListener('pointerdown',e=>{ e.preventDefault(); pad.setPointerCapture(e.pointerId); padDir(e); });
+  pad.addEventListener('pointerdown',e=>{ e.preventDefault(); pad.setPointerCapture(e.pointerId); pad.classList.add('active'); padDir(e); });
   pad.addEventListener('pointermove',e=>{ if(pad.hasPointerCapture(e.pointerId)) padDir(e); });
-  const padUp=()=>{ input={x:0,y:0}; pad.dataset.dir=''; };
+  const padUp=()=>{ input={x:0,y:0}; pad.classList.remove('active'); knob.style.transform=''; };
   pad.addEventListener('pointerup',padUp); pad.addEventListener('pointercancel',padUp); pad.addEventListener('lostpointercapture',padUp);
   const press=(id,fn)=>{ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('down'); fn(); }); const up=()=>b.classList.remove('down'); b.addEventListener('pointerup',up); b.addEventListener('pointerleave',up); };
   press('#pgA',pressA); press('#pgB',pressB);
