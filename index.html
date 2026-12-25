@@ -784,6 +784,16 @@ body.seat-dialog{overflow:hidden}
 .pg-me{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
 .pg-change{font:700 11px system-ui;color:#ffdf9e;background:none;border:0;padding:2px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pg-change:active{opacity:.7}
+.pg-pc{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));background:#140a12f2}
+.pg-pc[hidden]{display:none}
+.pg-pc-in{margin:auto 0;width:100%;max-width:420px;text-align:center}
+.pg-pc img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px #0009;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
+.pg-pc p{margin:12px 6px;font:600 13px/1.45 system-ui;color:#f3dcc6}
+.pg-pc p b{color:#ffdf9e}
+.pg-pc-row{display:flex;gap:10px;justify-content:center}
+.pg-pc-row a,.pg-pc-row button{flex:1;max-width:180px;padding:12px;border-radius:999px;font:800 14px system-ui;text-decoration:none;cursor:pointer;border:1px solid #ffdca055}
+.pg-pc-row a{background:linear-gradient(115deg,#f6dca0,#e3bd6d);color:#2b0a12}
+.pg-pc-row button{background:#2a1626;color:#f5d39c}
 @media(max-height:560px){#turnSprite #pgPreview{width:48px;height:72px}}
 .pg .pg-panel label,.pg .pg-note,.pg .pg-len{color:#e3c1b7}
 .pg .pg-panel label{font-size:10.5px}
@@ -1273,6 +1283,13 @@ body.seat-dialog{overflow:hidden}
 <!-- Lightbox -->
 <!-- Pixel Miri: wishes game (Game Boy style) -->
 <div class="pg" id="pg" hidden role="dialog" aria-modal="true" aria-label="Pixel Miri wishes game">
+  <div class="pg-pc" id="pgPc" hidden role="dialog" aria-label="Your postcard">
+    <div class="pg-pc-in">
+      <img id="pgPcImg" alt="Your Pixel Miri postcard">
+      <p id="pgPcTip">Press and hold the postcard, then tap <b>Save to Photos</b>.</p>
+      <div class="pg-pc-row"><a id="pgPcDl" download="Pixel-Miri-postcard.png" href="#">Download</a><button type="button" id="pgPcClose">Close</button></div>
+    </div>
+  </div>
   <div class="gb">
     <div class="gb-bezel"><div class="gb-screen">
       <canvas id="pgCanvas" aria-label="Pixel Miri. Use the D-pad to walk and A to talk, read or play."></canvas>
@@ -1291,7 +1308,7 @@ body.seat-dialog{overflow:hidden}
           <div class="pg-heading"><span id="pgKicker">SARAWAK &nbsp; / &nbsp; 01 MAY 2027</span><button type="button" id="pgBack" aria-label="Close guide">✕</button></div>
           <h3 id="pgBookTitle">Miri passport</h3>
           <p id="pgBookText">Tap a stop to walk there.</p>
-          <button type="button" id="pgSave" hidden>Save your postcard ↓</button>
+          <button type="button" id="pgSave" hidden>Save postcard to Photos ↓</button>
           <div id="pgPlaces">
             <canvas id="pgMap" width="384" height="288" aria-label="Map of the seven stops"></canvas>
             <div id="pgList"></div>
@@ -4021,8 +4038,32 @@ THE SOFTWARE.
     }
     write(satchel.stamps.length+' of '+stops.length+' stamps'+(player.name==='You'?'  •  Miri passport':'  •  '+player.name),1122,40,'#39635d');
     write('Eastwood Valley  /  Market Lane  /  Canada Hill  /  Tanjong Lobang  /  Crocodile Farm',1193,23,'#7c4c42');
-    const a=document.createElement('a');a.download='Pixel-Miri-postcard.png';a.href=c.toDataURL('image/png');document.body.append(a);a.click();a.remove();
+    savePostcard(c.toDataURL('image/png'));
   }
+  // Websites can't write to the photo album directly. The share sheet can: on iPhone it has "Save Image" (to Photos),
+  // on Android it offers Photos / Gallery. Where file sharing isn't available (some in-app browsers, computers),
+  // show the postcard full size to press-and-hold, with a Download button.
+  function savePostcard(url){
+    const name='Pixel-Miri-postcard.png';
+    let file=null;
+    try{ const bin=atob(url.split(',')[1]), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);   // built synchronously so the tap still counts
+      file=new File([u],name,{type:'image/png'}); }catch(e){}
+    const touch=matchMedia('(pointer:coarse)').matches;
+    if(file&&touch&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'My Pixel Miri postcard',text:'Greetings from Miri! #MALamarFIRA'})
+        .catch(err=>{ if(!err||err.name!=='AbortError') showPostcard(url); });
+      return;
+    }
+    showPostcard(url);
+  }
+  function showPostcard(url){
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const touch=matchMedia('(pointer:coarse)').matches;
+    $('#pgPcImg').src=url; $('#pgPcDl').href=url;
+    $('#pgPcTip').innerHTML=!touch?'Use <b>Download</b> to save the postcard.':ios?'Press and hold the postcard, then tap <b>Save to Photos</b>.':'Press and hold the postcard, then tap <b>Download image</b>.';
+    $('#pgPc').hidden=false;
+  }
+  $('#pgPcClose').addEventListener('click',()=>{ $('#pgPc').hidden=true; });
   let lastNear=null;
   const hud={zo:-1,pt:null}, zoneEl=$('#pgZone'), promptEl=$('#pgPrompt');
   function frame(now){
