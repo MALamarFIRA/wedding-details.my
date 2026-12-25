@@ -4783,6 +4783,9 @@ THE SOFTWARE.
   $('#pgFormClose').addEventListener('click',close);
   function toast(text){ const el=$('#pgToast'); el.textContent=text; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
   const btn=document.getElementById('playBtn'); if(btn) btn.addEventListener('click',open);
+  // Email poster link: #/dress/play opens the game straight away
+  const playLink=()=>{ if(/^#\/dress\/play$/.test(location.hash)&&ov.hidden) open(); };
+  addEventListener('hashchange',playLink); playLink();
   window.mfGame={open,close,_state:()=>({player,npcs,cats,golf,prompt,dialog,holes,trip,mini,book,satchel,night}),_a:pressA,_b:pressB,_music:()=>music._state()};
 })();
 
