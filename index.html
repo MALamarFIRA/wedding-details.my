@@ -3448,7 +3448,12 @@ THE SOFTWARE.
     look:cleanLook({g:'women',top:'#efe3c8',bottom:'#efe3c8',shoes:'#d9c3a0',hijab:'#7a1f33',dress:true,skin:'#ffd2b0'})};
   // a loop of the three places, along the paths; they pause at the sunset and by the Grand Old Lady
   const WAY=[[27,25,0],[20,25,0],[20,19,0],[15,16,0],[11,17,0],[11,22,3.5],[14,17,0],[31,17,0],[31,13,0],[32,9,3.5],[31,13,0],[31,16,0],[21,17,0],[20,22,0],[24,25,2]];
-  let wi=0, greeted=false, heartT=0, cpl={greeting:false,mid:[0,0]};
+  let wi=0, greeted=false, heartT=0, cpl={greeting:false,mid:[0,0]}, enterT=-99, freshEntry=false;   // the welcome bubble shows from the moment you enter, for 6 s
+  function meetAtEntry(){                          // on entering, the couple stand just in front of you to say thank you
+    const y=player.y-1.8, gx=player.x-.45, bx=player.x+.45;
+    if(free(gx,y)&&free(bx,y)){ groom.x=gx; groom.y=y; bride.x=bx; bride.y=y; groom.path=bride.path=null; idle(groom); idle(bride); groom.wait=6; }
+    greeted=false;
+  }
   const faceTo=(a,x,y)=>{ const dx=x-a.x, dy=y-a.y; if(Math.abs(dx)>Math.abs(dy)){ a.dir='side'; a.flip=dx<0; } else a.dir=dy<0?'up':'down'; };
   function updateCouple(dt){
     const mx=(groom.x+bride.x)/2, my=(groom.y+bride.y)/2, dP=Math.hypot(player.x-mx,player.y-my);
@@ -4149,7 +4154,7 @@ THE SOFTWARE.
     if(cH.length===2&&Math.hypot(cpl.mid[0]-player.x,cpl.mid[1]-player.y)<7){   // one name tag for the two of them
       const cx=Math.round((cH[0][0]+cH[1][0])/2), cy=Math.min(cH[0][1],cH[1][1]);
       tag(cx,cy,'Akmal & Musfirah 💍',2);
-      if(cpl.greeting&&!isBusy()&&!trip&&t>3&&t<8&&player.y>cpl.mid[1]+.4){ wishBubble(cx,cy-18*DPR,{id:'couple',wish:COUPLE_MSG}); near=null; }
+      if(cpl.greeting&&!isBusy()&&!trip&&t-enterT>=0&&t-enterT<6&&player.y>cpl.mid[1]+.4){ wishBubble(cx,cy-18*DPR,{id:'couple',wish:COUPLE_MSG}); near=null; }
     }
     if(near&&!isBusy()&&!trip&&!prompt?.label.startsWith('Say congrats')) wishBubble(near[0],near[1]-18*DPR,near[2]);
     const nid=near&&!dialog?near[2].id:null; if(nid&&nid!==lastNear){ music.sfx.pop(); sparkles(near[2].x,near[2].y-1.7,3,.5); } lastNear=nid;
@@ -4798,6 +4803,7 @@ THE SOFTWARE.
   $('#turnSprite').onclick=()=>{facing=(facing+1)%4;showSprite()};
   function open(){
     if(!ground){ landscape(); signImg=signSprite(); makeCats(); }
+    freshEntry=true;                               // the next start() is a fresh entry: the couple come to greet you
     ov.hidden=false; document.body.style.overflow='hidden';
     let saved={}; try{ saved=JSON.parse(localStorage.getItem('mf_game_me')||'{}'); }catch(e){}
     $('#pgName').value=saved.name||''; $('#pgWish').value=saved.wish||''; $('#pgLen').textContent=$('#pgWish').value.length+'/200';
@@ -4806,6 +4812,7 @@ THE SOFTWARE.
   function close(){ gameSession++;stopActivity();ov.hidden=true; document.body.style.overflow=''; cancelAnimationFrame(raf); titleScene.stop(); music.pause(); clearInterval(pollT); keys={}; padUp(); closeDialog(); golf=null; }
   function start(){
     gameSession++;player.look=currentLook(); $('#pgForm').hidden=true; titleScene.stop(); resize(); last=performance.now();
+    enterT=t; if(freshEntry){ freshEntry=false; meetAtEntry(); }
     cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);
     clearInterval(pollT); pollT=setInterval(loadWishes,60000);
     music.play();
