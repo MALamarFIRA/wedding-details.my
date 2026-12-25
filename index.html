@@ -781,6 +781,9 @@ body.seat-dialog{overflow:hidden}
 .pg-welcome #pgPreview{margin:0;width:64px;height:96px}
 #turnSprite{border:1px solid #ffdca033;background:#25142799;color:#f5d39c;border-radius:14px;padding:3px 5px 5px;cursor:pointer;font:700 11px system-ui}
 #turnSprite span{display:block;margin-top:2px}
+.pg-me{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.pg-change{font:700 11px system-ui;color:#ffdf9e;background:none;border:0;padding:2px 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pg-change:active{opacity:.7}
 @media(max-height:560px){#turnSprite #pgPreview{width:48px;height:72px}}
 .pg .pg-panel label,.pg .pg-note,.pg .pg-len{color:#e3c1b7}
 .pg .pg-panel label{font-size:10.5px}
@@ -1316,14 +1319,17 @@ body.seat-dialog{overflow:hidden}
   </div>
   <div class="pg-form" id="pgForm">
     <div class="pg-panel">
-      <button class="pg-x" id="pgFormClose" type="button" aria-label="Close">✕</button>
+      <button class="pg-x" id="pgFormClose" type="button" aria-label="Close and go back to the 3D outfit">✕</button>
       <canvas class="pg-scene" id="pgScene" width="640" height="360" role="img" aria-label="Pixel Miri: sunset at Tanjong Lobang"></canvas>
       <h3 class="pg-sr">Pixel Miri</h3>
       <div class="pg-welcome">
-        <button type="button" id="turnSprite" aria-label="Turn pixel character">
-          <canvas id="pgPreview" width="64" height="96" aria-hidden="true"></canvas>
-          <span>↻ Turn</span>
-        </button>
+        <div class="pg-me">
+          <button type="button" class="pg-change" id="pgChange" aria-label="Change outfit in the 3D dressing room">✎ Change</button>
+          <button type="button" id="turnSprite" aria-label="Turn pixel character">
+            <canvas id="pgPreview" width="64" height="96" aria-hidden="true"></canvas>
+            <span>↻ Turn</span>
+          </button>
+        </div>
         <div><b>Explore Miri in your outfit</b><p class="sub">Visit Crocodile Farm, fish off the jetty and stack kek lapis. Earn any six stamps for a wedding postcard.</p></div>
       </div>
       <label for="pgName">Your name</label>
@@ -4780,7 +4786,12 @@ THE SOFTWARE.
     btn.disabled=false;if(token===gameSession&&!ov.hidden&&!$('#pgForm').hidden)start();
   });
   $('#pgSkip').addEventListener('click',()=>{ music.unlock(); player.name=$('#pgName').value.trim()||'You'; start(); });
-  $('#pgFormClose').addEventListener('click',close);
+  function toDressingRoom(){                                    // close, then show the 3D dressing room
+    close(); if(location.hash!=='#/dress') location.hash='#/dress';
+    setTimeout(()=>{ const d=document.getElementById('dr3d'); if(d){ d.scrollIntoView({behavior:'smooth',block:'center'}); const c=d.querySelector('canvas'); if(c) c.focus({preventScroll:true}); } },150);
+  }
+  $('#pgFormClose').addEventListener('click',toDressingRoom);     // ✕ also returns to the 3D model
+  $('#pgChange').addEventListener('click',toDressingRoom);
   function toast(text){ const el=$('#pgToast'); el.textContent=text; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); }
   const btn=document.getElementById('playBtn'); if(btn) btn.addEventListener('click',open);
   // Email poster link: #/dress/play opens the game straight away
