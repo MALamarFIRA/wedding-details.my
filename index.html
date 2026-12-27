@@ -5519,6 +5519,22 @@ let dataLoaded = false;
 let allData = { headers: [], rows: [] };
 let layout = null;
 let uniqueNames = [];
+// Individual pass names, with a single table roster entry for each family.
+let seatLookupRows=[];
+function buildSeatLookup(data){
+  const f=data.headers.findIndex(h=>String(h).toLowerCase().trim()==='family names');
+  const full=data.headers.findIndex(h=>String(h).toLowerCase().trim()==='full name');
+  return data.rows.flatMap(row=>{
+    const pair=row[f];
+    if(!Array.isArray(pair)||pair.length!==2)return [row];
+    return pair.map(([short,long])=>{
+      const copy=row.slice();copy[0]=short;
+      if(full>0)copy[full]=long||short;
+      return copy;
+    });
+  });
+}
+
 
 // What the guest found (language independent; text is rebuilt from this)
 let state = { guestName: null, table: null, pax: 1, guests: [] };
@@ -5590,7 +5606,7 @@ function fullIdx() { return (allData.headers || []).findIndex(h => norm(h) === '
 function fullOf(row) { const i = fullIdx(); const f = i > -1 ? String(row[i] == null ? '' : row[i]).trim() : ''; return f || String(row[0]).trim(); }
 function searchNames(query) {
 const seen = new Set(), out = [];
-(allData.rows || []).forEach(r => {
+seatLookupRows.forEach(r => {
 const full = fullOf(r);
 if ((norm(full).includes(query) || norm(r[0]).includes(query)) && !seen.has(norm(full))) { seen.add(norm(full)); out.push(full); }
 });
@@ -5631,9 +5647,11 @@ async function loadSeating(){
     const data=await res.json();
     if(!Array.isArray(data.rows)||!Array.isArray(data.headers)||!data.headers.some(h=>norm(h)==='table'))throw Error('Unexpected seat data');
     const pax=data.headers.findIndex(h=>/pax/i.test(h)),table=data.headers.findIndex(h=>norm(h)==='table'),full=data.headers.findIndex(h=>norm(h)==='full name');
-    allData={headers:['Name','Table','Pax','Full Name'],rows:data.rows.filter(r=>Array.isArray(r)&&String(r[0]??'').trim()).map(r=>[String(r[0]).trim(),String(r[table]??''),r[pax]||1,full>-1?String(r[full]??'').trim():''])};
+    const family=data.headers.findIndex(h=>norm(h)==='family names');
+    allData={headers:['Name','Table','Pax','Full Name','Family names'],rows:data.rows.filter(r=>Array.isArray(r)&&String(r[0]??'').trim()).map(r=>[String(r[0]).trim(),String(r[table]??''),r[pax]||1,full>-1?String(r[full]??'').trim():'',r[family]])};
+    seatLookupRows=buildSeatLookup(allData);
     layout=data.layout||null;
-    uniqueNames=[...new Set(allData.rows.map(r=>fullOf(r)))].sort();
+    uniqueNames=[...new Set(seatLookupRows.map(r=>fullOf(r)))].sort();
     dataLoaded=true;
     findButton.disabled=false;
     showSeatStatus();
@@ -5776,8 +5794,8 @@ if (tableColumnIndex === -1) {
 alert("Error: Could not find a column named 'Table'.");
 return;
 }
-const matchedRow = allData.rows.find(row => norm(fullOf(row)) === selectedName) ||
-allData.rows.find(row => norm(row[0]) === selectedName);   // full name, or the short RSVP name
+const matchedRow = seatLookupRows.find(row => norm(fullOf(row)) === selectedName) ||
+seatLookupRows.find(row => norm(row[0]) === selectedName);   // full name, or the short RSVP name
 if (matchedRow) {
 const tableName = String(matchedRow[tableColumnIndex]).trim();
 state.guestName = fullOf(matchedRow);
@@ -5801,7 +5819,7 @@ const paxIdx = allData.headers.findIndex(h => /pax/i.test(String(h)));
 return allData.rows
 .filter(r => norm(r[tableIdx]) === norm(tableName))
 .map(r => ({
-name: fullOf(r),
+name: fullOf(r),members:r[4],
 pax: paxIdx > -1 ? (parseInt(r[paxIdx], 10) || 1) : 1
 }));
 }
@@ -5824,7 +5842,7 @@ const lp = seatText;
 const total = state.guests.reduce((sum, g) => sum + g.pax, 0);
 let html = `<div class="guest-list-head">${esc(lp.guestsTitle)} &middot; ${total} ${esc(lp.paxUnit)}</div><ul>`;
 state.guests.forEach(g => {
-const me = norm(g.name) === norm(state.guestName);
+const me = norm(g.name) === norm(state.guestName) || (Array.isArray(g.members)&&g.members.some(pair=>pair.some(n=>norm(n)===norm(state.guestName))));
 html += `<li class="${me ? 'me' : ''}"><span>${esc(g.name)}</span>` +
 `<span class="pax">${g.pax} ${esc(lp.paxUnit)}</span></li>`;
 });
